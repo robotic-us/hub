@@ -116,7 +116,6 @@ td.nw { white-space: nowrap; }
 .titlebar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--border-muted); }
 .titlebar h1 { font-size: 20px; display: flex; align-items: center; gap: 8px; }
 .titlebar .right { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
-.layout { display: grid; grid-template-columns: minmax(0, 1fr) 296px; gap: 24px; align-items: start; }
 .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 .Subhead { display: flex; align-items: flex-end; gap: 8px; padding-bottom: 8px; margin: 0 0 16px; border-bottom: 1px solid var(--border-muted); }
 .Subhead h2 { font-size: 20px; font-weight: 400; }
@@ -162,16 +161,25 @@ td.nw { white-space: nowrap; }
 .tb-act { grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 10px 16px; border-top: 1px solid var(--fg); }
 .tb-act .right { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
 
-/* 사이드바 */
-.sidebar .sec { padding: 16px 0; border-top: 1px solid var(--border-muted); }
-.sidebar .sec:first-child { padding-top: 0; border-top: 0; }
-.sidebar h2 { font-size: 16px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
-.sidebar p { margin-bottom: 12px; font-size: 16px; line-height: 1.5; }
-.meta-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.meta-list li { display: flex; align-items: center; gap: 8px; color: var(--muted); }
-.meta-list li b { color: var(--fg); font-weight: 600; }
-.meta-list a { color: var(--muted); }
-.meta-list a:hover { color: var(--accent); }
+/* 카드 올리기 (index #add) — 한 열, 번호 단계 + 필드 표 */
+.add { max-width: 1040px; }
+.add code { font: 12px var(--mono); background: var(--neutral); padding: 1px 4px; border-radius: var(--r); }
+.add-steps { list-style: none; margin: 0; padding: 0; counter-reset: st; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--fg); border-bottom: 1px solid var(--fg); }
+.add-steps li { counter-increment: st; padding: 12px 16px 16px; border-left: 1px solid var(--border); font-size: 13px; line-height: 1.5; min-width: 0; }
+.add-steps li:first-child { border-left: 0; padding-left: 0; }
+.add-steps li::before { content: counter(st, decimal-leading-zero); display: block; font: 600 11px var(--mono); color: var(--muted); margin-bottom: 6px; }
+.add-steps b { display: block; font-size: 14px; margin-bottom: 4px; }
+.add-steps span { color: var(--muted); }
+.add-rule { margin-top: 16px; padding: 10px 16px; border-left: 2px solid var(--point); font-size: 14px; }
+table.fields td { vertical-align: top; }
+table.fields td:first-child { font-weight: 600; }
+table.fields td:nth-child(2) { font-size: 12px; max-width: 220px; overflow-wrap: anywhere; }
+table.fields td:nth-child(4) { font: 13px var(--mono); overflow-wrap: anywhere; }
+table.fields td.prose { font: 13px/1.5 var(--font); }
+.add-send { display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--fg); }
+.add-send h2 { font-size: 16px; margin-bottom: 4px; }
+.add-send p { margin: 0; font-size: 14px; }
+.add-ref { margin-top: 4px !important; font-size: 12px !important; }
 
 /* ── 홈: 카드 목록 ───────────────────────────── */
 .UnderlineNav.plain .n { font: 600 12px var(--mono); color: var(--muted); }
@@ -371,7 +379,9 @@ footer.foot a { color: var(--muted); }
 .revmini .k { font: 600 11px var(--mono); color: var(--muted); margin-right: 6px; }
 .ov .card-doc .markdown { max-width: 760px; }
 @media (max-width: 1011px) {
-  .layout { grid-template-columns: minmax(0, 1fr); }
+  .add-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .add-steps li:nth-child(4) { border-left: 0; padding-left: 0; }
+  .add-steps li:nth-child(n+4) { border-top: 1px solid var(--border); }
   .bom3d { grid-template-columns: minmax(0, 1fr); }
   .bom-3d { position: static; order: -1; }
   .viewer.tall { aspect-ratio: 16 / 10; }
@@ -394,6 +404,10 @@ footer.foot a { color: var(--muted); }
   .srtab th, .srtab td { padding: 8px 6px; }
   .srtab thead tr:last-child th { white-space: normal; word-break: keep-all; font-size: 11px; }
   .srtab td.cd { font-size: 11px; }
+  .add-steps { grid-template-columns: minmax(0, 1fr); }
+  .add-steps li, .add-steps li:nth-child(n) { border-left: 0; padding: 10px 0; border-top: 1px solid var(--border); }
+  .add-steps li:first-child { border-top: 0; }
+  table.fields td:nth-child(2) { max-width: none; }
   .revmini { grid-template-columns: minmax(0, 1fr); }
   .revmini li { border-left: 0; padding: 8px 0; border-top: 1px solid var(--border); }
   .revmini li:first-child { border-top: 0; }
