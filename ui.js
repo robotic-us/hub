@@ -114,6 +114,17 @@ export function ladderHTML(card) {
     <small>${esc(r.note)}</small>${r.sub ? `<small class="sub">${esc(r.sub)}</small>` : ''}</li>`).join('')}</ol>`;
 }
 
+// 부품표 줄 → 몸 부위. card.json에 링크 필드가 없으므로 설명에 위치 단서가 '글자로' 있는 줄만 묶는다.
+// 단서 없는 줄(나사 대부분, 구동기 등)은 null — 추측해서 붙이지 않는다. 링크 이름은 시뮬 모델 URDF 기준.
+export const REGIONS = [
+  { id: 'pelvis', name: '골반', links: ['pelvis'], re: /골반|트레이|배터리/ },   // 트레이는 '트레이 판 → 골반판'
+  { id: 'knee', name: '무릎', links: ['L_thigh', 'R_thigh', 'L_shank', 'R_shank'], re: /무릎|허벅지/ },
+  { id: 'ankle', name: '발목', links: ['L_ankle', 'R_ankle'], re: /발목/ },
+  { id: 'foot', name: '발', links: ['L_foot', 'R_foot'], re: /발 채널|발바닥|뒤꿈치/ },
+];
+export const bomRegion = desc => REGIONS.find(r => r.re.test(desc)) || null;
+export const linkRegion = link => REGIONS.find(r => r.links.includes(link)) || null;
+
 // card.json 버전 제목 → {title, date}
 export function splitVersion(v) {
   const m = v.title.match(/\((\d{4}-\d{2}-\d{2})\)\s*$/);

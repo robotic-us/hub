@@ -125,6 +125,7 @@
   <section data-panel="build" hidden>
     <div class="Subhead"><h2>부품 주문</h2></div>
     <p class="muted">구동기 phact-401 12개와 제어기 phorce는 엔젤로보틱스에서 받습니다. 미스미 표준품은 형번 검색으로 바로 연결됩니다.</p>
+    <div class="bom3d">
     <div class="Box" id="bom">
       <div class="Box-header">
         <div class="BtnGroup" id="bomFilter" role="group" aria-label="구매처"></div>
@@ -134,10 +135,17 @@
         </div>
       </div>
       <div class="table-wrap"><table>
-        <thead><tr><th>코드</th><th>부품</th><th class="n">수량</th><th>구매처</th></tr></thead>
+        <thead><tr><th>코드</th><th>부품</th><th>부위</th><th class="n">수량</th><th>구매처</th></tr></thead>
         <tbody id="bomBody"></tbody>
       </table></div>
       <div class="Box-footer" id="bomFoot"></div>
+    </div>
+    <aside class="Box bom-3d" aria-label="부위별 3D 보기">
+      <div class="Box-header"><h3><i data-ic="cube"></i> 부위로 보기</h3></div>
+      <div class="viewer tall" id="bomViewer"><div class="msg">3D 모델 불러오는 중…</div><span class="hint" id="bomHint">부위를 누르면 해당 부품 줄</span></div>
+      <div class="regions" id="regions" role="group" aria-label="부위"></div>
+      <p class="muted fine" id="regionNote"></p>
+    </aside>
     </div>
 
     <div class="Subhead"><h2>가공 · 조립 · 배선</h2></div>
@@ -230,7 +238,7 @@ ds = LeRobotDataset("robotic-us/biped-walk")</pre></div>
 
 <script type="module">
 import { mountViewer } from './viewer.js';
-import { icon, esc, paintIcons, tabs, copyButtons, ladderHTML, splitVersion } from './ui.js';
+import { icon, esc, paintIcons, tabs, copyButtons, ladderHTML, splitVersion, REGIONS, bomRegion, linkRegion } from './ui.js';
 const $ = id => document.getElementById(id);
 const deg = r => Math.round(r * 180 / Math.PI);
 paintIcons();
@@ -285,16 +293,16 @@ $('ladder').innerHTML = ladderHTML(card);
 
 // 부품표: 구매처 필터 + 검색 + CSV
 const groups = ['MISUMI 표준품', '가공 외주', '기타 구매', '구매처 미정'].filter(g => card.bom.some(b => b.group === g));
-let gSel = 'all';
+let gSel = 'all', pinned = null;
 $('bomFilter').innerHTML = [['all', '전체', card.bom.length], ...groups.map(g => [g, g, card.bom.filter(b => b.group === g).length])]
   .map(([k, l, n]) => `<button class="btn btn-sm" type="button" data-g="${esc(k)}" aria-pressed="${k === 'all'}">${esc(l)} <span class="Counter">${n}</span></button>`).join('');
 const renderBom = () => {
   const q = $('bomSearch').value.trim().toLowerCase();
   const rows = card.bom.filter(b => (gSel === 'all' || b.group === gSel) && (!q || `${b.code} ${b.description}`.toLowerCase().includes(q)));
-  $('bomBody').innerHTML = rows.map(b => `<tr><td class="cd">${esc(b.code)}</td><td>${esc(b.description)}</td><td class="n">${esc(b.qty)}</td><td class="nw">${
+  $('bomBody').innerHTML = rows.map(b => { const r = bomRegion(b.description); return `<tr${r ? ` data-r="${r.id}"` : ''}${r && r.id === pinned ? ' class="hot"' : ''}><td class="cd">${esc(b.code)}</td><td>${esc(b.description)}</td><td class="nw">${r ? `<span class="rg">${esc(r.name)}</span>` : '<span class="muted">—</span>'}</td><td class="n">${esc(b.qty)}</td><td class="src">${
     b.url ? `<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.source)} ${icon('external')}</a>`
-          : b.source ? esc(b.source) : '<span class="Label Label--attention">미정</span>'}</td></tr>`).join('')
-    || `<tr><td colspan="4" class="muted" style="text-align:center;padding:24px">맞는 부품이 없습니다.</td></tr>`;
+          : b.source ? esc(b.source) : '<span class="Label Label--attention">미정</span>'}</td></tr>`; }).join('')
+    || `<tr><td colspan="5" class="muted" style="text-align:center;padding:24px">맞는 부품이 없습니다.</td></tr>`;
   $('bomFoot').textContent = `${rows.length}줄 표시 · 전체 ${card.bom.length}줄 · 원본 hardware/cad/export/BOM.csv`;
 };
 $('bomFilter').addEventListener('click', e => {
@@ -309,6 +317,41 @@ $('bomCsv').addEventListener('click', () => {
   a.click(); URL.revokeObjectURL(a.href);
 });
 renderBom();
+
+// 부품표 ↔ 3D: 줄에 마우스 → 그 부위 강조, 부위 버튼·3D 클릭 → 고정 + 해당 줄로 스크롤
+const regionRows = r => card.bom.filter(b => bomRegion(b.description) === r).length;
+const mapped = REGIONS.reduce((n, r) => n + regionRows(r), 0);
+$('regions').innerHTML = REGIONS.map(r =>
+  `<button class="btn btn-sm" type="button" data-r="${r.id}" aria-pressed="false">${esc(r.name)} <span class="Counter">${regionRows(r)}</span></button>`).join('');
+$('regionNote').textContent = `부품 설명에 위치(무릎·발목 등)가 적힌 ${mapped}줄만 부위에 연결했습니다. 나머지 ${card.bom.length - mapped}줄은 위치 단서가 없어 연결하지 않았습니다. 3D는 시뮬레이션 모델 ${card.sim_version}이라 설계 ${card.latest_build}와 모양이 다릅니다.`;
+let bomRobot = null;
+const show = id => bomRobot?.highlight(REGIONS.find(r => r.id === id)?.links);
+const pin = (id, scroll = true) => {
+  pinned = pinned === id ? null : id;
+  const r = REGIONS.find(x => x.id === pinned);
+  if (r && !card.bom.some(b => bomRegion(b.description) === r && (gSel === 'all' || b.group === gSel))) {   // 필터에 가려지면 풀기
+    gSel = 'all'; $('bomFilter').querySelectorAll('[data-g]').forEach(x => x.setAttribute('aria-pressed', x.dataset.g === 'all'));
+  }
+  if (r) $('bomSearch').value = '';
+  renderBom();
+  $('regions').querySelectorAll('[data-r]').forEach(b => b.setAttribute('aria-pressed', b.dataset.r === pinned));
+  $('bomHint').textContent = r ? `${r.name} · ${regionRows(r)}줄` : '부위를 누르면 해당 부품 줄';
+  show(pinned);
+  if (scroll) $('bomBody').querySelector('tr.hot')?.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+};
+$('regions').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) pin(b.dataset.r); });
+$('bomBody').addEventListener('mouseover', e => { const tr = e.target.closest('tr[data-r]'); show(tr ? tr.dataset.r : pinned); });
+$('bomBody').addEventListener('mouseleave', () => show(pinned));
+$('bomBody').addEventListener('click', e => { const tr = e.target.closest('tr[data-r]'); if (tr && !e.target.closest('a')) pin(tr.dataset.r, false); });
+// 3D는 만들기 탭을 처음 열 때 띄운다(숨은 상자는 크기가 0)
+const mountBom3d = async () => {
+  if (bomRobot !== null || $('bomViewer').closest('[data-panel]').hidden) return;
+  bomRobot = false;
+  bomRobot = await mountViewer($('bomViewer'), 'robot/biped_v7_B.urdf');
+  bomRobot.onPick = link => pin(linkRegion(link)?.id ?? pinned);   // 같은 부위·빈 곳을 다시 누르면 해제
+  show(pinned);
+};
+addEventListener('hashchange', mountBom3d); mountBom3d();
 
 // 시뮬레이션·데이터
 $('joints').innerHTML = card.joints.map(j =>

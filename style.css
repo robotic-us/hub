@@ -193,6 +193,19 @@ td.nw { white-space: nowrap; }
 .viewer canvas:active { cursor: grabbing; }
 .viewer .msg { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 12px; }
 .viewer .hint { position: absolute; right: 12px; bottom: 10px; font-size: 12px; color: var(--muted); pointer-events: none; }
+/* 부품표 ↔ 3D */
+.bom3d { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start; }
+.bom3d > .Box { margin-bottom: 0; }
+.bom-3d { position: sticky; top: 16px; }
+.viewer.tall { aspect-ratio: 4 / 5; border-radius: 0; }
+.regions { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--border); }
+.regions .btn[aria-pressed="true"] { border-color: var(--point); color: var(--point); background: var(--point-bg); }
+.fine { font-size: 12px; line-height: 1.5; padding: 0 16px 12px; }
+#bomBody tr[data-r] { cursor: pointer; }
+#bomBody tr.hot { background: var(--point-bg); }
+#bomBody tr.hot td:first-child { box-shadow: inset 2px 0 0 var(--point); }
+.rg { font-size: 12px; color: var(--muted); }
+tr.hot .rg { color: var(--point); font-weight: 600; }
 .sliders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 24px; padding: 12px 16px; border-top: 1px solid var(--border); }
 .sliders label { display: grid; grid-template-columns: 92px minmax(0, 1fr) 40px; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; }
 .sliders output { text-align: right; color: var(--muted); }
@@ -258,6 +271,9 @@ footer.foot a { color: var(--muted); }
 
 @media (max-width: 1011px) {
   .layout { grid-template-columns: minmax(0, 1fr); }
+  .bom3d { grid-template-columns: minmax(0, 1fr); }
+  .bom-3d { position: static; order: -1; }
+  .viewer.tall { aspect-ratio: 16 / 10; }
 }
 @media (max-width: 767px) {
   .container { padding-left: 16px; padding-right: 16px; }
@@ -275,7 +291,12 @@ footer.foot a { color: var(--muted); }
   .tb-grid > div:nth-child(-n+2) { border-top: 0; }
   .tb-act .right { margin-left: 0; }
   .ld { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #bomFilter { flex-wrap: wrap; }
+  #bomBody td:nth-child(2) { min-width: 200px; }
   .ld li:nth-child(n) { border-left: 1px solid var(--border); border-top: 1px solid var(--border-muted); }
   .ld li:nth-child(2n+1) { border-left: 0; }
   .ld li:nth-child(-n+2) { border-top: 0; }
 }
+
+#bomBody td.src { min-width: 140px; }
+#bomBody td:nth-child(2) { min-width: 240px; }

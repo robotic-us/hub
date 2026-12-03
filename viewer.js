@@ -1,4 +1,5 @@
 // 공용 3D 뷰어: URDF를 불러와 상자에 맞춰 보여 준다. 관절 슬라이더를 붙일 수 있다.
+// 돌려주는 robot에 두 가지를 붙인다: robot.highlight(['L_thigh', ...]) · robot.onPick = linkName => {}
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import URDFLoader from './vendor/urdf/URDFLoader.js';
@@ -30,7 +31,26 @@ export function mountViewer(box, urdfUrl, { spin = false } = {}) {
     manager.onLoad = () => {   // 메시까지 다 받은 뒤에 화면을 맞춘다
       robot.rotation.x = -Math.PI / 2;
       const mat = new THREE.MeshStandardMaterial({ color: 0xb8c2d1, metalness: 0.25, roughness: 0.55 });
-      robot.traverse(o => { if (o.isMesh) o.material = mat; });
+      const hot = new THREE.MeshStandardMaterial({ color: 0xc8441b, metalness: 0.1, roughness: 0.6 });
+      const meshes = [];
+      robot.traverse(o => {
+        if (!o.isMesh) return;
+        o.material = mat;
+        let p = o; while (p && !p.isURDFLink) p = p.parent;   // 메시가 속한 링크
+        o.userData.link = p?.name; meshes.push(o);
+      });
+      robot.highlight = (names = []) => meshes.forEach(m => { m.material = names.includes(m.userData.link) ? hot : mat; });
+
+      // 클릭(드래그 아님)한 링크 이름을 robot.onPick으로 알린다. 빈 곳이면 null.
+      const ray = new THREE.Raycaster(), down = { x: 0, y: 0 };
+      renderer.domElement.addEventListener('pointerdown', e => { down.x = e.clientX; down.y = e.clientY; });
+      renderer.domElement.addEventListener('pointerup', e => {
+        if (!robot.onPick || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 4) return;
+        const r = renderer.domElement.getBoundingClientRect();
+        ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1), camera);
+        robot.onPick(ray.intersectObjects(meshes, false)[0]?.object.userData.link ?? null);
+      });
+
       scene.add(robot); robot.updateMatrixWorld(true);
       const bb = new THREE.Box3().setFromObject(robot);
       const c = bb.getCenter(new THREE.Vector3()), size = bb.getSize(new THREE.Vector3()).length();
