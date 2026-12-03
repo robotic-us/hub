@@ -1,0 +1,120 @@
+<mujoco model="biped_v7_B">
+  <option timestep="0.002" integrator="implicitfast"/>
+  <compiler angle="radian" meshdir="."/>
+
+  <asset>
+    <mesh name="pelvis_B" content_type="model/stl" file="meshes/pelvis_B.stl"/>
+    <mesh name="L_hip_yaw" content_type="model/stl" file="meshes/L_hip_yaw.stl"/>
+    <mesh name="L_hip_roll" content_type="model/stl" file="meshes/L_hip_roll.stl"/>
+    <mesh name="L_thigh" content_type="model/stl" file="meshes/L_thigh.stl"/>
+    <mesh name="L_shank" content_type="model/stl" file="meshes/L_shank.stl"/>
+    <mesh name="L_ankle" content_type="model/stl" file="meshes/L_ankle.stl"/>
+    <mesh name="L_foot" content_type="model/stl" file="meshes/L_foot.stl"/>
+    <mesh name="R_hip_yaw" content_type="model/stl" file="meshes/R_hip_yaw.stl"/>
+    <mesh name="R_hip_roll" content_type="model/stl" file="meshes/R_hip_roll.stl"/>
+    <mesh name="R_thigh" content_type="model/stl" file="meshes/R_thigh.stl"/>
+    <mesh name="R_shank" content_type="model/stl" file="meshes/R_shank.stl"/>
+    <mesh name="R_ankle" content_type="model/stl" file="meshes/R_ankle.stl"/>
+    <mesh name="R_foot" content_type="model/stl" file="meshes/R_foot.stl"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1" directional="true"/>
+    <geom name="floor" type="plane" size="5 5 0.1" rgba="0.8 0.8 0.8 1" friction="0.8 0.02 0.001"/>
+    <body name="pelvis" pos="0 0 0.6165">
+      <freejoint name="root"/>
+      <site name="imu" pos="-0.042 0 0.175"/>
+      <inertial pos="-0.0208885 0.000409077 0.191944" quat="0.98681 -0.0642544 0.13578 -0.0603462" mass="5.4406" diaginertia="0.041266 0.037547 0.0297443"/>
+      <geom pos="5.55112e-17 -2.71051e-18 -7.77156e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.93 0.93 0.91 1" density="0" mesh="pelvis_B"/>
+      <geom size="0.085 0.14 0.099" pos="-0.042 0 0.229" type="box" rgba="0.93 0.93 0.91 1"/>
+      <body name="L_hip_yaw" pos="-0.045 0.09 0.09">
+        <inertial pos="-0.0384083 0.00489286 -0.0530409" quat="0.979128 -0.0651386 0.184284 0.0557139" mass="1.0386" diaginertia="0.00375614 0.00360046 0.00115074"/>
+        <joint name="L_hip_yaw" armature="0.012" damping="0.3" frictionloss="0.15" range="-0.5236 0.5236" actuatorfrcrange="-27 27"/>
+        <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.93 0.93 0.91 1" density="0" mesh="L_hip_yaw"/>
+        <body name="L_hip_roll" pos="0.045 0 -0.09">
+          <inertial pos="-0.0236936 -0.0265588 -0.00709721" quat="0.678002 0.40898 0.38668 0.472788" mass="0.8734" diaginertia="0.00236633 0.00198829 0.000790044"/>
+          <joint name="L_hip_roll" armature="0.012" damping="0.3" frictionloss="0.15" range="-0.2094 0.4363" actuatorfrcrange="-27 27" axis="1 0 0"/>
+          <geom pos="2.42861e-16 1.38778e-16 9.36751e-17" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.93 0.93 0.91 1" density="0" mesh="L_hip_roll"/>
+          <body name="L_thigh">
+            <inertial pos="0.00520093 0.0063957 -0.0435863" quat="0.981716 -0.0737577 0.000294666 0.175483" mass="1.304" diaginertia="0.00679109 0.00656085 0.00129196"/>
+            <joint name="L_hip_pitch" armature="0.012" damping="0.3" frictionloss="0.15" range="-1.7453 0.4887" actuatorfrcrange="-27 27" axis="0 1 0"/>
+            <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.93 0.93 0.91 1" density="0" mesh="L_thigh"/>
+            <geom size="0.04 0.075" pos="0 0.01 -0.095" type="cylinder" rgba="0.93 0.93 0.91 1"/>
+            <body name="L_shank" pos="0 0 -0.19">
+              <inertial pos="0.00108877 0.0145332 -0.0940498" quat="0.641612 -0.0245204 0.0638093 0.763977" mass="1.0908" diaginertia="0.00651323 0.00633824 0.000706255"/>
+              <joint name="L_knee" armature="0.012" damping="0.3" frictionloss="0.15" range="0 1.7453" actuatorfrcrange="-43.5 43.5" axis="0 1 0"/>
+              <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.93 0.93 0.91 1" density="0" mesh="L_shank"/>
+              <geom size="0.03 0.055" pos="0 0.005 -0.075" type="cylinder" rgba="0.93 0.93 0.91 1"/>
+              <body name="L_ankle" pos="0 0 -0.15">
+                <inertial pos="0.0515966 -0.000640815 -0.0550742" quat="0.644516 -0.185178 -0.207571 0.712195" mass="0.9306" diaginertia="0.00243681 0.00218081 0.00120169"/>
+                <joint name="L_ankle_pitch" armature="0.012" damping="0.3" frictionloss="0.15" range="-0.8727 0.6981" actuatorfrcrange="-27 27" axis="0 1 0"/>
+                <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.93 0.93 0.91 1" density="0" mesh="L_ankle"/>
+                <body name="L_foot" pos="0.06 0 -0.078">
+                  <inertial pos="-0.0363086 0 -0.0404891" quat="0 0.651555 0 0.758601" mass="0.608" diaginertia="0.00369815 0.00333958 0.000992733"/>
+                  <joint name="L_ankle_roll" armature="0.012" damping="0.3" frictionloss="0.15" range="-0.4363 0.4363" actuatorfrcrange="-27 27" axis="1 0 0"/>
+                  <geom pos="2.01228e-16 3.22931e-21 3.33067e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.93 0.93 0.91 1" density="0" mesh="L_foot"/>
+                  <geom size="0.128 0.061 0.0075" pos="-0.072 0 -0.0545" type="box" rgba="0.93 0.93 0.91 1"/>
+                  <body name="L_sole" pos="-0.0575 0 -0.062"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="R_hip_yaw" pos="-0.045 -0.09 0.09">
+        <inertial pos="-0.0384083 -0.00489286 -0.0530409" quat="0.979128 0.0651386 0.184284 -0.0557139" mass="1.0386" diaginertia="0.00375614 0.00360046 0.00115074"/>
+        <joint name="R_hip_yaw" armature="0.012" damping="0.3" frictionloss="0.15" range="-0.5236 0.5236" actuatorfrcrange="-27 27"/>
+        <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.93 0.93 0.91 1" density="0" mesh="R_hip_yaw"/>
+        <body name="R_hip_roll" pos="0.045 0 -0.09">
+          <inertial pos="-0.0236936 0.0265588 -0.00709721" quat="0.472788 0.38668 0.40898 0.678002" mass="0.8734" diaginertia="0.00236633 0.00198829 0.000790044"/>
+          <joint name="R_hip_roll" armature="0.012" damping="0.3" frictionloss="0.15" range="-0.4363 0.2094" actuatorfrcrange="-27 27" axis="1 0 0"/>
+          <geom pos="2.42861e-16 -1.45717e-16 9.36751e-17" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.93 0.93 0.91 1" density="0" mesh="R_hip_roll"/>
+          <body name="R_thigh">
+            <inertial pos="0.00520093 -0.0063957 -0.0435863" quat="0.981716 0.0737577 0.000294666 -0.175483" mass="1.304" diaginertia="0.00679109 0.00656085 0.00129196"/>
+            <joint name="R_hip_pitch" armature="0.012" damping="0.3" frictionloss="0.15" range="-1.7453 0.4887" actuatorfrcrange="-27 27" axis="0 1 0"/>
+            <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.93 0.93 0.91 1" density="0" mesh="R_thigh"/>
+            <geom size="0.04 0.075" pos="0 -0.01 -0.095" type="cylinder" rgba="0.93 0.93 0.91 1"/>
+            <body name="R_shank" pos="0 0 -0.19">
+              <inertial pos="0.00108877 -0.0145332 -0.0940498" quat="0.763977 0.0638093 -0.0245204 0.641612" mass="1.0908" diaginertia="0.00651323 0.00633824 0.000706255"/>
+              <joint name="R_knee" armature="0.012" damping="0.3" frictionloss="0.15" range="0 1.7453" actuatorfrcrange="-43.5 43.5" axis="0 1 0"/>
+              <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.93 0.93 0.91 1" density="0" mesh="R_shank"/>
+              <geom size="0.03 0.055" pos="0 -0.005 -0.075" type="cylinder" rgba="0.93 0.93 0.91 1"/>
+              <body name="R_ankle" pos="0 0 -0.15">
+                <inertial pos="0.0515966 0.000640815 -0.0550742" quat="0.712195 -0.207571 -0.185178 0.644516" mass="0.9306" diaginertia="0.00243681 0.00218081 0.00120169"/>
+                <joint name="R_ankle_pitch" armature="0.012" damping="0.3" frictionloss="0.15" range="-0.8727 0.6981" actuatorfrcrange="-27 27" axis="0 1 0"/>
+                <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.93 0.93 0.91 1" density="0" mesh="R_ankle"/>
+                <body name="R_foot" pos="0.06 0 -0.078">
+                  <inertial pos="-0.0363086 0 -0.0404891" quat="0 0.651555 0 0.758601" mass="0.608" diaginertia="0.00369815 0.00333958 0.000992733"/>
+                  <joint name="R_ankle_roll" armature="0.012" damping="0.3" frictionloss="0.15" range="-0.4363 0.4363" actuatorfrcrange="-27 27" axis="1 0 0"/>
+                  <geom pos="2.01228e-16 -3.28225e-21 3.33067e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.93 0.93 0.91 1" density="0" mesh="R_foot"/>
+                  <geom size="0.128 0.061 0.0075" pos="-0.072 0 -0.0545" type="box" rgba="0.93 0.93 0.91 1"/>
+                  <body name="R_sole" pos="-0.0575 0 -0.062"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="imu" pos="-0.042 0 0.175"/>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="L_hip_yaw" joint="L_hip_yaw" kp="100" kv="3" forcerange="-27.0 27.0"/>
+    <position name="L_hip_roll" joint="L_hip_roll" kp="100" kv="3" forcerange="-27.0 27.0"/>
+    <position name="L_hip_pitch" joint="L_hip_pitch" kp="100" kv="3" forcerange="-27.0 27.0"/>
+    <position name="L_knee" joint="L_knee" kp="100" kv="3" forcerange="-43.5 43.5"/>
+    <position name="L_ankle_pitch" joint="L_ankle_pitch" kp="100" kv="3" forcerange="-27.0 27.0"/>
+    <position name="L_ankle_roll" joint="L_ankle_roll" kp="100" kv="3" forcerange="-27.0 27.0"/>
+    <position name="R_hip_yaw" joint="R_hip_yaw" kp="100" kv="3" forcerange="-27.0 27.0"/>
+    <position name="R_hip_roll" joint="R_hip_roll" kp="100" kv="3" forcerange="-27.0 27.0"/>
+    <position name="R_hip_pitch" joint="R_hip_pitch" kp="100" kv="3" forcerange="-27.0 27.0"/>
+    <position name="R_knee" joint="R_knee" kp="100" kv="3" forcerange="-43.5 43.5"/>
+    <position name="R_ankle_pitch" joint="R_ankle_pitch" kp="100" kv="3" forcerange="-27.0 27.0"/>
+    <position name="R_ankle_roll" joint="R_ankle_roll" kp="100" kv="3" forcerange="-27.0 27.0"/>
+  </actuator>
+  <sensor>
+    <framequat name="imu_quat" objtype="site" objname="imu"/>
+    <gyro name="imu_gyro" site="imu"/>
+    <accelerometer name="imu_acc" site="imu"/>
+  </sensor>
+</mujoco>
