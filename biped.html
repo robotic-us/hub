@@ -13,7 +13,7 @@
   <div class="container AppHeader-top">
     <a class="mark" href="./" aria-label="RoboticUs Hub 홈"><i data-ic="robot"></i></a>
     <nav class="crumb" aria-label="위치"><a href="./">카드 목록</a><span class="sep">/</span><strong><a href="biped.html"><span class="mono muted">RU-0001</span> biped</a></strong></nav>
-    <nav class="AppHeader-nav"><a href="./#cards">카드 목록</a><a href="./#hackathon">해커톤</a><a href="./#add">카드 올리기</a></nav>
+    <nav class="AppHeader-nav"><a href="./#cards">카드 목록</a><a href="./#hackathon">해커톤</a><a href="./#add">카드 형식</a></nav>
   </div>
 </header>
 
@@ -128,7 +128,7 @@
       </div>
     </div>
     <aside class="Box bom-3d" aria-label="부위별 3D 보기">
-      <div class="Box-header"><h3><i data-ic="cube"></i> 부위로 보기</h3></div>
+      <div class="Box-header"><h3><span class="no">도 2</span> 부위로 보기</h3></div>
       <div class="viewer tall" id="bomViewer"><div class="msg">3D 모델 불러오는 중…</div><span class="hint" id="bomHint">부위를 누르면 해당 부품 줄</span></div>
       <div class="regions gfilt" id="regions" role="group" aria-label="부위"></div>
       <p class="muted fine" id="regionNote"></p>
@@ -183,7 +183,7 @@ python -m mujoco.viewer --mjcf=biped_v7_B.xml</pre></div>
     <p class="muted">실물에서 매 제어 주기마다 기록하는 값입니다. 첫 데이터셋은 보행이 되면 공개하며, 기록마다 어느 설계로 찍었는지가 같이 남습니다.</p>
     <div class="grid2">
       <div class="Box">
-        <div class="Box-header"><h3><i data-ic="file"></i> <span class="mono">biped_msgs/msg/JointStateModel.msg</span></h3></div>
+        <div class="Box-header"><h3><span class="mono">biped_msgs/msg/JointStateModel.msg</span></h3></div>
         <div class="table-wrap"><table>
           <thead><tr><th>필드</th><th>형식</th><th>설명</th></tr></thead>
           <tbody id="schema"></tbody>
@@ -283,7 +283,7 @@ $('tbGrid').innerHTML = [
 $('ladder').innerHTML = ladderHTML(card);
 // 개요 외 시트: 표제란을 한 줄 요약으로 접는다(내용이 위에서 시작하게). 펼치기는 시트를 바꾸면 다시 접힘.
 const rungs = ladder(card);
-$('tbSumV').textContent = `${card.latest_build} · ${card.joints.length} DoF · ${card.mass_kg_cad} kg CAD · ${card.actuator.model} × ${card.joints.length} · 부품표 ${card.bom.length}줄 · 재현 사다리 ${rungs.filter(r => r.state === 'done').length}/${rungs.length}`;
+$('tbSumV').textContent = `${card.latest_build} · ${card.joints.length} DoF · ${card.mass_kg_cad} kg CAD · ${card.actuator.model} × ${card.joints.length} · 부품표 ${card.bom.length}줄 · 재현 사다리 ${rungs.length}단 중 ${rungs.filter(r => r.state === 'done').length}단`;
 const tb = document.querySelector('.tblock');
 const setOpen = open => { tb.classList.toggle('expanded', open); $('tbOpen').setAttribute('aria-expanded', open); $('tbOpen').textContent = open ? '표제란 접기 −' : '표제란 펼치기 +'; };
 const syncSheet = () => { tb.classList.toggle('compact', document.querySelector('[data-tab][aria-current]')?.dataset.tab !== 'overview'); setOpen(false); };

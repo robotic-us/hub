@@ -96,7 +96,7 @@ export function ladder(card) {
 export function ladderHTML(card) {
   const rungs = ladder(card), done = rungs.filter(r => r.state === 'done').length;
   const lbl = { done: '달성', part: '일부', todo: '미달성' };
-  return `<div class="ld-head"><span class="tb-k">재현 사다리</span><span class="muted">다른 팀이 이 로봇을 다시 만들기까지 · 근거가 있는 단만 채움</span><b class="mono">${done}/${rungs.length}</b></div>
+  return `<div class="ld-head"><span class="tb-k">재현 사다리</span><span class="muted">다른 팀이 이 로봇을 다시 만들기까지 · 근거가 있는 단만 채움</span><span class="ld-key"><i class="k done"></i>달성 <i class="k part"></i>일부 <i class="k todo"></i>기록 없음</span><b class="mono">${rungs.length}단 중 ${done}단</b></div>
   <ol class="ld">${rungs.map((r, i) => `<li class="${r.state}">
     <span class="bar" aria-hidden="true"><i style="width:${r.state === 'done' ? 100 : r.state === 'part' ? Math.round(r.frac * 100) : 0}%"></i></span>
     <span class="no">${String(i + 1).padStart(2, '0')}</span><b>${esc(r.name)}</b> <span class="sr-only">(${lbl[r.state]})</span>
@@ -107,7 +107,7 @@ export function ladderHTML(card) {
 export function ladderMiniHTML(card) {
   const rungs = ladder(card), done = rungs.filter(r => r.state === 'done').length;
   const lbl = { done: '달성', part: '일부', todo: '미달성' };
-  return `<div class="ld-head"><span class="tb-k">재현 사다리</span><span class="ld-key"><i class="k done"></i>달성 <i class="k part"></i>일부 <i class="k todo"></i>기록 없음</span><b class="mono">${done}/${rungs.length}</b></div>
+  return `<div class="ld-head"><span class="tb-k">재현 사다리</span><span class="ld-key"><i class="k done"></i>달성 <i class="k part"></i>일부 <i class="k todo"></i>기록 없음</span><b class="mono">${rungs.length}단 중 ${done}단</b></div>
   <ol class="ld mini">${rungs.map((r, i) => `<li class="${r.state}" title="${esc(r.note)}">
     <span class="bar" aria-hidden="true"><i style="width:${r.state === 'done' ? 100 : r.state === 'part' ? Math.round(r.frac * 100) : 0}%"></i></span>
     <span class="no">${String(i + 1).padStart(2, '0')}</span><b>${esc(r.name)}</b> <span class="sr-only">(${lbl[r.state]}: ${esc(r.note)})</span></li>`).join('')}</ol>`;

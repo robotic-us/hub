@@ -1,6 +1,9 @@
 /* RoboticUs Hub — 빌드 트래블러 톤: 종이 + 잉크 네이비 + 주홍 1색. radius ≤2px, 그림자 없음.
    초록(--success)은 검증·완료 상태에만 쓴다. */
+/* Pretendard: 서브셋(480KB · KS X 1001 한글 2350 + 사이트 사용 글자, auto/tools/subset_font.py)을 먼저 보고,
+   거기 없는 글자만 전체 파일(2MB)을 받음 — 같은 이름 규칙은 나중에 선언한 것이 먼저 쓰임 */
 @font-face { font-family: "Pretendard Variable"; src: url(vendor/fonts/PretendardVariable.woff2) format("woff2-variations"); font-weight: 45 920; font-display: swap; }
+@font-face { font-family: "Pretendard Variable"; src: url(vendor/fonts/PretendardVariable-subset.woff2) format("woff2-variations"); font-weight: 45 920; font-display: swap; }
 @font-face { font-family: "JetBrains Mono"; src: url(vendor/fonts/JetBrainsMono-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "JetBrains Mono"; src: url(vendor/fonts/JetBrainsMono-SemiBold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
 :root {
@@ -73,14 +76,15 @@ svg.ic { width: 16px; height: 16px; flex: none; vertical-align: text-bottom; fil
 .Label--success { color: var(--success); border-color: var(--success); }
 .Label--attention { color: var(--attention); border-color: var(--attention); }
 .Label--accent { color: var(--accent); border-color: var(--accent); }
-.topic { display: inline-block; padding: 0 8px; font: 12px/22px var(--mono); border: 1px solid var(--border); border-radius: var(--r); color: var(--fg); }
-.topics { display: flex; flex-wrap: wrap; gap: 6px; }
+.topics { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; font-size: 12px; }
 
 /* ── Box ───────────────────────────── */
-.Box { border: 1px solid var(--border); border-radius: var(--r); background: var(--canvas); min-width: 0; }
+/* 상자 = 도면 틀: 잉크 1px 테두리, 머리는 배경 없이 '표 n · 이름' 캡션 + 잉크 선 */
+.Box { border: 1px solid var(--fg); border-radius: var(--r); background: var(--canvas); min-width: 0; }
 .Box + .Box { margin-top: 16px; }
-.Box-header { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 12px 16px; background: var(--subtle); border-bottom: 1px solid var(--border); border-radius: var(--r) var(--r) 0 0; min-height: 50px; }
-.Box-header h3 { font-size: 14px; display: flex; align-items: center; gap: 8px; }
+.Box-header { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 16px; border-bottom: 1px solid var(--fg); min-height: 48px; }
+.Box-header h3 { font-size: 14px; display: flex; align-items: baseline; gap: 8px; }
+.Box-header h3 .no, .cap .no { font: 600 12px var(--mono); color: var(--fg); white-space: nowrap; }
 .Box-header .right { margin-left: auto; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .Box-body { padding: 16px; }
 .Box-row { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; border-top: 1px solid var(--border-muted); }
@@ -152,8 +156,8 @@ td.nw { white-space: nowrap; }
 .sheets a { display: flex; align-items: baseline; gap: 8px; padding: 10px 16px; border-left: 1px solid var(--border); color: var(--fg); white-space: nowrap; min-width: 0; }
 .sheets a:hover { background: var(--row-hover); text-decoration: none; }
 .sheets .no { font: 600 11px var(--mono); color: var(--muted); }
-.sheets a[aria-current="page"] { font-weight: 600; box-shadow: inset 0 -3px 0 var(--point); }
-.sheets a[aria-current="page"] .no { color: var(--point); }
+.sheets a[aria-current="page"] { font-weight: 600; background: var(--fg); color: var(--canvas); }
+.sheets a[aria-current="page"] .no { color: var(--canvas); opacity: .75; }
 .tb-act { grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 10px 16px; border-top: 1px solid var(--fg); }
 .tb-act .right { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
 /* 개요 외 시트: 표제란을 한 줄 요약으로 접음 */
@@ -234,7 +238,7 @@ table.fields td.prose { font: 13px/1.5 var(--font); }
 .h-sec { font-size: 16px; margin: 40px 0 12px; }
 table.spec td:first-child { white-space: nowrap; font-weight: 600; }
 table.spec td small { display: block; font-size: 12px; color: var(--muted); }
-table.spec th { font-size: 12px; color: var(--muted); font-weight: 500; background: var(--subtle); }
+table.spec th { font-size: 12px; color: var(--muted); font-weight: 500; border-bottom: 1px solid var(--fg); }
 table.spec.hack td:first-child { font-weight: 400; width: 48px; }
 
 /* 3D 뷰어 */
@@ -246,7 +250,7 @@ table.spec.hack td:first-child { font-weight: 400; width: 48px; }
 .viewer .hint { position: absolute; right: 12px; bottom: 10px; font-size: 12px; color: var(--muted); pointer-events: none; }
 /* 부품표 ↔ 3D */
 .bom3d { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start; }
-.bom3d > .Box { margin-bottom: 0; }
+.bom3d > .Box { margin: 0; }
 .bom-3d { position: sticky; top: 16px; }
 .viewer.tall { aspect-ratio: 4 / 5; border-radius: 0; }
 .regions { padding: 10px 16px; border-top: 1px solid var(--border); row-gap: 4px; }
@@ -261,7 +265,7 @@ table.spec.hack td:first-child { font-weight: 400; width: 48px; }
 /* 가공·조립·배선: 상자+번호 알약 대신 '공정 n' 괘선 줄 (주기 1·첨부 1과 같은 어휘) */
 .ops { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--fg); }
 .ops li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
-.ops .no { font: 600 12px/1.5rem var(--mono); color: var(--point); white-space: nowrap; }
+.ops .no { font: 600 12px/1.5rem var(--mono); color: var(--fg); white-space: nowrap; }
 .ops b { line-height: 1.5rem; }
 .ops .when { margin-left: 8px; color: var(--muted); }
 .ops p { margin: 2px 0 0; font-size: 14px; }
@@ -301,7 +305,7 @@ tr.hot .rg { color: var(--point); font-weight: 600; }
 
 /* 주기(도면 note): 번호 + 본문, 위아래 괘선 */
 .note { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px solid var(--fg); border-bottom: 1px solid var(--border); }
-.note .no { font: 600 12px/1.5rem var(--mono); color: var(--point); white-space: nowrap; }
+.note .no { font: 600 12px/1.5rem var(--mono); color: var(--fg); white-space: nowrap; }
 .note b { margin-right: 6px; }
 
 /* 코드 블록 */
@@ -329,7 +333,7 @@ tr.hot .rg { color: var(--point); font-weight: 600; }
 .gfilt button .mono { font-size: 12px; color: var(--muted); }
 .gfilt button.warn .mono { color: var(--point); }
 .gfilt button:hover { text-decoration: underline; }
-.gfilt button[aria-pressed="true"] { font-weight: 600; text-decoration: underline 2px var(--point); text-underline-offset: 6px; }
+.gfilt button[aria-pressed="true"] { font-weight: 600; text-decoration: underline 2px var(--fg); text-underline-offset: 6px; }
 
 .blankslate { padding: 32px; text-align: center; }
 .blankslate h3 { font-size: 20px; margin: 8px 0 4px; }
@@ -365,7 +369,7 @@ footer.foot a { color: var(--muted); }
 .sim-run { max-width: 640px; }
 /* 첨부: 파일 헤더 상자 대신 괘선 한 줄 (도면의 '첨부 1') */
 .att { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; padding: 10px 0; border-top: 1px solid var(--fg); border-bottom: 1px solid var(--border); font-size: 13px; }
-.att .no { font: 600 12px var(--mono); color: var(--point); white-space: nowrap; }
+.att .no { font: 600 12px var(--mono); color: var(--fg); white-space: nowrap; }
 .att > span:nth-child(2) { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
 .att .textbtn { font-size: 13px; }
 
@@ -389,7 +393,7 @@ footer.foot a { color: var(--muted); }
 .fig-cap b { color: var(--fg); font-weight: 600; }
 .textbtn { margin-left: auto; padding: 0; border: 0; background: none; color: var(--accent); font: 12px var(--font); cursor: pointer; }
 .textbtn:hover { text-decoration: underline; }
-.textbtn[aria-expanded="true"] { color: var(--point); }
+.textbtn[aria-expanded="true"] { color: var(--fg); }
 .ov-rev { margin-top: 24px; border-top: 1px solid var(--fg); }
 .ov-head { display: flex; align-items: baseline; gap: 12px; padding: 12px 0 8px; font-size: 12px; }
 .ov-head a { margin-left: auto; }

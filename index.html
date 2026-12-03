@@ -21,7 +21,7 @@
     <span class="tb-k">색인</span>
     <a href="#cards" data-tab="cards"><span class="t">카드 목록</span><span class="no">1장</span></a>
     <a href="#hackathon" data-tab="hackathon"><span class="t">제1회 해커톤</span><span class="no" id="cHack"></span></a>
-    <a href="#add" data-tab="add"><span class="t">카드 올리기</span><span class="no">형식</span></a>
+    <a href="#add" data-tab="add"><span class="t">카드 형식</span><span class="no">파일 2개</span></a>
   </nav>
   <!-- 카드 목록 -->
   <section data-panel="cards">
@@ -58,7 +58,7 @@
 
     <div class="rcard empty">
       <span class="tb-k">RU-0002</span>
-      <p class="muted">빈 칸 — 제2회 로봇 해커톤(2027년 1월) 참가 팀이 같은 형식으로 올립니다. <a href="#add">카드 올리는 방법</a></p>
+      <p class="muted">빈 칸 — 제2회 로봇 해커톤(2027년 1월) 참가 팀이 같은 형식으로 올립니다. <a href="#add">카드 형식 보기</a></p>
     </div>
 
     <h2 class="h-sec">카드에 담기는 것</h2>
@@ -90,11 +90,11 @@
     </table></div>
   </section>
 
-  <!-- 카드 올리기 -->
+  <!-- 카드 형식 -->
   <section data-panel="add" hidden class="add">
     <div class="hub-head">
       <div>
-        <span class="tb-k">카드 올리기 · 파일 두 개</span>
+        <span class="tb-k">카드 형식 · 파일 두 개</span>
         <h1>card.json과 revisions.json이면 카드 한 장</h1>
         <p class="muted">업로드 화면은 없습니다. 로봇 저장소에 두 파일을 두고 이슈로 주소를 알려 주세요. 아래 표의 오른쪽 열은 biped 카드의 실제 값입니다.</p>
       </div>
@@ -167,15 +167,14 @@ $('rcGrid').innerHTML = [
 $('rcLadder').innerHTML = ladderMiniHTML(card);
 $('rcSim').textContent = `시뮬 모델 ${card.sim_version} · 드래그 회전`;
 // 칩은 표제란에 없는 것만(형식·도구). 자유도·구동기·라이선스는 표제란에 이미 있다.
-$('rcChips').innerHTML = ['이족보행', 'URDF · MJCF', 'MuJoCo']
-  .map(t => `<span class="topic">${esc(t)}</span>`).join('');
+$('rcChips').innerHTML = `<span class="tb-k">분류</span> <span class="mono">${['이족보행', 'URDF · MJCF', 'MuJoCo'].map(esc).join(' · ')}</span>`;
 
 $('rowVer').textContent = `${card.latest_build} (${latest.date}). 시뮬 모델은 ${card.sim_version}`;
 $('rowBom').textContent = `${card.bom.length}줄, 그중 ${sourced}줄 구매처 확정. 금액·리드타임 미집계`;
 $('rowSim').textContent = `${card.sim_version} URDF·MJCF와 메시, 관절 ${card.joints.length}개 (내려받기 가능)`;
 $('rowRev').textContent = `${revs[0].id}부터 ${revs.at(-1).id}까지 ${revs.length}판, 폐기한 갈래 포함`;
 
-// 카드 올리기: 필드 표. 오른쪽 열은 지금 card.json·revisions.json 값에서 계산한다.
+// 카드 형식: 필드 표. 오른쪽 열은 지금 card.json·revisions.json 값에서 계산한다.
 const nul = v => v == null;
 const real = card.real, rv = revs.at(-1);
 const unsourced = card.bom.length - sourced;
