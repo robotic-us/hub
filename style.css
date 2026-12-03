@@ -107,3 +107,4 @@ footer { padding: 32px 0 48px; color: var(--soft); font-size: 13px; border-top: 
   section.block { padding: 40px 0; }
 }
 .nowrap2 td:nth-child(-n+2) { white-space: nowrap; overflow-wrap: normal; }
+.nowrap1 td:first-child { white-space: nowrap; overflow-wrap: normal; }
