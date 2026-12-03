@@ -76,17 +76,6 @@ export function copyButtons(root = document) {
   });
 }
 
-// 진행 단계 → 막대 + 체크리스트
-export function stagesHTML(stages) {
-  const ic = { done: 'checkcircle', now: 'now', todo: 'circle' };
-  const lbl = { done: '완료', now: '진행 중', todo: '예정' };
-  const n = stages.length, done = stages.filter(s => s.state === 'done').length;
-  return `<div class="progress" role="img" aria-label="${n}단계 중 ${done}단계 완료">${
-    stages.map(s => s.state === 'todo' ? '' : `<span class="${s.state}" style="width:${100 / n}%"></span>`).join('')}</div>
-  <ol class="steps">${stages.map(s => `<li class="${s.state}"><span class="st" title="${lbl[s.state]}">${icon(ic[s.state])}</span>
-    <div><b>${esc(s.name)}</b> <span class="sr">${s.state === 'now' ? '<span class="Label Label--attention">진행 중</span>' : ''}</span><small>${esc(s.note)}</small></div></li>`).join('')}</ol>`;
-}
-
 // 재현 사다리: "다른 팀이 이 로봇을 다시 만들 수 있기까지" 6단. card.json에 근거가 있는 단만 채운다.
 // state: done(근거 있음) · part(일부, 비율 표시) · todo(근거 없음 — 지어내지 않음)
 export function ladder(card) {
@@ -112,6 +101,16 @@ export function ladderHTML(card) {
     <span class="bar" aria-hidden="true"><i style="width:${r.state === 'done' ? 100 : r.state === 'part' ? Math.round(r.frac * 100) : 0}%"></i></span>
     <span class="no">${String(i + 1).padStart(2, '0')}</span><b>${esc(r.name)}</b> <span class="sr-only">(${lbl[r.state]})</span>
     <small>${esc(r.note)}</small>${r.sub ? `<small class="sub">${esc(r.sub)}</small>` : ''}</li>`).join('')}</ol>`;
+}
+
+// 홈 카드용 짧은 사다리: 막대 + 단 이름만 (설명은 카드 페이지에)
+export function ladderMiniHTML(card) {
+  const rungs = ladder(card), done = rungs.filter(r => r.state === 'done').length;
+  const lbl = { done: '달성', part: '일부', todo: '미달성' };
+  return `<div class="ld-head"><span class="tb-k">재현 사다리</span><span class="ld-key"><i class="k done"></i>달성 <i class="k part"></i>일부 <i class="k todo"></i>기록 없음</span><b class="mono">${done}/${rungs.length}</b></div>
+  <ol class="ld mini">${rungs.map((r, i) => `<li class="${r.state}" title="${esc(r.note)}">
+    <span class="bar" aria-hidden="true"><i style="width:${r.state === 'done' ? 100 : r.state === 'part' ? Math.round(r.frac * 100) : 0}%"></i></span>
+    <span class="no">${String(i + 1).padStart(2, '0')}</span><b>${esc(r.name)}</b> <span class="sr-only">(${lbl[r.state]}: ${esc(r.note)})</span></li>`).join('')}</ol>`;
 }
 
 // 부품표 줄 → 몸 부위. card.json에 링크 필드가 없으므로 설명에 위치 단서가 '글자로' 있는 줄만 묶는다.

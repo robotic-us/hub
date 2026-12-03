@@ -3,156 +3,107 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RoboticUs Hub</title>
-<meta name="description" content="로봇 한 대의 설계, 부품, 시뮬레이션 모델, 구동기 모델, 데이터를 한 묶음으로 공개하는 곳">
+<title>RoboticUs Hub · 제작 이력 카드</title>
+<meta name="description" content="로봇 한 대의 설계, 부품, 시뮬레이션 모델, 리비전 기록을 제작 이력 카드 한 장으로 공개하는 곳">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "three/examples/jsm/": "./vendor/jsm/" } }</script>
-<style>
-  .orghead { display: flex; gap: 16px; align-items: center; padding: 24px 0 16px; }
-  .orghead .mark { width: 72px; height: 72px; border-radius: 12px; }
-  .orghead .mark svg.ic { width: 40px; height: 40px; stroke-width: 1.2; }
-  .orghead h1 { font-size: 24px; }
-  .orghead p { color: var(--muted); margin-top: 4px; }
-  .orghead .meta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; color: var(--muted); font-size: 12px; }
-  .orghead .meta span { display: inline-flex; gap: 4px; align-items: center; }
-  .pinned { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 16px; padding: 16px; }
-  .pinned .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 16px 0; }
-  .pinned .stats div { border: 1px solid var(--border-muted); border-radius: 6px; padding: 8px 12px; }
-  .pinned .stats small { display: block; color: var(--muted); font-size: 12px; }
-  .pinned .stats b { font-size: 16px; }
-  .h-section { font-size: 16px; font-weight: 400; margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
-  * + .h-section { margin-top: 24px; }
-  .upcoming { border-style: dashed; }
-  @media (max-width: 767px) { .pinned { grid-template-columns: minmax(0, 1fr); } .pinned .viewer { height: 260px; } .orghead .mark { width: 48px; height: 48px; } }
-</style>
 </head>
 <body>
 <header class="AppHeader">
   <div class="container AppHeader-top">
     <a class="mark" href="./" aria-label="RoboticUs Hub 홈"><i data-ic="robot"></i></a>
     <nav class="crumb" aria-label="위치"><strong><a href="./">RoboticUs Hub</a></strong></nav>
-    <nav class="AppHeader-nav"><a href="#add">문서</a><a href="https://github.com/robotic-us">GitHub</a></nav>
+    <nav class="AppHeader-nav"><a href="https://github.com/robotic-us">GitHub</a></nav>
   </div>
   <div class="container">
-    <div class="orghead">
-      <span class="mark"><i data-ic="robot"></i></span>
-      <div>
-        <h1>RoboticUs Hub</h1>
-        <p>만든 로봇을, 다른 사람이 그대로 다시 만들 수 있게.</p>
-        <div class="meta">
-          <span><i data-ic="people"></i> 로보틱어스 · 엔젤로보틱스</span>
-          <span><i data-ic="link"></i> <a href="https://github.com/robotic-us">github.com/robotic-us</a></span>
-        </div>
-      </div>
-    </div>
-    <nav class="UnderlineNav" aria-label="허브">
-      <a href="#overview" data-tab="overview"><i data-ic="book"></i><span class="t">개요</span></a>
-      <a href="#robots" data-tab="robots"><i data-ic="robot"></i><span class="t">로봇</span><span class="Counter">1</span></a>
-      <a href="#hackathon" data-tab="hackathon"><i data-ic="repo"></i><span class="t">해커톤</span><span class="Counter" id="cHack"></span></a>
-      <a href="#add" data-tab="add"><i data-ic="upload"></i><span class="t">로봇 올리기</span></a>
+    <nav class="UnderlineNav plain" aria-label="허브">
+      <a href="#cards" data-tab="cards"><span class="t">카드</span><span class="n">1</span></a>
+      <a href="#hackathon" data-tab="hackathon"><span class="t">제1회 해커톤</span><span class="n" id="cHack"></span></a>
+      <a href="#add" data-tab="add"><span class="t">카드 올리기</span></a>
     </nav>
   </div>
 </header>
 
 <main class="container page">
-  <!-- 개요 -->
-  <section data-panel="overview" class="layout">
-    <div>
-      <h2 class="h-section">고정된 로봇</h2>
-      <div class="Box"><div class="pinned">
-        <div>
-          <div class="repo-name"><i data-ic="repo"></i><a href="biped.html">biped</a><span class="Label"><i data-ic="lock"></i> 비공개</span><span class="Label Label--attention">부품 발주 중</span></div>
-          <p class="repo-desc">엔젤로보틱스 phact 구동기 12개로 움직이는 다리 전용 이족 로봇. 학습한 보행 정책을 Jetson에서 실행합니다.</p>
-          <div class="stats" id="stats"></div>
-          <div id="stages"></div>
-          <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
-            <a class="btn btn-primary" href="biped.html">로봇 페이지 열기</a>
-            <a class="btn" href="biped.html#build"><i data-ic="package"></i> 부품표</a>
-            <a class="btn" href="biped_sim_v7-B.zip" download><i data-ic="download"></i> 시뮬레이션 모델</a>
-          </div>
+  <!-- 카드 목록 -->
+  <section data-panel="cards">
+    <div class="hub-head">
+      <div>
+        <span class="tb-k">RoboticUs Hub · 제작 이력 카드</span>
+        <h1>다른 팀이 그대로 다시 만들 수 있는 로봇</h1>
+        <p class="muted">로봇 한 대마다 카드 한 장. 사양과 부품표, 시뮬레이션 모델, 무엇이 부러져서 바꿨는지까지 같은 버전으로 묶습니다.</p>
+      </div>
+      <ol class="hub-legend" aria-label="카드 읽는 법">
+        <li><span class="no">A</span><b>표제란</b><small>Rev · 질량 · 구동기 · 부품표</small></li>
+        <li><span class="no">B</span><b>재현 사다리</b><small>근거가 있는 단만 채움</small></li>
+        <li><span class="no">C</span><b>리비전 표</b><small>실패와 수정 이력</small></li>
+      </ol>
+    </div>
+
+    <div class="cardlist-head"><span class="mono">카드 1장</span><span class="muted">2027년 1월 제2회 로봇 해커톤부터 참가 팀 카드가 추가됩니다.</span></div>
+
+    <article class="rcard" aria-labelledby="rc1">
+      <div class="rc-name">
+        <span class="tb-k">RU-0001</span>
+        <h2 id="rc1"><a href="biped.html">biped</a></h2>
+        <span class="org">robotic-us · 레퍼런스 이족보행 로봇</span>
+        <p>엔젤로보틱스 phact 구동기 12개로 움직이는 다리 전용 이족 로봇. 학습한 보행 정책을 Jetson에서 실행합니다.</p>
+        <div class="labels"><span class="Label"><i data-ic="lock"></i> 비공개</span><span class="Label Label--attention" id="rcStage" hidden></span></div>
+      </div>
+      <dl class="tb-grid rc-grid" id="rcGrid"></dl>
+      <div class="rc-3d"><div class="viewer square" id="heroViewer" aria-label="biped 시뮬레이션 모델 3D, 드래그해서 돌려 볼 수 있음"><div class="msg">3D 모델 불러오는 중…</div><span class="hint" id="rcSim"></span></div></div>
+      <div class="rc-ladder" id="rcLadder"></div>
+      <div class="rc-act">
+        <div class="topics" id="rcChips"></div>
+        <div class="right">
+          <a class="btn" href="biped.html#history">리비전 표</a>
+          <a class="btn" href="biped.html#build">부품표</a>
+          <a class="btn btn-primary" href="biped.html">카드 열기</a>
         </div>
-        <div class="viewer square" id="heroViewer" aria-label="biped 3D 모델, 드래그해서 돌려 볼 수 있음"><div class="msg">3D 모델 불러오는 중…</div><span class="hint">드래그 회전</span></div>
-      </div></div>
-
-      <div class="Box" style="margin-top:24px">
-        <div class="Box-header"><h3><i data-ic="book"></i> README.md</h3></div>
-        <article class="markdown">
-          <h2>로봇 카드</h2>
-          <p>로봇 한 대의 설계 파일, 부품 목록, 시뮬레이션 모델, 구동기 모델, 그리고 그 로봇에서 나온 데이터를 한 묶음으로 공개합니다. 받아 가는 사람은 주문하고, 시뮬레이션을 돌리고, 같은 몸에서 나온 데이터로 학습할 수 있습니다.</p>
-          <p>데이터만 올리면 어느 몸에서 나온 건지 알 수 없어 다시 쓰기 어렵습니다. 카드는 데이터와 그 데이터를 만든 몸을 같은 버전으로 묶습니다.</p>
-          <table>
-            <thead><tr><th>항목</th><th>받는 사람이 할 수 있는 일</th><th>biped에서는</th></tr></thead>
-            <tbody>
-              <tr><td><b>빌드 버전</b></td><td>어떤 설계에서 나온 결과인지 추적</td><td id="rowVer"></td></tr>
-              <tr><td><b>설계와 부품</b></td><td>똑같이 주문하고 가공·출력</td><td id="rowBom"></td></tr>
-              <tr><td><b>시뮬레이션 모델</b></td><td>실물 없이 먼저 돌려 보기</td><td>URDF·MJCF와 메시 13개, 관절 12개</td></tr>
-              <tr><td><b>구동기 모델</b></td><td>시뮬레이션과 실물의 차이 줄이기</td><td>phact-401 사양. 마찰·발열 모델은 실측 후 추가</td></tr>
-              <tr><td><b>데이터</b></td><td>같은 몸으로 학습하고 비교</td><td>관절 위치·속도·전류·온도 12축, 기록마다 설계 해시</td></tr>
-            </tbody>
-          </table>
-        </article>
       </div>
+    </article>
+
+    <div class="rcard empty">
+      <span class="tb-k">RU-0002</span>
+      <p class="muted">빈 칸 — 제2회 로봇 해커톤(2027년 1월) 참가 팀이 같은 형식으로 올립니다. <a href="#add">카드 올리는 방법</a></p>
     </div>
 
-    <aside class="sidebar">
-      <div class="sec">
-        <h2>About</h2>
-        <p>로봇을 다시 만들 수 있게 하는 공개 저장소 모음. 제1회 로봇 해커톤의 10팀과 레퍼런스 로봇 biped가 올라와 있습니다.</p>
-        <ul class="meta-list">
-          <li><i data-ic="robot"></i> 로봇 카드 <b>1</b></li>
-          <li><i data-ic="repo"></i> 해커톤 저장소 <b id="sHack"></b></li>
-          <li><i data-ic="calendar"></i> 제2회 해커톤 <b>2027년 1월</b></li>
-        </ul>
-      </div>
-      <div class="sec">
-        <h2>최근 활동</h2>
-        <div id="activity"></div>
-      </div>
-      <div class="sec">
-        <h2>내 로봇 올리기</h2>
-        <p style="font-size:14px" class="muted">GitHub 저장소 하나면 됩니다. 형식은 biped를 따라 하면 됩니다.</p>
-        <a class="btn" href="#add" style="width:100%;justify-content:center">올리는 방법 보기</a>
-      </div>
-    </aside>
-  </section>
-
-  <!-- 로봇 -->
-  <section data-panel="robots" hidden>
-    <div class="Box repo-row">
-      <div class="Box-header"><h3>로봇 카드</h3><span class="Counter">1</span></div>
-      <div class="Box-row"><div class="grow">
-        <div class="repo-name"><a href="biped.html">biped</a><span class="Label"><i data-ic="lock"></i> 비공개</span></div>
-        <p class="repo-desc">엔젤로보틱스 phact 구동기 12개로 움직이는 다리 전용 이족 로봇.</p>
-        <div class="repo-meta" id="bipedMeta"></div>
-      </div></div>
-      <div class="Box-row upcoming"><div class="grow blankslate">
-        <i data-ic="calendar"></i>
-        <h3>제2회 로봇 해커톤 로봇이 여기에 올라옵니다</h3>
-        <p class="muted">2027년 1월부터 참가 팀이 같은 카드 형식으로 올립니다.</p>
-      </div></div>
-    </div>
+    <h2 class="h-sec">카드에 담기는 것</h2>
+    <div class="Box"><table class="spec">
+      <thead><tr><th>칸</th><th>받는 사람이 할 수 있는 일</th><th>biped 카드에서는</th></tr></thead>
+      <tbody>
+        <tr><td>표제란 · Rev</td><td>어떤 설계에서 나온 결과인지 추적</td><td id="rowVer"></td></tr>
+        <tr><td>부품표</td><td>똑같이 주문하고 가공·출력</td><td id="rowBom"></td></tr>
+        <tr><td>시뮬레이션 모델</td><td>실물 없이 먼저 돌려 보기</td><td id="rowSim"></td></tr>
+        <tr><td>구동기 모델</td><td>시뮬레이션과 실물의 차이 줄이기</td><td>phact-401 사양. 마찰·발열 모델은 실측 후 추가</td></tr>
+        <tr><td>리비전 표</td><td>같은 실수를 반복하지 않기</td><td id="rowRev"></td></tr>
+        <tr><td>데이터</td><td>같은 몸으로 학습하고 비교</td><td>형식만 정의(관절 12축 위치·속도·전류·온도, 기록마다 설계 해시). 공개 데이터 없음</td></tr>
+      </tbody>
+    </table></div>
   </section>
 
   <!-- 해커톤 -->
   <section data-panel="hackathon" hidden>
-    <div class="Subhead"><h2>제1회 로봇 해커톤</h2></div>
-    <p class="muted">2026년 8월, 서울대·KAIST 10팀 30명이 100시간 동안 만들었고 10팀 모두 로봇을 움직였습니다. 저장소는 공개돼 있지만 카드 형식 이전이라 구성이 팀마다 다릅니다.</p>
-    <div class="Box repo-row">
-      <div class="Box-header">
-        <input class="input" id="hackSearch" type="search" placeholder="저장소, 팀, 로봇 찾기" aria-label="저장소 찾기" style="flex:1;max-width:400px">
-        <div class="right muted" id="hackCount"></div>
+    <div class="hub-head">
+      <div>
+        <span class="tb-k">제1회 로봇 해커톤 · 2026년 8월</span>
+        <h1>10팀, 100시간, 10대 모두 움직임</h1>
+        <p class="muted">서울대·KAIST 10팀 30명이 만들었습니다. 저장소는 공개돼 있지만 카드 형식 이전이라 구성이 팀마다 다릅니다. 카드로 옮겨지면 위 목록에 번호가 붙습니다.</p>
       </div>
-      <div id="hack"></div>
     </div>
+    <div class="Box"><table class="spec hack">
+      <thead><tr><th>#</th><th>팀</th><th>만든 것</th><th>저장소</th></tr></thead>
+      <tbody id="hack"></tbody>
+    </table></div>
   </section>
 
-  <!-- 로봇 올리기 -->
+  <!-- 카드 올리기 -->
   <section data-panel="add" hidden class="layout">
     <div>
       <div class="Box">
-        <div class="Box-header"><h3><i data-ic="book"></i> 로봇 올리기</h3></div>
+        <div class="Box-header"><h3>카드 올리기</h3></div>
         <article class="markdown">
-          <p>지금은 GitHub 저장소 하나면 됩니다. 업로드 화면은 아직 없습니다.</p>
+          <p>지금은 GitHub 저장소 하나면 됩니다. 업로드 화면은 없습니다.</p>
           <h3>1. 몸을 정의하는 파일을 둔다</h3>
           <p>관절 순서와 범위, 질량, 구동기를 적은 <code>config/robot.yaml</code>. biped의 것을 복사해 고치면 됩니다.</p>
           <h3>2. 설계와 부품표를 같은 저장소에 넣는다</h3>
@@ -161,8 +112,10 @@
 B6001ZZ,깊은홈 볼베어링 6001ZZ,2,MISUMI B6001ZZ</pre></div>
           <h3>3. 시뮬레이션 모델을 함께 만든다</h3>
           <p>URDF나 MJCF와 메시. 설계를 바꿀 때 다시 생성되게 해 두면 버전이 어긋나지 않습니다.</p>
-          <h3>4. 데이터를 기록할 때 설계 버전을 같이 남긴다</h3>
-          <p>기록마다 <code>robot.yaml</code> 해시와 git 커밋을 적습니다. biped의 <code>control/jetson/bin/record.sh</code>가 그렇게 합니다.</p>
+          <h3>4. 리비전마다 무엇이 문제였는지 남긴다</h3>
+          <p>판마다 "무엇이 부러졌나 / 무엇을 바꿨나" 한 줄. 카드의 리비전 표가 됩니다.</p>
+          <h3>5. 데이터를 기록할 때 설계 버전을 같이 남긴다</h3>
+          <p>기록마다 <code>robot.yaml</code> 해시와 git 커밋을 적습니다.</p>
         </article>
       </div>
     </div>
@@ -177,6 +130,7 @@ B6001ZZ,깊은홈 볼베어링 6001ZZ,2,MISUMI B6001ZZ</pre></div>
         <ul class="meta-list">
           <li><i data-ic="repo"></i> <a href="biped.html">biped (예시 카드)</a></li>
           <li><i data-ic="file"></i> <a href="card.json">card.json 형식</a></li>
+          <li><i data-ic="file"></i> <a href="revisions.json">revisions.json 형식</a></li>
         </ul>
       </div>
     </aside>
@@ -184,35 +138,44 @@ B6001ZZ,깊은홈 볼베어링 6001ZZ,2,MISUMI B6001ZZ</pre></div>
 </main>
 
 <footer class="foot"><div class="container">
-  <span class="mark" style="width:24px;height:24px;border-radius:6px"><i data-ic="robot"></i></span>
+  <span class="mark" style="width:24px;height:24px"><i data-ic="robot"></i></span>
   <span>© 2026 로보틱어스(RoboticUs)</span><span>하드웨어 파트너 엔젤로보틱스</span>
   <a href="https://github.com/robotic-us/hub">이 사이트의 코드</a>
 </div></footer>
 
 <script type="module">
 import { mountViewer } from './viewer.js';
-import { icon, esc, paintIcons, tabs, copyButtons, stagesHTML, splitVersion } from './ui.js';
+import { esc, paintIcons, tabs, copyButtons, ladderMiniHTML, splitVersion } from './ui.js';
 const $ = id => document.getElementById(id);
 paintIcons();
-tabs('overview');
+tabs('cards');
 copyButtons();
-const card = await (await fetch('card.json', { cache: 'no-cache' })).json();
-const versions = card.versions.map(v => ({ id: v.id, ...splitVersion(v) })).reverse();
+const [card, { revisions: revs }] = await Promise.all(['card.json', 'revisions.json'].map(async u => (await fetch(u, { cache: 'no-cache' })).json()));
+const latest = splitVersion(card.versions.at(-1));
+const sourced = card.bom.filter(b => b.source).length;
 
-$('stats').innerHTML = [['최신 빌드', card.latest_build], ['구동기', `${card.actuator.model} × ${card.joints.length}`], ['설계 질량', `${card.mass_kg_cad} kg`]]
-  .map(([k, v]) => `<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('');
-$('stages').innerHTML = stagesHTML(card.stages);
-$('rowVer').textContent = `${card.versions[0].id}부터 ${card.latest_build}까지 ${card.versions.length}개 버전`;
-$('rowBom').textContent = `CAD 생성 스크립트, DXF, 부품표 ${card.bom.length}줄과 구매처`;
-$('bipedMeta').innerHTML = [
-  `<span><span class="dot" style="background:#e36209"></span> ${esc(card.actuator.model)}</span>`,
-  `<span>${icon('robot')} ${card.joints.length} DoF</span>`,
-  `<span>${icon('package')} BOM ${card.bom.length}</span>`,
-  `<span>${icon('tag')} ${esc(card.latest_build)}</span>`,
-  `<span>시뮬레이션 ${esc(card.sim_version)}</span>`,
-].join('');
-$('activity').innerHTML = `<ol class="steps">${versions.slice(0, 4).map(v =>
-  `<li><span class="st muted">${icon('tag')}</span><div><a href="biped.html#history"><b class="mono">biped ${esc(v.id)}</b></a><small>${esc(v.title || '설계 수정')}${v.date ? ` · ${esc(v.date)}` : ''}</small></div></li>`).join('')}</ol>`;
+// 미니 표제란: card.json·revisions.json 값만
+const now = card.stages.find(s => s.state === 'now');
+if (now) { $('rcStage').textContent = `${now.name} 중`; $('rcStage').hidden = false; }
+$('rcGrid').innerHTML = [
+  ['Rev', card.latest_build, latest.date],
+  ['자유도', card.joints.length, '하체 전용'],
+  ['설계 질량', `${card.mass_kg_cad} kg`, 'CAD 기준, 실측 전'],
+  ['구동기', `${card.actuator.model} × ${card.joints.length}`, `최대 ${card.actuator.peak_nm} N·m`],
+  ['부품표', `${card.bom.length}줄`, `구매처 확정 ${sourced}줄 · 비용 미집계`],
+  ['시뮬레이션', card.sim_version, `설계 ${card.latest_build}와 버전 다름`],
+  ['리비전', `${revs.length}판`, `${revs[0].id} → ${revs.at(-1).id}`],
+  ['라이선스', 'MIT', '보행 검증 후 공개'],
+].map(([k, v, s]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}${s ? `<small>${esc(s)}</small>` : ''}</dd></div>`).join('');
+$('rcLadder').innerHTML = ladderMiniHTML(card);
+$('rcSim').textContent = `시뮬 모델 ${card.sim_version} · 드래그 회전`;
+$('rcChips').innerHTML = [`${card.joints.length} DoF`, card.actuator.model, 'URDF · MJCF', '이족보행', 'MIT']
+  .map(t => `<span class="topic">${esc(t)}</span>`).join('');
+
+$('rowVer').textContent = `${card.latest_build} (${latest.date}). 시뮬 모델은 ${card.sim_version}`;
+$('rowBom').textContent = `${card.bom.length}줄, 그중 ${sourced}줄 구매처 확정. 금액·리드타임 미집계`;
+$('rowSim').textContent = `${card.sim_version} URDF·MJCF와 메시, 관절 ${card.joints.length}개 (내려받기 가능)`;
+$('rowRev').textContent = `${revs[0].id}부터 ${revs.at(-1).id}까지 ${revs.length}판, 폐기한 갈래 포함`;
 
 const s1 = [
   ['시그마', '서울대', '부모의 달래기 동작 15가지를 구현한 아기 요람 돌봄 로봇', 'sigma'],
@@ -226,20 +189,10 @@ const s1 = [
   ['SNU', '서울대', '신발을 인식해 정리하는 로봇', 'snu'],
   ['RoBuddy', 'KAIST', '사람과 가위바위보를 하는 로봇 손', 'robuddy'],
 ];
-$('cHack').textContent = $('sHack').textContent = s1.length;
-const uni = { '서울대': '#3572a5', 'KAIST': '#2da44e' };
-const renderHack = () => {
-  const q = $('hackSearch').value.trim().toLowerCase();
-  const rows = s1.filter(r => !q || r.join(' ').toLowerCase().includes(q));
-  $('hack').innerHTML = rows.map(([t, u, r, slug]) => `<div class="Box-row"><div class="grow">
-    <div class="repo-name"><a href="https://github.com/robotic-us/1st-robot-hackathon_${slug}">1st-robot-hackathon_${esc(slug)}</a><span class="Label">Public</span><span class="Label">카드 형식 이전</span></div>
-    <p class="repo-desc">${esc(r)}</p>
-    <div class="repo-meta"><span><span class="dot" style="background:${uni[u]}"></span> ${esc(u)}</span><span>${icon('people')} ${esc(t)}</span><span>${icon('calendar')} 2026년 8월</span></div>
-  </div></div>`).join('') || '<div class="blankslate muted">맞는 저장소가 없습니다.</div>';
-  $('hackCount').textContent = `${rows.length}개 저장소`;
-};
-$('hackSearch').addEventListener('input', renderHack);
-renderHack();
+$('cHack').textContent = s1.length;
+$('hack').innerHTML = s1.map(([t, u, r, slug], i) => `<tr>
+  <td class="mono muted">${String(i + 1).padStart(2, '0')}</td><td><b>${esc(t)}</b><small>${esc(u)}</small></td><td>${esc(r)}</td>
+  <td><a class="mono" href="https://github.com/robotic-us/1st-robot-hackathon_${slug}">…_${esc(slug)}</a></td></tr>`).join('');
 
 mountViewer($('heroViewer'), 'robot/biped_v7_B.urdf', { spin: true }).then(() => { window.__ready = true; });
 </script>
