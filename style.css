@@ -44,7 +44,7 @@ svg.ic { width: 16px; height: 16px; flex: none; vertical-align: text-bottom; fil
 .container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
 
 /* ── 상단 헤더 + 탭 ───────────────────────────── */
-.AppHeader { background: var(--subtle); border-bottom: 1px solid var(--border); }
+.AppHeader { border-bottom: 1px solid var(--border); }
 .AppHeader-top { display: flex; align-items: center; gap: 12px; height: 64px; }
 .mark { width: 32px; height: 32px; border-radius: var(--r); display: grid; place-items: center; background: var(--fg); color: var(--canvas); flex: none; }
 .mark svg.ic { width: 20px; height: 20px; }
@@ -158,6 +158,14 @@ td.nw { white-space: nowrap; }
 .ld .todo small, .ld small.sub { color: var(--muted); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .tb-more { display: none; }
+/* 시트 색인: 탭 대신 표제란 맨 윗줄 (도면의 '시트 1/5') */
+.sheets { grid-column: 1 / -1; display: grid; grid-template-columns: 56px 224px repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--fg); }
+.sheets > .tb-k { align-self: center; padding: 0 16px; }
+.sheets a { display: flex; align-items: baseline; gap: 8px; padding: 10px 16px; border-left: 1px solid var(--border); color: var(--fg); white-space: nowrap; min-width: 0; }
+.sheets a:hover { background: var(--row-hover); text-decoration: none; }
+.sheets .no { font: 600 11px var(--mono); color: var(--muted); }
+.sheets a[aria-current="page"] { font-weight: 600; box-shadow: inset 0 -3px 0 var(--point); }
+.sheets a[aria-current="page"] .no { color: var(--point); }
 .tb-act { grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 10px 16px; border-top: 1px solid var(--fg); }
 .tb-act .right { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
 
@@ -183,9 +191,6 @@ table.fields td.prose { font: 13px/1.5 var(--font); }
 
 /* ── 홈: 카드 목록 ───────────────────────────── */
 .UnderlineNav.plain .n { font: 600 12px var(--mono); color: var(--muted); }
-.UnderlineNav.numbered a { gap: 6px; }
-.UnderlineNav.numbered .no { font: 600 11px var(--mono); color: var(--muted); }
-.UnderlineNav.numbered a[aria-current="page"] .no { color: var(--point); }
 /* 카드 설명(README 옮김) + 접힌 저장소 구조 */
 .card-doc { border-top: 1px solid var(--fg); margin-top: 24px; padding-top: 12px; }
 .card-doc .markdown { padding: 8px 0 0; }
@@ -275,10 +280,10 @@ tr.hot .rg { color: var(--point); font-weight: 600; }
 /* README(마크다운) */
 .markdown { padding: 32px; font-size: 16px; line-height: 1.5; }
 .markdown > * + * { margin-top: 16px; }
-.markdown h2 { font-size: 1.5em; padding-bottom: .3em; border-bottom: 1px solid var(--border-muted); margin-top: 24px; }
+.markdown h2 { font-size: 1.4em; margin-top: 24px; }
 .markdown h2:first-child { margin-top: 0; }
 .markdown h3 { font-size: 1.25em; margin-top: 24px; }
-.markdown code { background: var(--neutral); padding: .2em .4em; border-radius: var(--r); font-size: 85%; }
+.markdown code { font-size: 85%; }  /* 인라인 코드: 칩 없이 모노 글자만 */
 .markdown ul { padding-left: 2em; margin-bottom: 0; }
 .markdown li + li { margin-top: 4px; }
 .markdown table { font-size: 14px; display: block; overflow-x: auto; }
@@ -286,13 +291,13 @@ tr.hot .rg { color: var(--point); font-weight: 600; }
 .markdown table th { color: var(--fg); font-size: 14px; }
 .markdown table tr:nth-child(2n) { background: var(--subtle); }
 
-.markdown-alert { padding: 8px 16px; border-left: 4px solid var(--accent); }
-.markdown-alert .title { display: flex; align-items: center; gap: 8px; font-weight: 500; color: var(--accent); margin-bottom: 4px; }
-.markdown-alert.warn { border-color: var(--attention); }
-.markdown-alert.warn .title { color: var(--attention); }
+/* 주기(도면 note): 번호 + 본문, 위아래 괘선 */
+.note { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px solid var(--fg); border-bottom: 1px solid var(--border); }
+.note .no { font: 600 12px/1.5rem var(--mono); color: var(--point); white-space: nowrap; }
+.note b { margin-right: 6px; }
 
 /* 코드 블록 */
-.code { position: relative; background: var(--subtle); border-radius: var(--r); padding: 16px; overflow-x: auto; }
+.code { position: relative; border: 1px solid var(--border); border-left: 2px solid var(--fg); border-radius: 0; padding: 12px 16px; overflow-x: auto; }
 .code pre { margin: 0; font-size: 85%; line-height: 1.45; white-space: pre; font-size: 13px; }
 .code .c { color: var(--muted); }
 .code .copy { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; padding: 0; justify-content: center; opacity: 0; transition: opacity .1s; }
@@ -377,13 +382,22 @@ footer.foot a { color: var(--muted); }
 .revmini a { font-weight: 600; font-size: 15px; margin-right: 6px; }
 .revmini p { font-size: 13px; margin: 6px 0 0; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .revmini .k { font: 600 11px var(--mono); color: var(--muted); margin-right: 6px; }
-.ov .card-doc .markdown { max-width: 760px; }
+/* 개요 2단: 설명(좌) + 도 1 세로형 sticky(우) */
+.ov-main { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 40px; align-items: start; }
+.ov-main > .fig { grid-column: 2; grid-row: 1; position: sticky; top: 16px; }
+.ov-main > .card-doc { grid-column: 1; grid-row: 1; margin-top: 0; }
+.viewer.tallfig { aspect-ratio: 3 / 4; max-height: calc(100vh - 120px); width: 100%; border-radius: var(--r) var(--r) 0 0; }
+.ov-main .sliders { grid-template-columns: minmax(0, 1fr); }
+.ov-rev { margin-top: 40px; }
 @media (max-width: 1011px) {
   .add-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .add-steps li:nth-child(4) { border-left: 0; padding-left: 0; }
   .add-steps li:nth-child(n+4) { border-top: 1px solid var(--border); }
   .bom3d { grid-template-columns: minmax(0, 1fr); }
   .bom-3d { position: static; order: -1; }
+  .ov-main { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .ov-main > .fig, .ov-main > .card-doc { grid-column: 1; grid-row: auto; position: static; }
+  .viewer.tallfig { aspect-ratio: 16 / 10; max-height: none; }
   .viewer.tall { aspect-ratio: 16 / 10; }
   .rcard { grid-template-columns: minmax(0, 1fr) 280px; }
   .rc-name { border-right: 0; border-bottom: 1px solid var(--fg); }
@@ -396,7 +410,11 @@ footer.foot a { color: var(--muted); }
   .AppHeader-nav { display: none; }
   .sliders { grid-template-columns: minmax(0, 1fr); }
   .repo-tree .name { width: 120px; }
-  .viewer.wide { aspect-ratio: 4 / 3; }
+  .viewer.wide, .viewer.tallfig { aspect-ratio: 4 / 3; max-height: none; }
+  .sheets { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .sheets > .tb-k, .sheets .long { display: none; }
+  .sheets a { flex-direction: column; gap: 0; padding: 8px 8px 10px; font-size: 13px; }
+  .sheets a:first-of-type { border-left: 0; }
   .sr-sum { grid-template-columns: minmax(0, 1fr); }
   .sr-sum > div { border-left: 0; border-top: 1px solid var(--border); }
   .sr-sum > div:first-child { border-top: 0; }

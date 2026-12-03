@@ -15,19 +15,18 @@
     <nav class="crumb" aria-label="위치"><a href="./">카드 목록</a><span class="sep">/</span><strong><a href="biped.html"><span class="mono muted">RU-0001</span> biped</a></strong></nav>
     <nav class="AppHeader-nav"><a href="./#cards">카드 목록</a><a href="./#hackathon">해커톤</a><a href="./#add">카드 올리기</a></nav>
   </div>
-  <div class="container">
-    <nav class="UnderlineNav plain numbered" aria-label="카드 항목">
-      <a href="#overview" data-tab="overview"><span class="no">01</span><span class="t">개요</span></a>
-      <a href="#build" data-tab="build"><span class="no">02</span><span class="t">만들기</span><span class="n" id="cBom" aria-label="부품표 줄 수"></span></a>
-      <a href="#sim" data-tab="sim"><span class="no">03</span><span class="t">시뮬레이션</span><span class="n" id="cJointTab" aria-label="관절 수"></span></a>
-      <a href="#data" data-tab="data"><span class="no">04</span><span class="t">데이터</span><span class="n" id="cSchema" aria-label="필드 수"></span></a>
-      <a href="#history" data-tab="history"><span class="no">05</span><span class="t">리비전</span><span class="n" id="cVer" aria-label="리비전 판 수"></span></a>
-    </nav>
-  </div>
 </header>
 
 <main class="container page">
   <section class="tblock" aria-label="표제란">
+    <nav class="sheets" aria-label="시트 색인">
+      <span class="tb-k">시트</span>
+      <a href="#overview" data-tab="overview"><span class="no">1/5</span><span class="t">개요</span></a>
+      <a href="#build" data-tab="build"><span class="no">2/5</span><span class="t">만들기</span></a>
+      <a href="#sim" data-tab="sim"><span class="no">3/5</span><span class="t">시뮬<span class="long">레이션</span></span></a>
+      <a href="#data" data-tab="data"><span class="no">4/5</span><span class="t">데이터</span></a>
+      <a href="#history" data-tab="history"><span class="no">5/5</span><span class="t">리비전</span></a>
+    </nav>
     <div class="tb-name">
       <span class="tb-k">RU-0001 · 제작 이력 카드</span>
       <h1>biped</h1>
@@ -48,8 +47,9 @@
 
   <!-- 개요 -->
   <section data-panel="overview" class="ov">
+    <div class="ov-main">
       <figure class="fig">
-        <div class="viewer wide" id="viewer" aria-label="biped 시뮬레이션 모델 3D"><div class="msg">3D 모델 불러오는 중…</div><span class="hint">드래그 회전 · 스크롤 확대</span></div>
+        <div class="viewer tallfig" id="viewer" aria-label="biped 시뮬레이션 모델 3D"><div class="msg">3D 모델 불러오는 중…</div><span class="hint">드래그 회전 · 스크롤 확대</span></div>
         <div class="sliders" id="sliders" hidden></div>
         <figcaption class="fig-cap">
           <span class="no">도 1</span>
@@ -58,19 +58,14 @@
         </figcaption>
       </figure>
 
-      <section class="ov-rev" aria-labelledby="revH">
-        <div class="ov-head"><span class="tb-k" id="revH">최근 리비전</span><a href="#history">리비전 표 전체 <span class="mono" id="cRel"></span>판 →</a></div>
-        <ol class="revmini" id="revMini"></ol>
-      </section>
-
       <section class="card-doc" aria-labelledby="docH">
         <div class="tb-k" id="docH">설명 · 저장소 README에서 옮김</div>
         <article class="markdown">
           <h2>biped · 로보틱어스 레퍼런스 이족보행 로봇</h2>
           <p>phact-401 구동기 12개와 phorce-412로 움직이는 12자유도 하체 로봇입니다. 하드웨어, 전장, 시뮬레이션, 제어를 한 저장소에서 같은 버전으로 관리합니다. 보행 정책은 Isaac Lab / mjlab으로 학습해 Jetson AGX Orin에서 실행합니다.</p>
-          <div class="markdown-alert warn">
-            <p class="title"><i data-ic="alert"></i> 현재 상태</p>
-            <p>아직 걷지 않습니다. 설계를 마치고 부품을 주문하는 단계입니다. 걷는 영상과 첫 데이터셋은 이 페이지에 바로 붙습니다.</p>
+          <div class="note" role="note">
+            <span class="no">주기 1</span>
+            <p><b>현재 상태</b> 아직 걷지 않습니다. 설계를 마치고 부품을 주문하는 단계입니다. 걷는 영상과 첫 데이터셋은 이 페이지에 바로 붙습니다.</p>
           </div>
           <h3>다시 만들기</h3>
           <p>치수를 바꾸면 스크립트 한 번으로 도면·시뮬레이션 모델·부품표가 같이 다시 만들어집니다.</p>
@@ -87,6 +82,12 @@
           <h3>공개 예정</h3>
           <p>보행을 검증하면 GitHub 저장소, 보행 영상, 보행 데이터셋(Hugging Face)을 이 카드에 붙입니다. 그 전까지는 시뮬레이션 모델만 내려받을 수 있습니다.</p>
         </article>
+      </section>
+    </div>
+
+      <section class="ov-rev" aria-labelledby="revH">
+        <div class="ov-head"><span class="tb-k" id="revH">최근 리비전</span><a href="#history">리비전 표 전체 <span class="mono" id="cRel"></span>판 →</a></div>
+        <ol class="revmini" id="revMini"></ol>
       </section>
 
       <details class="repo-tree">
@@ -243,9 +244,7 @@ const versions = card.versions.map(v => ({ id: v.id, ...splitVersion(v) })).reve
 const latest = versions[0];
 
 // 카운터·라벨
-$('cBom').textContent = card.bom.length; $('cSchema').textContent = card.schema.filter(f => f.name !== 'header').length;
-$('cVer').textContent = $('cRel').textContent = revs.length;
-$('cJointTab').textContent = card.joints.length;
+$('cRel').textContent = revs.length;
 $('simLabel').textContent = card.sim_version; $('figLatest').textContent = card.latest_build; $('simv').textContent = card.sim_version; $('latest').textContent = card.latest_build;
 
 // 파일 목록 (biped 저장소 README의 구조 표)
