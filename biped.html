@@ -133,6 +133,12 @@
         <tbody id="bomBody"></tbody>
       </table></div>
       <div class="Box-footer" id="bomFoot"></div>
+      <div class="receipt" aria-labelledby="rcptH">
+        <div class="rc-head"><span class="tb-k" id="rcptH">구매처별 소계</span><span class="muted">금액·리드타임은 아직 집계하지 않았습니다 — 빈칸 대신 '미집계'로 둡니다</span></div>
+        <div class="table-wrap"><table class="rc"><thead><tr><th>구매처</th><th class="n">줄</th><th class="n">개수 · 1대</th><th class="n">개수 · 5대</th><th class="n">금액</th><th class="n">리드타임</th></tr></thead>
+          <tbody id="rcptBody"></tbody><tfoot id="rcptFoot"></tfoot></table></div>
+        <p class="muted fine" id="rcptNote"></p>
+      </div>
     </div>
     <aside class="Box bom-3d" aria-label="부위별 3D 보기">
       <div class="Box-header"><h3><i data-ic="cube"></i> 부위로 보기</h3></div>
@@ -319,11 +325,24 @@ $('bomCsv').addEventListener('click', () => {
 });
 renderBom();
 
+// 영수증 꼬리줄: 구매처 묶음별 줄 수·개수 합. 금액·리드타임은 card.json에 없으므로 '미집계'.
+{
+  const qty = b => Number(b.qty) || 0, sum = a => a.reduce((n, b) => n + qty(b), 0);
+  const na = '<td class="n na">미집계</td><td class="n na">미집계</td>';
+  $('rcptBody').innerHTML = groups.map(g => { const rows = card.bom.filter(b => b.group === g); return `<tr${g === '구매처 미정' ? ' class="open"' : ''}>
+    <th scope="row">${esc(g)}</th><td class="n">${rows.length}</td><td class="n">${sum(rows)}</td><td class="n">${sum(rows) * 5}</td>${na}</tr>`; }).join('');
+  $('rcptFoot').innerHTML = `<tr><th scope="row">합계</th><td class="n">${card.bom.length}</td><td class="n">${sum(card.bom)}</td><td class="n">${sum(card.bom) * 5}</td>${na}</tr>`;
+  const own = card.bom.filter(b => b.source === '보유');
+  $('rcptNote').textContent = `개수는 단위가 섞인 단순 합입니다(나사 1개와 판금 일체 1식이 같은 1). `
+    + (own.length ? `'보유'(${own.map(b => `${b.code} ${b.qty}개`).join(' · ')})는 1대분만 있어 5대분은 따로 받아야 합니다.` : '');
+}
+
 // 부품표 ↔ 3D: 줄에 마우스 → 그 부위 강조, 부위 버튼·3D 클릭 → 고정 + 해당 줄로 스크롤
 const regionRows = r => card.bom.filter(b => bomRegion(b.description) === r).length;
 const mapped = REGIONS.reduce((n, r) => n + regionRows(r), 0);
 $('regions').innerHTML = REGIONS.map(r =>
-  `<button class="btn btn-sm" type="button" data-r="${r.id}" aria-pressed="false">${esc(r.name)} <span class="Counter">${regionRows(r)}</span></button>`).join('');
+  `<button class="btn btn-sm" type="button" data-r="${r.id}" aria-pressed="false">${esc(r.name)} <span class="Counter">${regionRows(r)}</span></button>`).join('')
+  + `<span class="chip-na" title="설명에 위치 단서가 없어 3D와 연결하지 않은 줄">위치 미지정 <b class="mono">${card.bom.length - mapped}</b></span>`;
 $('regionNote').textContent = `부품 설명에 위치(무릎·발목 등)가 적힌 ${mapped}줄만 부위에 연결했습니다. 나머지 ${card.bom.length - mapped}줄은 위치 단서가 없어 연결하지 않았습니다. 3D는 시뮬레이션 모델 ${card.sim_version}이라 설계 ${card.latest_build}와 모양이 다릅니다.`;
 let bomRobot = null;
 const show = id => bomRobot?.highlight(REGIONS.find(r => r.id === id)?.links);

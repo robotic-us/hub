@@ -248,6 +248,19 @@ table.spec.hack td:first-child { font-weight: 400; width: 48px; }
 #bomBody tr.hot { background: var(--point-bg); }
 #bomBody tr.hot td:first-child { box-shadow: inset 2px 0 0 var(--point); }
 .rg { font-size: 12px; color: var(--muted); }
+.chip-na { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; font-size: 12px; color: var(--muted); border: 1px dashed var(--border); border-radius: var(--r); }
+/* 영수증 꼬리줄: 부품표 상자 아래, 잉크 굵은 선으로 끊는다 */
+.receipt { border-top: 2px solid var(--fg); }
+.rc-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; padding: 12px 16px 4px; font-size: 12px; }
+.rc { font-variant-numeric: tabular-nums; }
+.rc th, .rc td { padding: 6px 16px; font-size: 13px; }
+.rc td.n, .rc th.n { text-align: right; font-family: var(--mono); }
+.rc tbody th { font-weight: 500; }
+.rc td.na { color: var(--muted); font-family: var(--font); font-size: 12px; }
+.rc tr.open th, .rc tr.open td:not(.na) { color: var(--point); }
+.rc tr.open th { box-shadow: inset 2px 0 0 var(--point); }
+.rc tfoot th, .rc tfoot td { border-top: 1px solid var(--fg); font-weight: 600; }
+.receipt .fine { padding-top: 8px; }
 tr.hot .rg { color: var(--point); font-weight: 600; }
 .sliders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 24px; padding: 12px 16px; border-top: 1px solid var(--border); }
 .sliders label { display: grid; grid-template-columns: 92px minmax(0, 1fr) 40px; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; }
