@@ -16,12 +16,12 @@
     <nav class="AppHeader-nav"><a href="./#cards">카드 목록</a><a href="./#hackathon">해커톤</a><a href="./#add">카드 올리기</a></nav>
   </div>
   <div class="container">
-    <nav class="UnderlineNav" aria-label="저장소">
-      <a href="#overview" data-tab="overview"><i data-ic="book"></i><span class="t">개요</span></a>
-      <a href="#build" data-tab="build"><i data-ic="package"></i><span class="t">만들기</span><span class="Counter" id="cBom"></span></a>
-      <a href="#sim" data-tab="sim"><i data-ic="play"></i><span class="t">시뮬레이션</span></a>
-      <a href="#data" data-tab="data"><i data-ic="database"></i><span class="t">데이터</span><span class="Counter" id="cSchema"></span></a>
-      <a href="#history" data-tab="history"><i data-ic="history"></i><span class="t">빌드 기록</span><span class="Counter" id="cVer"></span></a>
+    <nav class="UnderlineNav plain numbered" aria-label="카드 항목">
+      <a href="#overview" data-tab="overview"><span class="no">01</span><span class="t">개요</span></a>
+      <a href="#build" data-tab="build"><span class="no">02</span><span class="t">만들기</span><span class="n" id="cBom" aria-label="부품표 줄 수"></span></a>
+      <a href="#sim" data-tab="sim"><span class="no">03</span><span class="t">시뮬레이션</span><span class="n" id="cJointTab" aria-label="관절 수"></span></a>
+      <a href="#data" data-tab="data"><span class="no">04</span><span class="t">데이터</span><span class="n" id="cSchema" aria-label="필드 수"></span></a>
+      <a href="#history" data-tab="history"><span class="no">05</span><span class="t">리비전</span><span class="n" id="cVer" aria-label="리비전 판 수"></span></a>
     </nav>
   </div>
 </header>
@@ -29,12 +29,13 @@
 <main class="container page">
   <section class="tblock" aria-label="표제란">
     <div class="tb-name">
-      <span class="tb-k">Robot</span>
+      <span class="tb-k">RU-0001 · 제작 이력 카드</span>
       <h1>biped</h1>
       <span class="org">robotic-us · 레퍼런스 이족보행 로봇</span>
       <div class="labels"><span class="Label"><i data-ic="lock"></i> 비공개</span><span class="Label Label--attention" id="tbStage"></span></div>
     </div>
     <dl class="tb-grid" id="tbGrid"></dl>
+    <button class="tb-more" type="button" id="tbMore" aria-expanded="false" aria-controls="tbGrid">사양 8칸 모두 보기</button>
     <div class="tb-ladder" id="ladder"></div>
     <div class="tb-act">
       <span class="muted" style="font-size:12px">값은 모두 <span class="mono">card.json</span> (robot.yaml·BOM.csv에서 생성)에서 읽습니다.</span>
@@ -60,18 +61,8 @@
         <div class="sliders" id="sliders" hidden></div>
       </div>
 
-      <div class="Box files">
-        <div class="Box-header">
-          <span class="mark" style="width:20px;height:20px;border-radius:50%"><i data-ic="robot"></i></span>
-          <b>robotic-us</b>
-          <span class="muted" id="lastTitle"></span>
-          <div class="right"><a class="btn btn-sm btn-invisible" href="#history"><i data-ic="history"></i> <b id="verCount"></b>&nbsp;버전</a></div>
-        </div>
-        <div id="files"></div>
-      </div>
-
-      <div class="Box">
-        <div class="Box-header"><h3><i data-ic="book"></i> README.md</h3></div>
+      <section class="card-doc" aria-labelledby="docH">
+        <div class="tb-k" id="docH">설명 · 저장소 README에서 옮김</div>
         <article class="markdown">
           <h2>biped · 로보틱어스 레퍼런스 이족보행 로봇</h2>
           <p>phact-401 구동기 12개와 phorce-412로 움직이는 12자유도 하체 로봇입니다. 하드웨어, 전장, 시뮬레이션, 제어를 한 저장소에서 같은 버전으로 관리합니다. 보행 정책은 Isaac Lab / mjlab으로 학습해 Jetson AGX Orin에서 실행합니다.</p>
@@ -92,19 +83,21 @@
           </ul>
           <p>에이전트는 모든 수치를 <code>config/robot.yaml</code> 한 곳에서 읽고, 설계를 바꾸면 <code>regen.sh</code>와 간섭 검사를 돌린 뒤에 결과를 보고합니다.</p>
         </article>
-      </div>
+      </section>
+
+      <details class="repo-tree">
+        <summary><span class="tb-k">저장소 구조</span> <span class="muted">최상위 <span class="mono" id="fileCount"></span>항목 · 저장소는 보행 검증 후 공개라 아직 열람 불가</span></summary>
+        <div id="files"></div>
+      </details>
     </div>
 
     <aside class="sidebar">
       <div class="sec">
         <h2>개요</h2>
         <p>엔젤로보틱스 phact 구동기 12개로 움직이는 다리 전용 이족 로봇. 알루미늄 판과 3D 프린팅, 나머지는 카탈로그 표준품.</p>
-        <div class="topics" style="margin-bottom:16px">
+        <div class="topics">
           <span class="topic">biped</span><span class="topic">mujoco</span><span class="topic">urdf</span><span class="topic">lerobot</span><span class="topic">phact-401</span><span class="topic">jetson</span>
         </div>
-        <ul class="meta-list">
-          <li><i data-ic="book"></i> <a href="#overview">README</a></li>
-        </ul>
       </div>
       <div class="sec">
         <h2>최근 리비전</h2>
@@ -223,7 +216,7 @@ ds = LeRobotDataset("robotic-us/biped-walk")</pre></div>
     </div>
   </section>
 
-  <!-- 빌드 기록 -->
+  <!-- 리비전 -->
   <section data-panel="history" hidden>
     <div class="Subhead"><h2>리비전 표</h2></div>
     <p class="muted">11월 30일부터 12월 3일까지 거친 설계 판입니다. 무엇이 문제였고 무엇을 바꿨는지를 설계 노트에서만 옮겼습니다. 실패한 갈래도 지우지 않습니다.</p>
@@ -257,10 +250,9 @@ const latest = versions[0];
 
 // 카운터·라벨
 $('cBom').textContent = card.bom.length; $('cSchema').textContent = card.schema.filter(f => f.name !== 'header').length;
-$('cVer').textContent = $('cRel').textContent = $('verCount').textContent = versions.length;
-$('cJoint').textContent = card.joints.length;
+$('cVer').textContent = $('cRel').textContent = revs.length;
+$('cJoint').textContent = $('cJointTab').textContent = card.joints.length;
 $('simLabel').textContent = card.sim_version; $('simv').textContent = card.sim_version; $('latest').textContent = card.latest_build;
-$('lastTitle').innerHTML = `<span class="mono">${esc(latest.id)}</span> · ${esc(latest.title)} ${latest.date ? `<span>· ${esc(latest.date)}</span>` : ''}`;
 
 // 파일 목록 (biped 저장소 README의 구조 표)
 const files = [
@@ -277,6 +269,7 @@ const files = [
 ];
 $('files').innerHTML = files.map(([n, t, d]) =>
   `<div class="Box-row"><span class="name">${icon(t)}<span>${esc(n)}</span></span><span class="desc">${esc(d)}</span></div>`).join('');
+$('fileCount').textContent = files.length;
 
 // 표제란: card.json 값만. 없는 값은 지어내지 않고 '미집계/미검증'으로 둔다.
 const now = card.stages.find(s => s.state === 'now');
@@ -293,6 +286,11 @@ $('tbGrid').innerHTML = [
   ['리비전', `${revs.length}판`, `${revs[0].id} → ${revs.at(-1).id} · ${md(revs[0].date)}–${md(revs.at(-1).date)}`],
 ].map(([k, v, s]) => `<div><dt>${esc(k)}</dt><dd${v == null ? ' class="none"' : ''}>${esc(v ?? '미검증')}${s ? `<small>${esc(s)}</small>` : ''}</dd></div>`).join('');
 $('ladder').innerHTML = ladderHTML(card);
+// 모바일: 표제란은 앞 4칸만 보이고 나머지는 버튼으로 편다(첫 화면에 3D가 보이게)
+$('tbMore').addEventListener('click', () => {
+  const open = $('tbGrid').classList.toggle('open');
+  $('tbMore').setAttribute('aria-expanded', open); $('tbMore').textContent = open ? '사양 4칸만 보기' : '사양 8칸 모두 보기';
+});
 
 // 부품표: 구매처 필터 + 검색 + CSV
 const groups = ['MISUMI 표준품', '가공 외주', '기타 구매', '구매처 미정'].filter(g => card.bom.some(b => b.group === g));

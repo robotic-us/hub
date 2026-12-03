@@ -158,6 +158,7 @@ td.nw { white-space: nowrap; }
 .ld .part small:not(.sub) { color: var(--point); }
 .ld .todo small, .ld small.sub { color: var(--muted); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tb-more { display: none; }
 .tb-act { grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 10px 16px; border-top: 1px solid var(--fg); }
 .tb-act .right { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
 
@@ -174,6 +175,23 @@ td.nw { white-space: nowrap; }
 
 /* ── 홈: 카드 목록 ───────────────────────────── */
 .UnderlineNav.plain .n { font: 600 12px var(--mono); color: var(--muted); }
+.UnderlineNav.numbered a { gap: 6px; }
+.UnderlineNav.numbered .no { font: 600 11px var(--mono); color: var(--muted); }
+.UnderlineNav.numbered a[aria-current="page"] .no { color: var(--point); }
+/* 카드 설명(README 옮김) + 접힌 저장소 구조 */
+.card-doc { border-top: 1px solid var(--fg); margin-top: 24px; padding-top: 12px; }
+.card-doc .markdown { padding: 8px 0 0; }
+.repo-tree { border-top: 1px solid var(--border); margin-top: 24px; }
+.repo-tree summary { cursor: pointer; padding: 12px 0; font-size: 12px; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.repo-tree summary::before { content: "+"; font: 600 13px var(--mono); color: var(--muted); width: 12px; }
+.repo-tree[open] summary::before { content: "−"; }
+.repo-tree summary::-webkit-details-marker { display: none; }
+.repo-tree #files { border: 1px solid var(--border); border-radius: var(--r); }
+.repo-tree .Box-row { padding: 8px 16px; align-items: center; }
+.repo-tree .name { width: 200px; flex: none; display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 13px; }
+.repo-tree .name svg.ic { color: var(--muted); }
+.repo-tree .name svg.ic.dir { fill: var(--muted); stroke: none; }
+.repo-tree .desc { flex: 1; min-width: 0; color: var(--muted); }
 .hub-head { display: flex; gap: 32px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; padding: 8px 0 24px; }
 .hub-head > div { max-width: 640px; display: flex; flex-direction: column; gap: 8px; }
 .hub-head h1 { font-size: 28px; font-weight: 700; letter-spacing: -.02em; }
@@ -263,14 +281,6 @@ tr.hot .rg { color: var(--point); font-weight: 600; }
 .code:hover .copy, .code .copy:focus-visible { opacity: 1; }
 .code .copy.ok svg.ic { color: var(--success); }
 
-/* 파일 목록 */
-.files .Box-row { padding: 8px 16px; align-items: center; }
-.files .name { width: 200px; flex: none; display: flex; align-items: center; gap: 8px; }
-.files .name a { color: var(--fg); }
-.files .name svg.ic { color: var(--muted); }
-.files .name svg.ic.dir { color: var(--muted); fill: var(--muted); stroke: none; }
-.files .desc { flex: 1; min-width: 0; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
 /* 저장소 목록 */
 .repo-row .Box-row { padding: 16px; }
 .repo-name { font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -325,7 +335,11 @@ footer.foot a { color: var(--muted); }
   .grid2 { grid-template-columns: minmax(0, 1fr); }
   .AppHeader-nav { display: none; }
   .sliders { grid-template-columns: minmax(0, 1fr); }
-  .files .name { width: 140px; }
+  .repo-tree .name { width: 120px; }
+  .tb-grid:not(.open) > div:nth-child(n+5) { display: none; }
+  .tb-more { display: block; width: 100%; padding: 10px 16px; border: 0; border-top: 1px solid var(--border); background: none; color: var(--accent); font: 13px var(--font); text-align: left; cursor: pointer; }
+  .ld small.sub { display: none; }
+  .tb-act > .muted { display: none; }
   .markdown { padding: 16px; }
   .titlebar .right { margin-left: 0; }
   .tblock { grid-template-columns: minmax(0, 1fr); }
