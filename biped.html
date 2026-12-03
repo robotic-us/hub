@@ -27,15 +27,22 @@
 </header>
 
 <main class="container page">
-  <div class="titlebar">
-    <h1><i data-ic="repo"></i> biped</h1>
-    <span class="Label"><i data-ic="lock"></i> 비공개</span>
-    <span class="Label Label--attention">부품 발주 중</span>
-    <div class="right">
-      <a class="btn" href="biped_sim_v7-B.zip" download><i data-ic="download"></i> 시뮬레이션 모델</a>
-      <a class="btn btn-primary" href="#build"><i data-ic="package"></i> 만들기 시작</a>
+  <section class="tblock" aria-label="표제란">
+    <div class="tb-name">
+      <span class="tb-k">Robot</span>
+      <h1>biped</h1>
+      <span class="org">robotic-us · 레퍼런스 이족보행 로봇</span>
+      <div class="labels"><span class="Label"><i data-ic="lock"></i> 비공개</span><span class="Label Label--attention" id="tbStage"></span></div>
     </div>
-  </div>
+    <dl class="tb-grid" id="tbGrid"></dl>
+    <div class="tb-act">
+      <span class="muted" style="font-size:12px">값은 모두 <span class="mono">card.json</span> (robot.yaml·BOM.csv에서 생성)에서 읽습니다.</span>
+      <div class="right">
+        <a class="btn" href="biped_sim_v7-B.zip" download><i data-ic="download"></i> 시뮬레이션 모델</a>
+        <a class="btn btn-primary" href="#build"><i data-ic="package"></i> 만들기 시작</a>
+      </div>
+    </div>
+  </section>
 
   <!-- 개요 -->
   <section data-panel="overview" class="layout">
@@ -99,10 +106,6 @@
           <li><i data-ic="scale"></i> MIT 라이선스</li>
           <li><i data-ic="lock"></i> 보행 검증 후 공개</li>
         </ul>
-      </div>
-      <div class="sec">
-        <h2>사양</h2>
-        <ul class="meta-list" id="spec"></ul>
       </div>
       <div class="sec">
         <h2>Releases <span class="Counter" id="cRel"></span></h2>
@@ -264,12 +267,21 @@ const files = [
 $('files').innerHTML = files.map(([n, t, d]) =>
   `<div class="Box-row"><span class="name">${icon(t)}<span>${esc(n)}</span></span><span class="desc">${esc(d)}</span></div>`).join('');
 
-// 사이드바
-$('spec').innerHTML = [
-  ['tag', '최신 빌드', card.latest_build], ['robot', '자유도', card.joints.length],
-  ['cpu', '구동기', `${card.actuator.model} × ${card.joints.length}`], ['scale', '설계 질량', `${card.mass_kg_cad} kg`],
-  ['bolt', '최대 / 연속 토크', `${card.actuator.peak_nm} / ${card.actuator.cont_nm} N·m`], ['package', '부품표', `${card.bom.length}줄`],
-].map(([i, k, v]) => `<li>${icon(i)} ${esc(k)} <b style="margin-left:auto">${esc(v)}</b></li>`).join('');
+// 표제란: card.json 값만. 없는 값은 지어내지 않고 '미집계/미검증'으로 둔다.
+const now = card.stages.find(s => s.state === 'now');
+$('tbStage').textContent = now ? `${now.name} 중` : '';
+$('tbStage').hidden = !now;
+const walked = card.stages.find(s => s.name === '보행')?.state === 'done';
+$('tbGrid').innerHTML = [
+  ['Rev', card.latest_build, latest.date],
+  ['자유도', card.joints.length, '관절 12축, 하체 전용'],
+  ['설계 질량', `${card.mass_kg_cad} kg`, 'CAD 기준, 실측 전'],
+  ['구동기', `${card.actuator.model} × ${card.joints.length}`, `최대 ${card.actuator.peak_nm} / 연속 ${card.actuator.cont_nm} N·m`],
+  ['부품표', `${card.bom.length}줄`, '비용 미집계'],
+  ['시뮬레이션', card.sim_version, `설계 ${card.latest_build}와 버전 다름`],
+  ['라이선스', 'MIT', '보행 검증 후 공개'],
+  ['보행 검증', walked ? '완료' : null, walked ? '' : '아직 걷지 않음'],
+].map(([k, v, s]) => `<div><dt>${esc(k)}</dt><dd${v == null ? ' class="none"' : ''}>${esc(v ?? '미검증')}${s ? `<small>${esc(s)}</small>` : ''}</dd></div>`).join('');
 $('release').innerHTML = `<div style="display:flex;gap:8px;align-items:flex-start">${icon('tag')}
   <div><a href="#history"><b>${esc(latest.id)}</b></a> <span class="Label Label--success">Latest</span>
   <div class="muted" style="font-size:12px">${esc(latest.title)}${latest.date ? ` · ${esc(latest.date)}` : ''}</div></div></div>
