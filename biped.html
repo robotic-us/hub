@@ -172,7 +172,7 @@ import { mountViewer } from './viewer.js';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const deg = r => Math.round(r * 180 / Math.PI);
-const card = await (await fetch('card.json')).json();
+const card = await (await fetch('card.json', { cache: 'no-cache' })).json();
 
 $('tb').innerHTML = [
   ['최신 빌드', card.latest_build], ['자유도', `${card.joints.length}`], ['구동기', `${card.actuator.model} × ${card.joints.length}`],
