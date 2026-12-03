@@ -119,6 +119,7 @@
   <section data-panel="build" hidden>
     <div class="Subhead"><h2>부품 주문</h2></div>
     <p class="muted">구동기 phact-401 12개와 제어기 phorce는 엔젤로보틱스에서 받습니다. 미스미 표준품은 형번 검색으로 바로 연결됩니다.</p>
+    <p class="bom-sum" id="bomSum"></p>
     <div class="bom3d">
     <div class="Box" id="bom">
       <div class="Box-header">
@@ -133,9 +134,9 @@
         <tbody id="bomBody"></tbody>
       </table></div>
       <div class="Box-footer" id="bomFoot"></div>
-      <div class="receipt" aria-labelledby="rcptH">
-        <div class="rc-head"><span class="tb-k" id="rcptH">구매처별 소계</span><span class="muted">금액·리드타임은 아직 집계하지 않았습니다 — 빈칸 대신 '미집계'로 둡니다</span></div>
-        <div class="table-wrap"><table class="rc"><thead><tr><th>구매처</th><th class="n">줄</th><th class="n">개수 · 1대</th><th class="n">개수 · 5대</th><th class="n">금액</th><th class="n">리드타임</th></tr></thead>
+      <div class="receipt" id="receipt" aria-labelledby="rcptH">
+        <div class="rc-head"><span class="tb-k" id="rcptH">구매처별 소계</span><span class="muted">금액·리드타임은 아직 집계하지 않아 칸을 두지 않았습니다</span></div>
+        <div class="table-wrap"><table class="rc"><thead><tr><th>구매처</th><th class="n">줄</th><th class="n">개수 · 1대</th><th class="n">개수 · 5대</th></tr></thead>
           <tbody id="rcptBody"></tbody><tfoot id="rcptFoot"></tfoot></table></div>
         <p class="muted fine" id="rcptNote"></p>
       </div>
@@ -325,13 +326,14 @@ $('bomCsv').addEventListener('click', () => {
 });
 renderBom();
 
-// 영수증 꼬리줄: 구매처 묶음별 줄 수·개수 합. 금액·리드타임은 card.json에 없으므로 '미집계'.
+// 영수증 꼬리줄: 구매처 묶음별 줄 수·개수 합. 금액·리드타임은 card.json에 없으므로 칸을 만들지 않고 머리말에 한 줄로.
 {
   const qty = b => Number(b.qty) || 0, sum = a => a.reduce((n, b) => n + qty(b), 0);
-  const na = '<td class="n na">미집계</td><td class="n na">미집계</td>';
+  const open = card.bom.filter(b => b.group === '구매처 미정').length;
+  $('bomSum').innerHTML = `<span class="mono">${card.bom.length}</span>줄 · 구매처 확정 <span class="mono">${card.bom.length - open}</span> · <span class="open">미정 <span class="mono">${open}</span></span> · 금액·리드타임 미집계 <a href="#receipt">구매처별 소계 ↓</a>`;
   $('rcptBody').innerHTML = groups.map(g => { const rows = card.bom.filter(b => b.group === g); return `<tr${g === '구매처 미정' ? ' class="open"' : ''}>
-    <th scope="row">${esc(g)}</th><td class="n">${rows.length}</td><td class="n">${sum(rows)}</td><td class="n">${sum(rows) * 5}</td>${na}</tr>`; }).join('');
-  $('rcptFoot').innerHTML = `<tr><th scope="row">합계</th><td class="n">${card.bom.length}</td><td class="n">${sum(card.bom)}</td><td class="n">${sum(card.bom) * 5}</td>${na}</tr>`;
+    <th scope="row">${esc(g)}</th><td class="n">${rows.length}</td><td class="n">${sum(rows)}</td><td class="n">${sum(rows) * 5}</td></tr>`; }).join('');
+  $('rcptFoot').innerHTML = `<tr><th scope="row">합계</th><td class="n">${card.bom.length}</td><td class="n">${sum(card.bom)}</td><td class="n">${sum(card.bom) * 5}</td></tr>`;
   const own = card.bom.filter(b => b.source === '보유');
   $('rcptNote').textContent = `개수는 단위가 섞인 단순 합입니다(나사 1개와 판금 일체 1식이 같은 1). `
     + (own.length ? `'보유'(${own.map(b => `${b.code} ${b.qty}개`).join(' · ')})는 1대분만 있어 5대분은 따로 받아야 합니다.` : '');
