@@ -130,20 +130,20 @@
     <aside class="Box bom-3d" aria-label="부위별 3D 보기">
       <div class="Box-header"><h3><i data-ic="cube"></i> 부위로 보기</h3></div>
       <div class="viewer tall" id="bomViewer"><div class="msg">3D 모델 불러오는 중…</div><span class="hint" id="bomHint">부위를 누르면 해당 부품 줄</span></div>
-      <div class="regions" id="regions" role="group" aria-label="부위"></div>
+      <div class="regions gfilt" id="regions" role="group" aria-label="부위"></div>
       <p class="muted fine" id="regionNote"></p>
     </aside>
     </div>
 
     <div class="Subhead"><h2>가공 · 조립 · 배선</h2></div>
-    <div class="Box">
-      <div class="Box-row"><span class="Counter">1</span><div class="grow"><b>판 가공과 3D 프린팅</b>
-        <p class="muted">레이저 가공용 DXF는 <code>hardware/cad/export/laser/</code>, 가공 지시는 <code>MACHINING.md</code>, 프린팅 목록은 <code>PRINT_PLAN.md</code>.</p></div></div>
-      <div class="Box-row"><span class="Counter">2</span><div class="grow"><b>조립</b> <span class="Label">12/7부터</span>
-        <p class="muted">조립 순서서는 첫 조립을 하면서 사진과 함께 씁니다. 나사 31개는 순서를 지켜야 육각렌치가 들어갑니다.</p></div></div>
-      <div class="Box-row"><span class="Counter">3</span><div class="grow"><b>배선과 구동기 번호</b>
-        <p class="muted">배선·포트·노드 번호는 <code>electrical/README.md</code>. 관절 순서는 <code>config/robot.yaml</code>과 같습니다.</p></div></div>
-    </div>
+    <ol class="ops">
+      <li><span class="no">공정 1</span><div><b>판 가공과 3D 프린팅</b>
+        <p class="muted">레이저 가공용 DXF는 <code>hardware/cad/export/laser/</code>, 가공 지시는 <code>MACHINING.md</code>, 프린팅 목록은 <code>PRINT_PLAN.md</code>.</p></div></li>
+      <li><span class="no">공정 2</span><div><b>조립</b> <span class="mono when">12/7부터</span>
+        <p class="muted">조립 순서서는 첫 조립을 하면서 사진과 함께 씁니다. 나사 31개는 순서를 지켜야 육각렌치가 들어갑니다.</p></div></li>
+      <li><span class="no">공정 3</span><div><b>배선과 구동기 번호</b>
+        <p class="muted">배선·포트·노드 번호는 <code>electrical/README.md</code>. 관절 순서는 <code>config/robot.yaml</code>과 같습니다.</p></div></li>
+    </ol>
   </section>
 
   <!-- 시뮬레이션 -->
@@ -339,8 +339,8 @@ renderBom();
 const regionRows = r => card.bom.filter(b => bomRegion(b.description) === r).length;
 const mapped = REGIONS.reduce((n, r) => n + regionRows(r), 0);
 $('regions').innerHTML = REGIONS.map(r =>
-  `<button class="btn btn-sm" type="button" data-r="${r.id}" aria-pressed="false">${esc(r.name)} <span class="Counter">${regionRows(r)}</span></button>`).join('')
-  + `<span class="chip-na" title="설명에 위치 단서가 없어 3D와 연결하지 않은 줄">위치 미지정 <b class="mono">${card.bom.length - mapped}</b></span>`;
+  `<button type="button" data-r="${r.id}" aria-pressed="false">${esc(r.name)} <span class="mono">${regionRows(r)}</span></button>`).join('')
+  + `<span class="na" title="설명에 위치 단서가 없어 3D와 연결하지 않은 줄">위치 미지정 <span class="mono">${card.bom.length - mapped}</span></span>`;
 $('regionNote').textContent = `부품 설명에 위치(무릎·발목 등)가 적힌 ${mapped}줄만 부위에 연결했습니다. 나머지 ${card.bom.length - mapped}줄은 위치 단서가 없어 연결하지 않았습니다. 3D는 시뮬레이션 모델 ${card.sim_version}이라 설계 ${card.latest_build}와 모양이 다릅니다.`;
 let bomRobot = null;
 const show = id => bomRobot?.highlight(REGIONS.find(r => r.id === id)?.links);

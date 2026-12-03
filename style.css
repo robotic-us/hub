@@ -57,16 +57,6 @@ svg.ic { width: 16px; height: 16px; flex: none; vertical-align: text-bottom; fil
 .AppHeader-nav a { color: var(--fg); padding: 5px 8px; border-radius: var(--r); font-size: 14px; white-space: nowrap; }
 .AppHeader-nav a:hover { background: var(--btn-hover); text-decoration: none; }
 
-.UnderlineNav { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
-.UnderlineNav a { display: flex; align-items: center; gap: 8px; padding: 0 8px; height: 48px; color: var(--fg); white-space: nowrap; position: relative; }
-.UnderlineNav a span.t { padding: 0 2px; }
-.UnderlineNav a:hover { text-decoration: none; }
-.UnderlineNav a:hover::before { content: ""; position: absolute; inset: 8px 0; background: var(--btn-hover); border-radius: var(--r); z-index: -1; }
-.UnderlineNav a { z-index: 0; }
-.UnderlineNav a svg.ic { color: var(--muted); }
-.UnderlineNav a[aria-current="page"] { font-weight: 600; }
-.UnderlineNav a[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--tab-active); border-radius: var(--r); }
-
 /* ── 버튼·라벨 ───────────────────────────── */
 .btn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; font: 500 14px var(--font); color: var(--fg); background: var(--btn-bg); border: 1px solid var(--border); border-radius: var(--r); cursor: pointer; white-space: nowrap; }
 .btn:hover { background: var(--btn-hover); text-decoration: none; }
@@ -83,7 +73,6 @@ svg.ic { width: 16px; height: 16px; flex: none; vertical-align: text-bottom; fil
 .Label--success { color: var(--success); border-color: var(--success); }
 .Label--attention { color: var(--attention); border-color: var(--attention); }
 .Label--accent { color: var(--accent); border-color: var(--accent); }
-.Counter { display: inline-block; min-width: 20px; padding: 0 6px; font-size: 12px; font-weight: 500; line-height: 18px; text-align: center; border-radius: var(--r); background: var(--neutral); color: var(--fg); }
 .topic { display: inline-block; padding: 0 8px; font: 12px/22px var(--mono); border: 1px solid var(--border); border-radius: var(--r); color: var(--fg); }
 .topics { display: flex; flex-wrap: wrap; gap: 6px; }
 
@@ -112,7 +101,6 @@ td.nw { white-space: nowrap; }
 
 /* ── 레이아웃 ───────────────────────────── */
 .page { padding-top: 24px; padding-bottom: 48px; }
-.Counter:empty { display: none; }
 .titlebar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--border-muted); }
 .titlebar h1 { font-size: 20px; display: flex; align-items: center; gap: 8px; }
 .titlebar .right { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
@@ -180,7 +168,7 @@ td.nw { white-space: nowrap; }
 
 /* 카드 올리기 (index #add) — 한 열, 번호 단계 + 필드 표 */
 .add { max-width: 1040px; }
-.add code { font: 12px var(--mono); background: var(--neutral); padding: 1px 4px; border-radius: var(--r); }
+.add code { font: 12px var(--mono); }  /* 인라인 코드: 칩 없이 모노 글자만 (README와 같게) */
 .add-steps { list-style: none; margin: 0; padding: 0; counter-reset: st; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--fg); border-bottom: 1px solid var(--fg); }
 .add-steps li { counter-increment: st; padding: 12px 16px 16px; border-left: 1px solid var(--border); font-size: 13px; line-height: 1.5; min-width: 0; }
 .add-steps li:first-child { border-left: 0; padding-left: 0; }
@@ -199,7 +187,10 @@ table.fields td.prose { font: 13px/1.5 var(--font); }
 .add-ref { margin-top: 4px !important; font-size: 12px !important; }
 
 /* ── 홈: 카드 목록 ───────────────────────────── */
-.UnderlineNav.plain .n { font: 600 12px var(--mono); color: var(--muted); }
+/* 홈 색인: 카드 페이지의 시트 색인과 같은 어휘 (위아래 잉크 선, 세로 헤어라인, 현재 = 주홍 밑줄) */
+.sheets.hubidx { grid-template-columns: 56px repeat(3, max-content) 1fr; border-top: 1px solid var(--fg); margin-bottom: 32px; }
+.sheets.hubidx > .tb-k { padding-left: 0; }
+.sheets.hubidx a:last-child { border-right: 1px solid var(--border); }
 /* 카드 설명(README 옮김) + 접힌 저장소 구조 */
 .card-doc { border-top: 1px solid var(--fg); margin-top: 24px; padding-top: 12px; }
 .card-doc .markdown { padding: 8px 0 0; }
@@ -258,14 +249,22 @@ table.spec.hack td:first-child { font-weight: 400; width: 48px; }
 .bom3d > .Box { margin-bottom: 0; }
 .bom-3d { position: sticky; top: 16px; }
 .viewer.tall { aspect-ratio: 4 / 5; border-radius: 0; }
-.regions { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--border); }
-.regions .btn[aria-pressed="true"] { border-color: var(--point); color: var(--point); background: var(--point-bg); }
+.regions { padding: 10px 16px; border-top: 1px solid var(--border); row-gap: 4px; }
+/* 위치 미지정: 누를 수 없는 항목 — 같은 색인 줄 끝에 흐린 글자로 */
+.regions .na { flex-basis: 100%; padding: 4px 0 0; font-size: 12px; color: var(--muted); }
+.regions .na .mono { font-size: 12px; }
 .fine { font-size: 12px; line-height: 1.5; padding: 0 16px 12px; }
 #bomBody tr[data-r] { cursor: pointer; }
 #bomBody tr.hot { background: var(--point-bg); }
 #bomBody tr.hot td:first-child { box-shadow: inset 2px 0 0 var(--point); }
 .rg { font-size: 12px; color: var(--muted); }
-.chip-na { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; font-size: 12px; color: var(--muted); border: 1px dashed var(--border); border-radius: var(--r); }
+/* 가공·조립·배선: 상자+번호 알약 대신 '공정 n' 괘선 줄 (주기 1·첨부 1과 같은 어휘) */
+.ops { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--fg); }
+.ops li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.ops .no { font: 600 12px/1.5rem var(--mono); color: var(--point); white-space: nowrap; }
+.ops b { line-height: 1.5rem; }
+.ops .when { margin-left: 8px; color: var(--muted); }
+.ops p { margin: 2px 0 0; font-size: 14px; }
 /* 영수증 꼬리줄: 부품표 상자 아래, 잉크 굵은 선으로 끊는다 */
 .receipt { border-top: 2px solid var(--fg); }
 .rc-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; padding: 12px 16px 4px; font-size: 12px; }
@@ -433,12 +432,15 @@ footer.foot a { color: var(--muted); }
   .sheets > .tb-k, .sheets .long { display: none; }
   .sheets a { flex-direction: column; gap: 0; padding: 8px 8px 10px; font-size: 13px; }
   .sheets a:first-of-type { border-left: 0; }
+  .sheets.hubidx { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 24px; }
+  .sheets.hubidx a:last-child { border-right: 0; }
   .sr-sum { grid-template-columns: minmax(0, 1fr); }
   .sr-sum > div { border-left: 0; border-top: 1px solid var(--border); }
   .sr-sum > div:first-child { border-top: 0; }
   .srtab .vel { display: none; }  /* 속도는 숨겨 실물 칸이 화면 안에 남게 */
   .srtab th, .srtab td { padding: 8px 6px; }
   .srtab thead tr:last-child th { white-space: normal; word-break: keep-all; font-size: 11px; }
+  .srtab thead tr:last-child th:nth-last-child(-n+2) { white-space: nowrap; padding: 8px 4px; }  /* 부호·영점이 한 글자씩 접히지 않게 */
   .srtab td.cd { font-size: 11px; }
   .add-steps { grid-template-columns: minmax(0, 1fr); }
   .add-steps li, .add-steps li:nth-child(n) { border-left: 0; padding: 10px 0; border-top: 1px solid var(--border); }
@@ -476,7 +478,7 @@ footer.foot a { color: var(--muted); }
   table.spec.hack td:first-child { display: none; }
   table.spec.hack td:nth-child(3) { color: var(--fg); }
   .ld { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #bomFilter { gap: 4px 16px; }
+  .gfilt { gap: 4px 16px; }
   .gfilt button { border-left: 0; padding: 4px 0; }
   .ld li:nth-child(n) { border-left: 1px solid var(--border); border-top: 1px solid var(--border-muted); }
   .ld li:nth-child(2n+1) { border-left: 0; }

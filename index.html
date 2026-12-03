@@ -13,18 +13,16 @@
   <div class="container AppHeader-top">
     <a class="mark" href="./" aria-label="RoboticUs Hub 홈"><i data-ic="robot"></i></a>
     <nav class="crumb" aria-label="위치"><strong><a href="./">RoboticUs Hub</a></strong></nav>
-    <nav class="AppHeader-nav"><a href="https://github.com/robotic-us">GitHub</a></nav>
-  </div>
-  <div class="container">
-    <nav class="UnderlineNav plain" aria-label="허브">
-      <a href="#cards" data-tab="cards"><span class="t">카드</span><span class="n">1</span></a>
-      <a href="#hackathon" data-tab="hackathon"><span class="t">제1회 해커톤</span><span class="n" id="cHack"></span></a>
-      <a href="#add" data-tab="add"><span class="t">카드 올리기</span></a>
-    </nav>
   </div>
 </header>
 
 <main class="container page">
+  <nav class="sheets hubidx" aria-label="허브 색인">
+    <span class="tb-k">색인</span>
+    <a href="#cards" data-tab="cards"><span class="t">카드 목록</span><span class="no">1장</span></a>
+    <a href="#hackathon" data-tab="hackathon"><span class="t">제1회 해커톤</span><span class="no" id="cHack"></span></a>
+    <a href="#add" data-tab="add"><span class="t">카드 올리기</span><span class="no">형식</span></a>
+  </nav>
   <!-- 카드 목록 -->
   <section data-panel="cards">
     <div class="hub-head">
@@ -138,6 +136,7 @@
 <footer class="foot"><div class="container">
   <span class="mark" style="width:24px;height:24px"><i data-ic="robot"></i></span>
   <span>© 2026 로보틱어스(RoboticUs)</span><span>하드웨어 파트너 엔젤로보틱스</span>
+  <a href="https://github.com/robotic-us">GitHub robotic-us</a>
   <a href="https://github.com/robotic-us/hub">이 사이트의 코드</a>
 </div></footer>
 
@@ -219,7 +218,7 @@ const s1 = [
   ['SNU', '서울대', '신발을 인식해 정리하는 로봇', 'snu'],
   ['RoBuddy', 'KAIST', '사람과 가위바위보를 하는 로봇 손', 'robuddy'],
 ];
-$('cHack').textContent = s1.length;
+$('cHack').textContent = `${s1.length}팀`;
 $('hack').innerHTML = s1.map(([t, u, r, slug], i) => `<tr>
   <td class="mono muted">${String(i + 1).padStart(2, '0')}</td><td><b>${esc(t)}</b><small>${esc(u)}</small></td><td>${esc(r)}</td>
   <td><a class="mono" href="https://github.com/robotic-us/1st-robot-hackathon_${slug}">…_${esc(slug)}</a></td></tr>`).join('');
