@@ -229,7 +229,7 @@ table.fields td.prose { font: 13px/1.5 var(--font); }
 .rc-grid { align-content: start; }
 .rc-3d { border-left: 1px solid var(--fg); min-height: 220px; }
 .rc-3d .viewer.square { border-radius: 0; }
-.rc-3d .hint { top: 10px; bottom: auto; }
+.rc-3d .viewer .hint { left: 0; right: 0; bottom: 0; padding: 6px 12px; background: var(--canvas); border-top: 1px solid var(--border); }
 .rc-ladder { grid-column: 1 / -1; border-top: 1px solid var(--fg); }
 .rc-act { grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 10px 16px; border-top: 1px solid var(--border); }
 .rc-act .right { margin-left: auto; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }

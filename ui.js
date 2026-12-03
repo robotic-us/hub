@@ -94,8 +94,8 @@ export function ladder(card) {
       note: `${nb}줄 중 ${sourced}줄 구매처 확정`, sub: nb - sourced ? `${nb - sourced}줄 구매처 미정` : '' },
     { name: '조립 완료', state: asm.state === 'done' ? 'done' : 'todo', note: asm.note ? `${asm.note.replace(/부터$/, '')} 시작 예정` : '', sub: '조립 순서서 미작성' },
     { name: '시뮬 보행', state: 'todo', note: '기록 없음', sub: '보행 정책 미공개' },
-    { name: '실물 보행', state: walk.state === 'done' ? 'done' : 'todo', note: walk.state === 'done' ? walk.note : '미검증', sub: '' },
-    { name: '타 팀 재현', state: 'todo', note: '아직 없음', sub: '저장소 공개 전' },
+    { name: '실물 보행', state: walk.state === 'done' ? 'done' : 'todo', note: walk.state === 'done' ? walk.note : '기록 없음', sub: '' },
+    { name: '타 팀 재현', state: 'todo', note: '기록 없음', sub: '저장소 공개 전' },
   ];
 }
 export function ladderHTML(card) {

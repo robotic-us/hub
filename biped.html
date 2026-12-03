@@ -266,14 +266,16 @@ $('files').innerHTML = files.map(([n, t, d]) =>
   `<div class="Box-row"><span class="name">${icon(t)}<span>${esc(n)}</span></span><span class="desc">${esc(d)}</span></div>`).join('');
 $('fileCount').textContent = files.length;
 
-// 표제란: card.json 값만. 없는 값은 지어내지 않고 '미집계/미검증'으로 둔다.
+// 표제란: card.json·revisions.json 값만. 없는 값은 지어내지 않고 '미집계/미검증'으로 둔다.
 const now = card.stages.find(s => s.state === 'now');
+// 질량: 설계(현재 판 노트)와 시뮬 모델(robot.yaml cad = v7-B)이 다르다 → 둘 다 이름을 붙여 보인다
+const cur = revs.at(-1);
 $('tbStage').textContent = now ? `${now.name} 중` : '';
 $('tbStage').hidden = !now;
 $('tbGrid').innerHTML = [
   ['Rev', card.latest_build, latest.date],
   ['자유도', card.joints.length, '관절 12축, 하체 전용'],
-  ['설계 질량', `${card.mass_kg_cad} kg`, 'CAD 기준, 실측 전'],
+  ['설계 질량', `${cur.mass} kg`, `${cur.id} 노트 · 시뮬 ${card.sim_version}은 ${card.mass_kg_cad} kg · 실측 전`],
   ['구동기', `${card.actuator.model} × ${card.joints.length}`, `최대 ${card.actuator.peak_nm} / 연속 ${card.actuator.cont_nm} N·m`],
   ['부품표', `${card.bom.length}줄`, '비용 미집계'],
   ['시뮬레이션', card.sim_version, `설계 ${card.latest_build}와 버전 다름`],
@@ -283,7 +285,7 @@ $('tbGrid').innerHTML = [
 $('ladder').innerHTML = ladderHTML(card);
 // 개요 외 시트: 표제란을 한 줄 요약으로 접는다(내용이 위에서 시작하게). 펼치기는 시트를 바꾸면 다시 접힘.
 const rungs = ladder(card);
-$('tbSumV').textContent = `${card.latest_build} · ${card.joints.length} DoF · ${card.mass_kg_cad} kg CAD · ${card.actuator.model} × ${card.joints.length} · 부품표 ${card.bom.length}줄 · 재현 사다리 ${rungs.length}단 중 ${rungs.filter(r => r.state === 'done').length}단`;
+$('tbSumV').textContent = `${card.latest_build} · ${card.joints.length} DoF · ${cur.mass} kg(${cur.id} 노트) · ${card.actuator.model} × ${card.joints.length} · 부품표 ${card.bom.length}줄 · 재현 사다리 ${rungs.length}단 중 ${rungs.filter(r => r.state === 'done').length}단`;
 const tb = document.querySelector('.tblock');
 const setOpen = open => { tb.classList.toggle('expanded', open); $('tbOpen').setAttribute('aria-expanded', open); $('tbOpen').textContent = open ? '표제란 접기 −' : '표제란 펼치기 +'; };
 const syncSheet = () => { tb.classList.toggle('compact', document.querySelector('[data-tab][aria-current]')?.dataset.tab !== 'overview'); setOpen(false); };
@@ -383,7 +385,7 @@ const kneeRange = (lo, hi) => kg ? `<small>각도별 ${lo}–${hi}</small>` : ''
 $('srSim').textContent = card.sim_version;
 $('srLead').textContent = `왼쪽은 시뮬레이션 모델 값, 오른쪽은 실물에서 잰 값입니다. 실물은 아직 조립 전(${assemble?.note ?? '일정 미정'})이라 실물 칸은 비어 있습니다. 채워지기 전까지 이 로봇의 시뮬 결과는 실물로 검증되지 않은 것입니다.`;
 $('srSum').innerHTML = [
-  ['전체 질량', `${card.mass_kg_cad} kg`, 'CAD 기준', real.mass_kg == null ? um : `${real.mass_kg} kg`],
+  ['전체 질량', `${card.mass_kg_cad} kg`, `시뮬 모델 ${card.sim_version} CAD · 설계 ${card.latest_build} 노트는 ${revs.at(-1).mass} kg`, real.mass_kg == null ? um : `${real.mass_kg} kg`],
   ['토크 상수 kt', '—', '시뮬은 토크 직접 입력', real.kt_nm_per_a == null ? `${um}<small>재기 전에는 제어기가 시작하지 않음</small>` : `${real.kt_nm_per_a} N·m/A`],
 ].map(([k, s, sub, r]) => `<div><dt>${k}</dt><dd><span class="side">시뮬</span><b class="mono">${s}</b><small>${sub}</small></dd><dd class="real"><span class="side">실물</span>${r}</dd></div>`).join('');
 $('joints').innerHTML = card.joints.map((j, i) => {
@@ -413,9 +415,9 @@ $('revs').innerHTML = revs.map(r => { const s = ST[r.status]; return `<tr class=
   <td class="n" data-k="질량">${r.mass ?? '—'}<small>${esc(r.basis)}</small></td>
   <td class="cd muted" data-k="근거">${esc(r.src ?? '—')}</td></tr>`; }).join('');
 $('revNote').textContent = `질량은 각 노트에 적힌 값이라 탑재 조건(Jetson·배터리 포함 여부)이 판마다 다릅니다. 근거 파일은 biped 저장소의 hardware/cad 아래에 있고, 저장소는 보행 검증 후 공개합니다.`;
-$('revMini').innerHTML = revs.slice(-3).reverse().map(r => `<li><div><a href="#history" class="mono">${esc(r.id)}</a> <span class="muted mono">${esc(md(r.date))}</span></div>
-  ${r.problem || r.change ? `<p><span class="k">문제</span>${esc(r.problem ?? '—')}</p><p><span class="k">바꿈</span>${esc(r.change ?? '—')}</p>`
-    : '<p class="muted">설계 노트 없음 (v11 노트에 “v10.1 평판안”으로만 언급)</p>'}</li>`).join('');
+// 최근 리비전: 노트가 있는 판만(v10처럼 노트 없는 판은 리비전 표에서만 보인다)
+$('revMini').innerHTML = revs.filter(r => r.problem || r.change).slice(-3).reverse().map(r => `<li><div><a href="#history" class="mono">${esc(r.id)}</a> <span class="muted mono">${esc(md(r.date))}</span></div>
+  <p><span class="k">문제</span>${esc(r.problem ?? '—')}</p><p><span class="k">바꿈</span>${esc(r.change ?? '—')}</p></li>`).join('');
 
 copyButtons();
 

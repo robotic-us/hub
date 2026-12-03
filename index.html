@@ -156,7 +156,7 @@ if (now) { $('rcStage').textContent = `${now.name} 중`; $('rcStage').hidden = f
 $('rcGrid').innerHTML = [
   ['Rev', card.latest_build, latest.date],
   ['자유도', card.joints.length, '하체 전용'],
-  ['설계 질량', `${card.mass_kg_cad} kg`, 'CAD 기준, 실측 전'],
+  ['설계 질량', `${revs.at(-1).mass} kg`, `${revs.at(-1).id} 노트 · 실측 전`],
   ['구동기', `${card.actuator.model} × ${card.joints.length}`, `최대 ${card.actuator.peak_nm} N·m`],
   ['부품표', `${card.bom.length}줄`, `구매처 확정 ${sourced}줄 · 비용 미집계`],
   ['시뮬레이션', card.sim_version, `설계 ${card.latest_build}와 버전 다름`],
@@ -185,7 +185,7 @@ $('fCard').innerHTML = fieldRows([
   ['versions[]', '{id, title}', '설계 노트 목록, 날짜는 title에서', `${card.versions.length}개 · ${card.versions[0].id} → ${card.versions.at(-1).id}`],
   ['sim_version', '문자열', '시뮬 모델이 나온 설계판. Rev와 다르면 "버전 다름" 표시', `${card.sim_version} (Rev ${card.latest_build}와 다름)`],
   ['actuator', '{model, peak_nm, cont_nm, rpm}', '표제란 구동기 · 제조사 표기값', `${card.actuator.model} · ${card.actuator.peak_nm}/${card.actuator.cont_nm} N·m · ${card.actuator.rpm} rpm`],
-  ['mass_kg_cad', '숫자 kg', '표제란 설계 질량', `${card.mass_kg_cad}`],
+  ['mass_kg_cad', '숫자 kg', '시뮬↔실물 표의 시뮬 질량 (표제란 설계 질량은 revisions.json 현재 판)', `${card.mass_kg_cad}`],
   ['joints[]', '{name, lower, upper, effort, velocity, node_id}', '시뮬 표 · 라디안, N·m, rad/s, URDF에서', `${card.joints.length}관절`],
   ['real', '{mass_kg, kt_nm_per_a, joints[{name, sign, zero_raw}]}', '시뮬 ↔ 실물 표의 실물 칸', [real.mass_kg, real.kt_nm_per_a, ...real.joints.flatMap(j => [j.sign, j.zero_raw])].every(nul) ? '전부 null → 미측정' : '일부 측정'],
   ['real.knee_gain', '[최소, 최대]', '무릎 4절 링크 배율 — biped 전용, 없으면 생략', card.real.knee_gain.join(' – ')],
