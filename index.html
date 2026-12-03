@@ -82,7 +82,7 @@ $('tags').innerHTML = [`최신 빌드 ${card.latest_build}`, `시뮬 모델 ${ca
   .map(t => `<span class="tag">${esc(t)}</span>`).join('');
 $('timeline').innerHTML = card.versions.map(v =>
   `<li class="${v.id === card.latest_build ? 'now' : ''}"><b>${esc(v.id)}</b>${esc(v.title)}</li>`).join('');
-$('gh').innerHTML = link(card.links.github, 'github.com/robotic-us/biped', '비공개');
+$('gh').innerHTML = link(card.links.github, 'github.com/robotic-us/biped', 'github.com/robotic-us/biped — 비공개, 보행 검증 후 공개');
 $('ds').innerHTML = link(card.links.dataset, 'Hugging Face 데이터셋', '보행 데이터 수집 예정 (LeRobot 형식)');
 $('act').textContent = `${card.actuator.model}: 최대 ${card.actuator.peak_nm} N·m · 연속 ${card.actuator.cont_nm} N·m · ${card.actuator.rpm} rpm (데이터시트). 마찰·열 모델은 실측 후 추가`;
 $('simv').textContent = card.sim_version;
