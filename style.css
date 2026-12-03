@@ -527,6 +527,12 @@ footer.foot a { color: var(--muted); }
   .bomtab td.nw .muted { display: none; }
   .bomtab .x { display: inline; color: var(--muted); margin-right: 1px; }
   .bomtab td[colspan] { grid-column: 1 / -1; }
+  /* 데이터 시트 필드 표: 1줄 필드·형식, 2줄 설명 (설명 칸이 글자 단위로 쪼개지던 문제) */
+  .schematab thead { display: none; }
+  .schematab tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 16px; border-top: 1px solid var(--border-muted); }
+  .schematab tbody tr:first-child { border-top: 0; }
+  .schematab td { border: 0; padding: 0; }
+  .schematab td:nth-child(3) { grid-column: 1 / -1; font-size: 14px; line-height: 1.45; }
   #bomBody tr.hot { box-shadow: inset 2px 0 0 var(--point); }
   #bomBody tr.hot td:first-child { box-shadow: none; }
   #bom .Box-header .right { margin-left: 0; width: 100%; flex-wrap: nowrap; }
