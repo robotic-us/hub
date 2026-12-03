@@ -149,6 +149,76 @@
    "node_id": "null"
   }
  ],
+ "real": {
+  "mass_kg": null,
+  "kt_nm_per_a": null,
+  "joints": [
+   {
+    "name": "L_hip_yaw",
+    "sign": null,
+    "zero_raw": null
+   },
+   {
+    "name": "L_hip_roll",
+    "sign": null,
+    "zero_raw": null
+   },
+   {
+    "name": "L_hip_pitch",
+    "sign": null,
+    "zero_raw": null
+   },
+   {
+    "name": "L_knee",
+    "sign": null,
+    "zero_raw": null
+   },
+   {
+    "name": "L_ankle_pitch",
+    "sign": null,
+    "zero_raw": null
+   },
+   {
+    "name": "L_ankle_roll",
+    "sign": null,
+    "zero_raw": null
+   },
+   {
+    "name": "R_hip_yaw",
+    "sign": null,
+    "zero_raw": null
+   },
+   {
+    "name": "R_hip_roll",
+    "sign": null,
+    "zero_raw": null
+   },
+   {
+    "name": "R_hip_pitch",
+    "sign": null,
+    "zero_raw": null
+   },
+   {
+    "name": "R_knee",
+    "sign": null,
+    "zero_raw": null
+   },
+   {
+    "name": "R_ankle_pitch",
+    "sign": null,
+    "zero_raw": null
+   },
+   {
+    "name": "R_ankle_roll",
+    "sign": null,
+    "zero_raw": null
+   }
+  ],
+  "knee_gain": [
+   1.135,
+   1.611
+  ]
+ },
  "bom": [
   {
    "code": "B6001ZZ",

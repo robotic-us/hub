@@ -142,9 +142,23 @@
 
   <!-- 시뮬레이션 -->
   <section data-panel="sim" hidden>
-    <div class="Subhead"><h2>시뮬레이션 돌리기</h2></div>
+    <div class="Subhead"><h2>시뮬레이션 ↔ 실물</h2></div>
+    <p class="muted" id="srLead"></p>
+    <section class="srtab" aria-label="시뮬레이션과 실물 비교">
+      <dl class="sr-sum" id="srSum"></dl>
+      <div class="table-wrap"><table>
+        <thead>
+          <tr class="grp"><th rowspan="2">관절</th><th colspan="2" class="g">시뮬레이션 <span class="mono" id="srSim"></span></th><th class="g vel"></th><th colspan="3" class="g real">실물</th></tr>
+          <tr><th class="n">범위 °</th><th class="n">최대 토크 N·m</th><th class="n vel">최대 속도 rad/s</th><th class="real">노드 ID</th><th>부호</th><th>영점</th></tr>
+        </thead>
+        <tbody id="joints"></tbody>
+      </table></div>
+      <p class="fine muted" id="srNote"></p>
+    </section>
+
+    <div class="Subhead" style="margin-top:32px"><h2>시뮬레이션 돌리기</h2></div>
     <p class="muted">실물 없이 MuJoCo로 바로 띄울 수 있습니다. 관절에 힘을 주지 않은 상태라 서 있다가 주저앉습니다.</p>
-    <div class="grid2">
+    <div class="sim-run">
       <div>
         <div class="Box">
           <div class="Box-header"><h3><i data-ic="file"></i> biped_sim_v7-B.zip</h3><span class="muted">1.7 MB · MJCF · URDF · 메시 13개</span>
@@ -156,13 +170,6 @@ python -m mujoco.viewer --mjcf=biped_v7_B.xml</pre></div>
             <p class="muted" style="margin-top:12px">골반 높이 z = 0.6165 m로 발이 바닥에 닿게 맞춰 두었습니다. 보행 학습 태스크는 실물 조립과 함께 올립니다.</p>
           </div>
         </div>
-      </div>
-      <div class="Box">
-        <div class="Box-header"><h3>관절</h3><span class="Counter" id="cJoint"></span><span class="muted">순서는 <code>config/robot.yaml</code>과 같음</span></div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>이름</th><th class="n">범위 (°)</th><th class="n">토크 (N·m)</th><th class="n">속도 (rad/s)</th></tr></thead>
-          <tbody id="joints"></tbody>
-        </table></div>
       </div>
     </div>
   </section>
@@ -238,7 +245,7 @@ const latest = versions[0];
 // 카운터·라벨
 $('cBom').textContent = card.bom.length; $('cSchema').textContent = card.schema.filter(f => f.name !== 'header').length;
 $('cVer').textContent = $('cRel').textContent = revs.length;
-$('cJoint').textContent = $('cJointTab').textContent = card.joints.length;
+$('cJointTab').textContent = card.joints.length;
 $('simLabel').textContent = card.sim_version; $('figLatest').textContent = card.latest_build; $('simv').textContent = card.sim_version; $('latest').textContent = card.latest_build;
 
 // 파일 목록 (biped 저장소 README의 구조 표)
@@ -356,8 +363,34 @@ const mountBom3d = async () => {
 addEventListener('hashchange', mountBom3d); mountBom3d();
 
 // 시뮬레이션·데이터
-$('joints').innerHTML = card.joints.map(j =>
-  `<tr><td class="cd">${esc(j.name)}</td><td class="n">${deg(+j.lower)} ~ ${deg(+j.upper)}</td><td class="n">${esc(j.effort)}</td><td class="n">${esc(j.velocity ?? '')}</td></tr>`).join('');
+// 시뮬 ↔ 실물 (실물 칸은 robot.yaml이 정의한 측정 항목만: 노드 ID·부호·영점·질량·kt. null = 아직 안 잼)
+const real = card.real, act = card.actuator, kg = real.knee_gain;
+const nul = v => v == null || v === 'null';
+const realOf = n => real.joints.find(r => r.name === n) ?? {};
+const noneMeasured = card.joints.every(j => nul(j.node_id) && nul(realOf(j.name).sign) && nul(realOf(j.name).zero_raw));
+const assemble = card.stages.find(s => s.name === '조립');
+const um = '<span class="um">미측정</span>';
+const kneeRange = (lo, hi) => kg ? `<small>각도별 ${lo}–${hi}</small>` : '';
+$('srSim').textContent = card.sim_version;
+$('srLead').textContent = `왼쪽은 시뮬레이션 모델 값, 오른쪽은 실물에서 잰 값입니다. 실물은 아직 조립 전(${assemble?.note ?? '일정 미정'})이라 실물 칸은 비어 있습니다. 채워지기 전까지 이 로봇의 시뮬 결과는 실물로 검증되지 않은 것입니다.`;
+$('srSum').innerHTML = [
+  ['전체 질량', `${card.mass_kg_cad} kg`, 'CAD 기준', real.mass_kg == null ? um : `${real.mass_kg} kg`],
+  ['토크 상수 kt', '—', '시뮬은 토크 직접 입력', real.kt_nm_per_a == null ? `${um}<small>재기 전에는 제어기가 시작하지 않음</small>` : `${real.kt_nm_per_a} N·m/A`],
+].map(([k, s, sub, r]) => `<div><dt>${k}</dt><dd><span class="side">시뮬</span><b class="mono">${s}</b><small>${sub}</small></dd><dd class="real"><span class="side">실물</span>${r}</dd></div>`).join('');
+$('joints').innerHTML = card.joints.map((j, i) => {
+  const knee = j.name.endsWith('knee'), r = realOf(j.name);
+  const realCells = noneMeasured
+    ? (i ? '' : `<td colspan="3" rowspan="${card.joints.length}" class="real all"><span class="um">미측정</span><small>12관절 모두 · 조립 ${esc(assemble?.note ?? '')}</small></td>`)
+    : `<td class="real cd">${nul(j.node_id) ? um : esc(j.node_id)}</td><td class="cd">${nul(r.sign) ? um : r.sign}</td><td class="cd">${nul(r.zero_raw) ? um : r.zero_raw}</td>`;
+  return `<tr${i === 6 ? ' class="side-r"' : ''}><td class="cd">${esc(j.name)}</td><td class="n">${deg(+j.lower)} ~ ${deg(+j.upper)}</td>
+    <td class="n">${esc(j.effort)}${knee ? kneeRange((act.peak_nm * kg[0]).toFixed(1), (act.peak_nm * kg[1]).toFixed(1)) : ''}</td>
+    <td class="n vel">${esc(j.velocity)}${knee ? kneeRange((+j.velocity * kg[0] / kg[1]).toFixed(2), j.velocity) : ''}</td>${realCells}</tr>`;
+}).join('');
+$('srNote').textContent = [
+  `관절 순서는 config/robot.yaml과 같습니다(구동기 SDK 축 순서).`,
+  kg ? `무릎은 4절 링크라 무릎 토크 = 구동기 ${act.peak_nm} N·m × 배율(각도에 따라 ${kg[0]}–${kg[1]})입니다. 표의 시뮬 값은 가장 유리한 각도 기준입니다.` : '',
+  `실물 칸은 robot.yaml에 정의된 측정 항목만 둡니다: 노드 ID(배선 후 배정), 부호·영점(영점 기준 자세에서 잼, q = 부호 × (원시값 − 영점)). 범위·토크·속도의 실측 칸은 아직 정의되어 있지 않아 만들지 않았습니다.`,
+].filter(Boolean).join(' ');
 $('schema').innerHTML = card.schema.filter(f => f.name !== 'header').map(f =>
   `<tr><td class="cd">${esc(f.name)}</td><td class="cd muted">${esc(f.type)}</td><td>${esc(f.note) || '<span class="muted">—</span>'}</td></tr>`).join('');
 

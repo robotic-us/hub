@@ -315,6 +315,30 @@ footer.foot .container { display: flex; gap: 16px; flex-wrap: wrap; align-items:
 footer.foot a { color: var(--muted); }
 
 /* 리비전 표: 표제란과 같은 잉크 테두리. 실패한 갈래는 지우지 않고 주홍 표시 */
+/* 시뮬 ↔ 실물: 왼쪽 시뮬 값, 오른쪽 실물 칸(잉크 세로선으로 가름). 미측정은 회색 글자, 초록 없음 */
+.srtab { border: 1px solid var(--fg); border-radius: var(--r); }
+.sr-sum { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; border-bottom: 1px solid var(--fg); }
+.sr-sum > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 10px 16px 12px; border-left: 1px solid var(--border); }
+.sr-sum > div:first-child { border-left: 0; }
+.sr-sum dt { grid-column: 1 / -1; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.sr-sum dd { margin: 0; min-width: 0; }
+.sr-sum dd.real { padding-left: 12px; border-left: 1px solid var(--border-muted); }
+.sr-sum .side { display: block; font-size: 11px; color: var(--muted); }
+.sr-sum b { font-size: 15px; font-weight: 600; }
+.sr-sum small, .srtab td small { display: block; font-size: 11px; line-height: 1.4; color: var(--muted); }
+.srtab .um { font: 13px var(--mono); color: var(--muted); }
+.srtab thead tr.grp th { font-size: 12px; border-top: 0; }
+.srtab thead tr:last-child th { border-bottom: 1px solid var(--fg); font-size: 12px; white-space: nowrap; }
+.srtab th.g { border-bottom: 1px solid var(--border); }
+.srtab .real { border-left: 1px solid var(--fg); }
+.srtab td { font-size: 13px; font-variant-numeric: tabular-nums; }
+.srtab td.n small { text-align: right; }
+.srtab tr.side-r td { border-top: 1px solid var(--border); }
+.srtab td.all { vertical-align: middle; text-align: center; background: var(--subtle); }
+.srtab td.all .um { font-size: 15px; }
+.srtab .fine { padding-top: 12px; border-top: 1px solid var(--border); margin: 0; }
+.sim-run { max-width: 640px; }
+
 .revtab { border: 1px solid var(--fg); border-radius: var(--r); }
 .revtab thead th { border-bottom: 1px solid var(--fg); }
 .revtab td { font-size: 13px; line-height: 1.5; }
@@ -363,6 +387,13 @@ footer.foot a { color: var(--muted); }
   .sliders { grid-template-columns: minmax(0, 1fr); }
   .repo-tree .name { width: 120px; }
   .viewer.wide { aspect-ratio: 4 / 3; }
+  .sr-sum { grid-template-columns: minmax(0, 1fr); }
+  .sr-sum > div { border-left: 0; border-top: 1px solid var(--border); }
+  .sr-sum > div:first-child { border-top: 0; }
+  .srtab .vel { display: none; }  /* 속도는 숨겨 실물 칸이 화면 안에 남게 */
+  .srtab th, .srtab td { padding: 8px 6px; }
+  .srtab thead tr:last-child th { white-space: normal; word-break: keep-all; font-size: 11px; }
+  .srtab td.cd { font-size: 11px; }
   .revmini { grid-template-columns: minmax(0, 1fr); }
   .revmini li { border-left: 0; padding: 8px 0; border-top: 1px solid var(--border); }
   .revmini li:first-child { border-top: 0; }
