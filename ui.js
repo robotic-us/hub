@@ -1,0 +1,96 @@
+// 공용 UI: 아이콘, 탭(해시), 코드 복사, 이스케이프
+const P = {
+  robot: 'M4 5.5h8a1 1 0 0 1 1 1V12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1z M8 5.5V3 M6 9h.01 M10 9h.01',
+  repo: 'M3 13V3a1 1 0 0 1 1-1h8.5v9.5H4.5A1.5 1.5 0 0 0 3 13a1.5 1.5 0 0 0 1.5 1.5H6 M8 13v2l1-.7 1 .7v-2',
+  book: 'M2 3h4a2 2 0 0 1 2 2v8.5A1.5 1.5 0 0 0 6.5 12H2z M14 3h-4a2 2 0 0 0-2 2v8.5A1.5 1.5 0 0 1 9.5 12H14z',
+  package: 'M8 1.5l6 3v7l-6 3-6-3v-7z M2 4.5l6 3 6-3 M8 7.5v7',
+  play: 'M8 14.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13z M6.5 5.5v5l4-2.5z',
+  database: 'M2.5 4c0-1.1 2.5-2 5.5-2s5.5.9 5.5 2-2.5 2-5.5 2-5.5-.9-5.5-2z M2.5 4v8c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2V4 M2.5 8c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2',
+  history: 'M2.5 8A5.5 5.5 0 1 0 4.1 4.1 M2 2v3h3 M8 5v3l2 1.5',
+  download: 'M8 2v8 M4.5 6.5 8 10l3.5-3.5 M2.5 13.5h11',
+  copy: 'M5.5 5.5h7v8h-7z M3.5 10.5v-8h7',
+  check: 'M3.5 8.5l3 3 6-7',
+  lock: 'M4 7.5h8v6H4z M5.5 7.5V5a2.5 2.5 0 0 1 5 0v2.5',
+  tag: 'M2.5 2.5h5l6 6-5 5-6-6z M5.5 5.5h.01',
+  link: 'M7 9a3 3 0 0 0 4 0l2-2a3 3 0 0 0-4-4l-.5.5 M9 7a3 3 0 0 0-4 0l-2 2a3 3 0 0 0 4 4l.5-.5',
+  external: 'M9.5 2.5h4v4 M13.5 2.5 7.5 8.5 M11.5 9.5v4h-9v-9h4',
+  cpu: 'M4.5 4.5h7v7h-7z M6.5 2v2.5 M9.5 2v2.5 M6.5 11.5V14 M9.5 11.5V14 M2 6.5h2.5 M2 9.5h2.5 M11.5 6.5H14 M11.5 9.5H14',
+  cube: 'M8 1.5l6 3.25v6.5L8 14.5l-6-3.25v-6.5z M2 4.75 8 8l6-3.25 M8 8v6.5',
+  file: 'M4 1.5h5l3.5 3.5v9.5h-8.5z M9 1.5V5h3.5',
+  info: 'M8 14.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13z M8 7.5v4 M8 5h.01',
+  alert: 'M8 2 1.5 13.5h13z M8 6.5v3 M8 11.5h.01',
+  people: 'M5.5 7a2.25 2.25 0 1 0 0-4.5 2.25 2.25 0 0 0 0 4.5z M1.5 13.5a4 4 0 0 1 8 0 M11 7a2 2 0 1 0 0-4 M12 9.5a3.5 3.5 0 0 1 2.5 4',
+  upload: 'M8 13V5 M4.5 8.5 8 5l3.5 3.5 M2.5 2.5h11',
+  sliders: 'M2.5 4h7 M12.5 4h1 M2.5 12h1 M6.5 12h7 M11 2.5v3 M5 10.5v3',
+  scale: 'M8 2.5v11 M4 13.5h8 M3 5h10 M3 5l-1.5 4a1.5 1.5 0 0 0 3 0z M13 5l-1.5 4a1.5 1.5 0 0 0 3 0z',
+  bolt: 'M9 1.5 3.5 9H8l-1 5.5L12.5 7H8z',
+  search: 'M7 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10z M10.5 10.5l3 3',
+  calendar: 'M2.5 3.5h11v10h-11z M2.5 6.5h11 M5.5 2v3 M10.5 2v3',
+  dotfill: 'M8 14.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13z',
+  circle: 'M8 14.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13z',
+  checkcircle: 'M8 14.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13z M5.25 8.25l2 2 3.5-4',
+};
+export const icon = (n, cls = '') =>
+  n === 'dir'
+    ? `<svg class="ic dir ${cls}" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.75 2.5h4.1l1.4 1.5h7a.75.75 0 0 1 .75.75v8.5a.75.75 0 0 1-.75.75H1.75a.75.75 0 0 1-.75-.75v-10A.75.75 0 0 1 1.75 2.5z"/></svg>`
+    : n === 'now'
+    ? `<svg class="ic ${cls}" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><circle cx="8" cy="8" r="2.5" fill="currentColor" stroke="none"/></svg>`
+    : `<svg class="ic ${cls}" viewBox="0 0 16 16" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+
+export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// 정적 HTML의 <i data-ic="name"></i> 자리를 SVG로 바꾼다
+export function paintIcons(root = document) {
+  root.querySelectorAll('i[data-ic]').forEach(i => { i.outerHTML = icon(i.dataset.ic); });
+}
+
+// 해시로 패널 전환 (#build → data-panel="build")
+export function tabs(def) {
+  const panels = [...document.querySelectorAll('[data-panel]')];
+  const links = [...document.querySelectorAll('[data-tab]')];
+  const show = first => {
+    let id = location.hash.slice(1);
+    const target = id ? document.getElementById(id) : null;
+    // 패널 안의 앵커(#bom 같은)면 그 패널을 연다
+    const owner = target?.closest('[data-panel]')?.dataset.panel;
+    const panel = panels.some(p => p.dataset.panel === id) ? id : owner || def;
+    panels.forEach(p => { p.hidden = p.dataset.panel !== panel; });
+    links.forEach(a => a.dataset.tab === panel ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    if (!first) (owner && owner !== id ? target : document.body).scrollIntoView({ block: 'start' });
+  };
+  addEventListener('hashchange', () => show(false));
+  show(true);
+}
+
+export function copyButtons(root = document) {
+  root.querySelectorAll('.code').forEach(box => {
+    if (box.querySelector('.copy')) return;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn copy'; b.setAttribute('aria-label', '복사'); b.innerHTML = icon('copy');
+    b.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(box.querySelector('pre').innerText);
+      b.classList.add('ok'); b.innerHTML = icon('check');
+      setTimeout(() => { b.classList.remove('ok'); b.innerHTML = icon('copy'); }, 1500);
+    });
+    box.append(b);
+  });
+}
+
+// 진행 단계 → 막대 + 체크리스트
+export function stagesHTML(stages) {
+  const ic = { done: 'checkcircle', now: 'now', todo: 'circle' };
+  const lbl = { done: '완료', now: '진행 중', todo: '예정' };
+  const n = stages.length, done = stages.filter(s => s.state === 'done').length;
+  return `<div class="progress" role="img" aria-label="${n}단계 중 ${done}단계 완료">${
+    stages.map(s => s.state === 'todo' ? '' : `<span class="${s.state}" style="width:${100 / n}%"></span>`).join('')}</div>
+  <ol class="steps">${stages.map(s => `<li class="${s.state}"><span class="st" title="${lbl[s.state]}">${icon(ic[s.state])}</span>
+    <div><b>${esc(s.name)}</b> <span class="sr">${s.state === 'now' ? '<span class="Label Label--attention">진행 중</span>' : ''}</span><small>${esc(s.note)}</small></div></li>`).join('')}</ol>`;
+}
+
+// card.json 버전 제목 → {title, date}
+export function splitVersion(v) {
+  const m = v.title.match(/\((\d{4}-\d{2}-\d{2})\)\s*$/);
+  let t = (m ? v.title.slice(0, m.index) : v.title).trim();
+  t = t.replace(/^(biped\s+)?v[\d.]+[a-z]?(-[a-z])?\s*[—:–-]?\s*/i, '').trim();
+  return { title: t, date: m ? m[1] : '' };
+}
