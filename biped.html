@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>robotic-us/biped · RoboticUs Hub</title>
+<title>RU-0001 biped · RoboticUs Hub</title>
 <meta name="description" content="phact 구동기 12개로 움직이는 다리 전용 이족 로봇. 부품표, 시뮬레이션 모델, 데이터 형식.">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "three/examples/jsm/": "./vendor/jsm/" } }</script>
@@ -12,7 +12,7 @@
 <header class="AppHeader">
   <div class="container AppHeader-top">
     <a class="mark" href="./" aria-label="RoboticUs Hub 홈"><i data-ic="robot"></i></a>
-    <nav class="crumb" aria-label="위치"><a href="./">robotic-us</a><span class="sep">/</span><strong><a href="biped.html">biped</a></strong></nav>
+    <nav class="crumb" aria-label="위치"><a href="./">카드 목록</a><span class="sep">/</span><strong><a href="biped.html"><span class="mono muted">RU-0001</span> biped</a></strong></nav>
     <nav class="AppHeader-nav"><a href="./#cards">카드 목록</a><a href="./#hackathon">해커톤</a><a href="./#add">카드 올리기</a></nav>
   </div>
   <div class="container">
@@ -32,7 +32,7 @@
       <span class="tb-k">RU-0001 · 제작 이력 카드</span>
       <h1>biped</h1>
       <span class="org">robotic-us · 레퍼런스 이족보행 로봇</span>
-      <div class="labels"><span class="Label"><i data-ic="lock"></i> 비공개</span><span class="Label Label--attention" id="tbStage"></span></div>
+      <div class="labels"><span class="Label">저장소 미공개</span><span class="Label Label--attention" id="tbStage"></span></div>
     </div>
     <dl class="tb-grid" id="tbGrid"></dl>
     <button class="tb-more" type="button" id="tbMore" aria-expanded="false" aria-controls="tbGrid">사양 8칸 모두 보기</button>
@@ -47,19 +47,21 @@
   </section>
 
   <!-- 개요 -->
-  <section data-panel="overview" class="layout">
-    <div>
-      <div class="Box">
-        <div class="Box-header">
-          <h3><i data-ic="cube"></i> <span class="mono">sim/description/biped_v7_B.urdf</span></h3>
-          <span class="Label" id="simLabel"></span>
-          <div class="right">
-            <button class="btn btn-sm" type="button" id="jointBtn" aria-expanded="false" aria-controls="sliders"><i data-ic="sliders"></i> 관절 조작</button>
-          </div>
-        </div>
-        <div class="viewer" id="viewer" aria-label="biped 3D 모델"><div class="msg">3D 모델 불러오는 중…</div><span class="hint">드래그 회전 · 스크롤 확대</span></div>
+  <section data-panel="overview" class="ov">
+      <figure class="fig">
+        <div class="viewer wide" id="viewer" aria-label="biped 시뮬레이션 모델 3D"><div class="msg">3D 모델 불러오는 중…</div><span class="hint">드래그 회전 · 스크롤 확대</span></div>
         <div class="sliders" id="sliders" hidden></div>
-      </div>
+        <figcaption class="fig-cap">
+          <span class="no">도 1</span>
+          <span>시뮬레이션 모델 <b class="mono" id="simLabel"></b> · 설계 <span class="mono" id="figLatest"></span>과 형상 다름 · 원본 <span class="mono">sim/description/biped_v7_B.urdf</span></span>
+          <button class="textbtn" type="button" id="jointBtn" aria-expanded="false" aria-controls="sliders">관절 조작</button>
+        </figcaption>
+      </figure>
+
+      <section class="ov-rev" aria-labelledby="revH">
+        <div class="ov-head"><span class="tb-k" id="revH">최근 리비전</span><a href="#history">리비전 표 전체 <span class="mono" id="cRel"></span>판 →</a></div>
+        <ol class="revmini" id="revMini"></ol>
+      </section>
 
       <section class="card-doc" aria-labelledby="docH">
         <div class="tb-k" id="docH">설명 · 저장소 README에서 옮김</div>
@@ -82,6 +84,8 @@
             <li>오늘 기록한 보행 로그를 LeRobot 형식으로 바꿔 줘.</li>
           </ul>
           <p>에이전트는 모든 수치를 <code>config/robot.yaml</code> 한 곳에서 읽고, 설계를 바꾸면 <code>regen.sh</code>와 간섭 검사를 돌린 뒤에 결과를 보고합니다.</p>
+          <h3>공개 예정</h3>
+          <p>보행을 검증하면 GitHub 저장소, 보행 영상, 보행 데이터셋(Hugging Face)을 이 카드에 붙입니다. 그 전까지는 시뮬레이션 모델만 내려받을 수 있습니다.</p>
         </article>
       </section>
 
@@ -89,30 +93,6 @@
         <summary><span class="tb-k">저장소 구조</span> <span class="muted">최상위 <span class="mono" id="fileCount"></span>항목 · 저장소는 보행 검증 후 공개라 아직 열람 불가</span></summary>
         <div id="files"></div>
       </details>
-    </div>
-
-    <aside class="sidebar">
-      <div class="sec">
-        <h2>개요</h2>
-        <p>엔젤로보틱스 phact 구동기 12개로 움직이는 다리 전용 이족 로봇. 알루미늄 판과 3D 프린팅, 나머지는 카탈로그 표준품.</p>
-        <div class="topics">
-          <span class="topic">biped</span><span class="topic">mujoco</span><span class="topic">urdf</span><span class="topic">lerobot</span><span class="topic">phact-401</span><span class="topic">jetson</span>
-        </div>
-      </div>
-      <div class="sec">
-        <h2>최근 리비전</h2>
-        <ol class="revmini" id="revMini"></ol>
-        <a href="#history" class="fine">리비전 표 전체 <span class="mono" id="cRel"></span>판</a>
-      </div>
-      <div class="sec">
-        <h2>공개 예정</h2>
-        <ul class="meta-list">
-          <li><i data-ic="repo"></i> GitHub 저장소</li>
-          <li><i data-ic="database"></i> 보행 데이터셋 (Hugging Face)</li>
-          <li><i data-ic="play"></i> 보행 영상</li>
-        </ul>
-      </div>
-    </aside>
   </section>
 
   <!-- 만들기 -->
@@ -259,7 +239,7 @@ const latest = versions[0];
 $('cBom').textContent = card.bom.length; $('cSchema').textContent = card.schema.filter(f => f.name !== 'header').length;
 $('cVer').textContent = $('cRel').textContent = revs.length;
 $('cJoint').textContent = $('cJointTab').textContent = card.joints.length;
-$('simLabel').textContent = card.sim_version; $('simv').textContent = card.sim_version; $('latest').textContent = card.latest_build;
+$('simLabel').textContent = card.sim_version; $('figLatest').textContent = card.latest_build; $('simv').textContent = card.sim_version; $('latest').textContent = card.latest_build;
 
 // 파일 목록 (biped 저장소 README의 구조 표)
 const files = [
@@ -391,7 +371,9 @@ $('revs').innerHTML = revs.map(r => { const s = ST[r.status]; return `<tr class=
   <td class="n" data-k="질량">${r.mass ?? '—'}<small>${esc(r.basis)}</small></td>
   <td class="cd muted" data-k="근거">${esc(r.src ?? '—')}</td></tr>`; }).join('');
 $('revNote').textContent = `질량은 각 노트에 적힌 값이라 탑재 조건(Jetson·배터리 포함 여부)이 판마다 다릅니다. 근거 파일은 biped 저장소의 hardware/cad 아래에 있고, 저장소는 보행 검증 후 공개합니다.`;
-$('revMini').innerHTML = revs.slice(-3).reverse().map(r => `<li><a href="#history" class="mono">${esc(r.id)}</a> <span class="muted">${esc(md(r.date))}</span><p>${esc(r.change ?? '설계 노트 없음')}</p></li>`).join('');
+$('revMini').innerHTML = revs.slice(-3).reverse().map(r => `<li><div><a href="#history" class="mono">${esc(r.id)}</a> <span class="muted mono">${esc(md(r.date))}</span></div>
+  ${r.problem || r.change ? `<p><span class="k">문제</span>${esc(r.problem ?? '—')}</p><p><span class="k">바꿈</span>${esc(r.change ?? '—')}</p>`
+    : '<p class="muted">설계 노트 없음 (v11 노트에 “v10.1 평판안”으로만 언급)</p>'}</li>`).join('');
 
 copyButtons();
 
@@ -404,7 +386,7 @@ $('sliders').innerHTML = card.joints.map(j => {
 $('sliders').addEventListener('input', e => { robot.setJointValue(e.target.dataset.j, +e.target.value); e.target.nextElementSibling.textContent = `${deg(+e.target.value)}°`; });
 $('jointBtn').addEventListener('click', () => {
   const open = $('sliders').hidden; $('sliders').hidden = !open; $('jointBtn').setAttribute('aria-expanded', open);
-  $('jointBtn').setAttribute('aria-pressed', open);
+  $('jointBtn').textContent = open ? '관절 조작 닫기' : '관절 조작';
 });
 window.__ready = true;
 </script>
