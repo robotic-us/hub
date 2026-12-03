@@ -97,7 +97,7 @@
 
     <aside class="sidebar">
       <div class="sec">
-        <h2>About</h2>
+        <h2>개요</h2>
         <p>엔젤로보틱스 phact 구동기 12개로 움직이는 다리 전용 이족 로봇. 알루미늄 판과 3D 프린팅, 나머지는 카탈로그 표준품.</p>
         <div class="topics" style="margin-bottom:16px">
           <span class="topic">biped</span><span class="topic">mujoco</span><span class="topic">urdf</span><span class="topic">lerobot</span><span class="topic">phact-401</span><span class="topic">jetson</span>
@@ -107,8 +107,9 @@
         </ul>
       </div>
       <div class="sec">
-        <h2>Releases <span class="Counter" id="cRel"></span></h2>
-        <div id="release"></div>
+        <h2>최근 리비전</h2>
+        <ol class="revmini" id="revMini"></ol>
+        <a href="#history" class="fine">리비전 표 전체 <span class="mono" id="cRel"></span>판</a>
       </div>
       <div class="sec">
         <h2>공개 예정</h2>
@@ -224,9 +225,15 @@ ds = LeRobotDataset("robotic-us/biped-walk")</pre></div>
 
   <!-- 빌드 기록 -->
   <section data-panel="history" hidden>
-    <div class="Subhead"><h2>빌드 기록</h2></div>
-    <p class="muted">11월 30일부터 12월 3일까지 설계를 열 번 고쳤습니다. 버전마다 바꾼 이유가 설계 노트로 남아 있습니다.</p>
-    <div class="Box" id="timeline"></div>
+    <div class="Subhead"><h2>리비전 표</h2></div>
+    <p class="muted">11월 30일부터 12월 3일까지 거친 설계 판입니다. 무엇이 문제였고 무엇을 바꿨는지를 설계 노트에서만 옮겼습니다. 실패한 갈래도 지우지 않습니다.</p>
+    <section class="revtab" aria-label="리비전 표">
+      <div class="table-wrap"><table>
+        <thead><tr><th>Rev</th><th>날짜</th><th>무엇이 문제였나</th><th>무엇을 바꿨나</th><th class="n">질량 kg</th><th>근거</th></tr></thead>
+        <tbody id="revs"></tbody>
+      </table></div>
+      <p class="fine muted" id="revNote"></p>
+    </section>
   </section>
 </main>
 
@@ -243,7 +250,8 @@ const $ = id => document.getElementById(id);
 const deg = r => Math.round(r * 180 / Math.PI);
 paintIcons();
 tabs('overview');
-const card = await (await fetch('card.json', { cache: 'no-cache' })).json();
+const [card, { revisions: revs }] = await Promise.all(['card.json', 'revisions.json'].map(async u => (await fetch(u, { cache: 'no-cache' })).json()));
+const md = d => d ? d.slice(5).replace('-', '/') : '';   // 2026-11-30 → 11/30
 const versions = card.versions.map(v => ({ id: v.id, ...splitVersion(v) })).reverse();
 const latest = versions[0];
 
@@ -274,7 +282,6 @@ $('files').innerHTML = files.map(([n, t, d]) =>
 const now = card.stages.find(s => s.state === 'now');
 $('tbStage').textContent = now ? `${now.name} 중` : '';
 $('tbStage').hidden = !now;
-const walked = card.stages.find(s => s.name === '보행')?.state === 'done';
 $('tbGrid').innerHTML = [
   ['Rev', card.latest_build, latest.date],
   ['자유도', card.joints.length, '관절 12축, 하체 전용'],
@@ -283,12 +290,8 @@ $('tbGrid').innerHTML = [
   ['부품표', `${card.bom.length}줄`, '비용 미집계'],
   ['시뮬레이션', card.sim_version, `설계 ${card.latest_build}와 버전 다름`],
   ['라이선스', 'MIT', '보행 검증 후 공개'],
-  ['보행 검증', walked ? '완료' : null, walked ? '' : '아직 걷지 않음'],
+  ['리비전', `${revs.length}판`, `${revs[0].id} → ${revs.at(-1).id} · ${md(revs[0].date)}–${md(revs.at(-1).date)}`],
 ].map(([k, v, s]) => `<div><dt>${esc(k)}</dt><dd${v == null ? ' class="none"' : ''}>${esc(v ?? '미검증')}${s ? `<small>${esc(s)}</small>` : ''}</dd></div>`).join('');
-$('release').innerHTML = `<div style="display:flex;gap:8px;align-items:flex-start">${icon('tag')}
-  <div><a href="#history"><b>${esc(latest.id)}</b></a> <span class="Label Label--success">Latest</span>
-  <div class="muted" style="font-size:12px">${esc(latest.title)}${latest.date ? ` · ${esc(latest.date)}` : ''}</div></div></div>
-  <a href="#history" style="display:block;margin-top:8px;font-size:12px">+ ${versions.length - 1}개 이전 버전</a>`;
 $('ladder').innerHTML = ladderHTML(card);
 
 // 부품표: 구매처 필터 + 검색 + CSV
@@ -359,11 +362,17 @@ $('joints').innerHTML = card.joints.map(j =>
 $('schema').innerHTML = card.schema.filter(f => f.name !== 'header').map(f =>
   `<tr><td class="cd">${esc(f.name)}</td><td class="cd muted">${esc(f.type)}</td><td>${esc(f.note) || '<span class="muted">—</span>'}</td></tr>`).join('');
 
-// 빌드 기록 (최신이 위)
-$('timeline').innerHTML = versions.map((v, i) => `<div class="Box-row">${icon('tag')}
-  <div class="grow"><b class="mono" style="font-size:14px">${esc(v.id)}</b> ${i === 0 ? '<span class="Label Label--success">Latest</span>' : ''}
-  <div class="${v.title ? '' : 'muted'}">${esc(v.title || '설계 노트 없음')}</div></div>
-  <span class="muted nw" style="font-size:12px">${v.date ? `${icon('calendar')} ${esc(v.date)}` : ''}</span></div>`).join('');
+// 리비전 표 (revisions.json: 설계 노트에서 손으로 옮긴 한 줄씩, 오래된 판이 위)
+const ST = { current: ['현재 · 발주본', 'Label--accent'], sim: ['시뮬 모델 기준', ''], dropped: ['폐기 갈래', 'Label--attention'], concept: ['개념', ''] };
+$('revs').innerHTML = revs.map(r => { const s = ST[r.status]; return `<tr class="${esc(r.status)}">
+  <td class="cd rev" data-k="Rev"><b>${esc(r.id)}</b>${s ? `<span class="Label ${s[1]}">${s[0]}</span>` : ''}</td>
+  <td class="cd" data-k="날짜">${esc(md(r.date)) || '<span class="muted">—</span>'}</td>
+  <td data-k="문제">${r.problem ? esc(r.problem) : '<span class="muted">설계 노트 없음</span>'}</td>
+  <td data-k="바꾼 것">${r.change ? esc(r.change) : '<span class="muted">설계 노트 없음 (v11 노트에 “v10.1 평판안”으로만 언급)</span>'}</td>
+  <td class="n" data-k="질량">${r.mass ?? '—'}<small>${esc(r.basis)}</small></td>
+  <td class="cd muted" data-k="근거">${esc(r.src ?? '—')}</td></tr>`; }).join('');
+$('revNote').textContent = `질량은 각 노트에 적힌 값이라 탑재 조건(Jetson·배터리 포함 여부)이 판마다 다릅니다. 근거 파일은 biped 저장소의 hardware/cad 아래에 있고, 저장소는 보행 검증 후 공개합니다.`;
+$('revMini').innerHTML = revs.slice(-3).reverse().map(r => `<li><a href="#history" class="mono">${esc(r.id)}</a> <span class="muted">${esc(md(r.date))}</span><p>${esc(r.change ?? '설계 노트 없음')}</p></li>`).join('');
 
 copyButtons();
 
