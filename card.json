@@ -1,0 +1,621 @@
+{
+ "robot": "biped",
+ "sim_version": "v7-B",
+ "latest_build": "v11",
+ "actuator": {
+  "model": "phact-401",
+  "peak_nm": 27.0,
+  "cont_nm": 7.2,
+  "rpm": 150.0
+ },
+ "mass_kg_cad": 17.13,
+ "versions": [
+  {
+   "id": "v3",
+   "title": "Biped v3 — 설계 노트 (2026-11-30)"
+  },
+  {
+   "id": "v4",
+   "title": "Biped v4 상세 설계 — 물리 해석 기반"
+  },
+  {
+   "id": "v5",
+   "title": "Biped v5 상세 설계: 양쪽 지지, 서포트 없는 평판, P1S 1대 80 h"
+  },
+  {
+   "id": "v6",
+   "title": "Biped v6 설계 요약 (v5 대비 바뀐 점만)"
+  },
+  {
+   "id": "v6a",
+   "title": "v6-a: 모든 가공품을 알루미늄으로 바꾼 버전 (2026-11-30)"
+  },
+  {
+   "id": "v7",
+   "title": "v7: 알루미늄 레이저·절곡판 + PLA 하이브리드 (2026-11-30)"
+  },
+  {
+   "id": "v8",
+   "title": "biped v8 — 범용 알루미늄 키트 + 매끈한 외장 (2026-12-01)"
+  },
+  {
+   "id": "v9",
+   "title": "biped v9.3 — 다리 단축, 모터 토크 12 N·m 기준 (2026-12-01)"
+  },
+  {
+   "id": "v10",
+   "title": "biped v10"
+  },
+  {
+   "id": "v11",
+   "title": "biped v11 — 발주용 최종본 (2026-12-03)"
+  }
+ ],
+ "joints": [
+  {
+   "name": "L_hip_yaw",
+   "lower": "-0.5236",
+   "upper": "0.5236",
+   "effort": "27.0",
+   "velocity": "15.71",
+   "node_id": "null"
+  },
+  {
+   "name": "L_hip_roll",
+   "lower": "-0.2094",
+   "upper": "0.4363",
+   "effort": "27.0",
+   "velocity": "15.71",
+   "node_id": "null"
+  },
+  {
+   "name": "L_hip_pitch",
+   "lower": "-1.7453",
+   "upper": "0.4887",
+   "effort": "27.0",
+   "velocity": "15.71",
+   "node_id": "null"
+  },
+  {
+   "name": "L_knee",
+   "lower": "0.0000",
+   "upper": "1.7453",
+   "effort": "43.5",
+   "velocity": "13.83",
+   "node_id": "null"
+  },
+  {
+   "name": "L_ankle_pitch",
+   "lower": "-0.8727",
+   "upper": "0.6981",
+   "effort": "27.0",
+   "velocity": "15.71",
+   "node_id": "null"
+  },
+  {
+   "name": "L_ankle_roll",
+   "lower": "-0.4363",
+   "upper": "0.4363",
+   "effort": "27.0",
+   "velocity": "15.71",
+   "node_id": "null"
+  },
+  {
+   "name": "R_hip_yaw",
+   "lower": "-0.5236",
+   "upper": "0.5236",
+   "effort": "27.0",
+   "velocity": "15.71",
+   "node_id": "null"
+  },
+  {
+   "name": "R_hip_roll",
+   "lower": "-0.4363",
+   "upper": "0.2094",
+   "effort": "27.0",
+   "velocity": "15.71",
+   "node_id": "null"
+  },
+  {
+   "name": "R_hip_pitch",
+   "lower": "-1.7453",
+   "upper": "0.4887",
+   "effort": "27.0",
+   "velocity": "15.71",
+   "node_id": "null"
+  },
+  {
+   "name": "R_knee",
+   "lower": "0.0000",
+   "upper": "1.7453",
+   "effort": "43.5",
+   "velocity": "13.83",
+   "node_id": "null"
+  },
+  {
+   "name": "R_ankle_pitch",
+   "lower": "-0.8727",
+   "upper": "0.6981",
+   "effort": "27.0",
+   "velocity": "15.71",
+   "node_id": "null"
+  },
+  {
+   "name": "R_ankle_roll",
+   "lower": "-0.4363",
+   "upper": "0.4363",
+   "effort": "27.0",
+   "velocity": "15.71",
+   "node_id": "null"
+  }
+ ],
+ "bom": [
+  {
+   "code": "B6001ZZ",
+   "description": "깊은홈 볼베어링 6001ZZ 12x28x8 (무릎 내측)",
+   "qty": "2",
+   "source": "MISUMI B6001ZZ (또는 NSK/NTN 6001ZZ)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=B6001ZZ"
+  },
+  {
+   "code": "B6001ZZ",
+   "description": "깊은홈 볼베어링 6001ZZ 12x28x8 (아이들러)",
+   "qty": "10",
+   "source": "MISUMI B6001ZZ (또는 NSK/NTN 6001ZZ)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=B6001ZZ"
+  },
+  {
+   "code": "B6201ZZ",
+   "description": "깊은홈 볼베어링 6201ZZ 12x32x10 (무릎 외측, 판+더블러 Ø32 H7)",
+   "qty": "2",
+   "source": "MISUMI B6201ZZ",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=B6201ZZ"
+  },
+  {
+   "code": "BHS4-10",
+   "description": "M4x10 둥근머리 렌치볼트 ISO7380 (트레이 판 → 골반판 셀프태핑)",
+   "qty": "6",
+   "source": "MISUMI 둥근머리 렌치볼트 (ISO7380)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=BHS4-10"
+  },
+  {
+   "code": "BHS4-12",
+   "description": "M4x12 둥근머리 렌치볼트 ISO7380 (발 채널 → PLA 벽 셀프태핑)",
+   "qty": "24",
+   "source": "MISUMI 둥근머리 렌치볼트 (ISO7380)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=BHS4-12"
+  },
+  {
+   "code": "CBE3-14",
+   "description": "M3x14 렌치볼트 12.9 (하우징 뒷면, 0.6 Nm + 243)",
+   "qty": "48",
+   "source": "MISUMI CBE (12.9)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=CBE3-14"
+  },
+  {
+   "code": "CBE4-18",
+   "description": "M4x18 렌치볼트 12.9 (출력 허브, 1.5 Nm + 243)",
+   "qty": "36",
+   "source": "MISUMI CBE (12.9)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=CBE4-18"
+  },
+  {
+   "code": "CBE4-20",
+   "description": "M4x20 렌치볼트 (골반판 → 알루미늄 스플라이스판 M4 탭)",
+   "qty": "16",
+   "source": "MISUMI CBE (12.9)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=CBE4-20"
+  },
+  {
+   "code": "CBE4-20",
+   "description": "M4x20 렌치볼트 (뒤꿈치 베어링판)",
+   "qty": "8",
+   "source": "MISUMI CBE (12.9)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=CBE4-20"
+  },
+  {
+   "code": "CBE4-28",
+   "description": "M4x28 렌치볼트 12.9 (출력 허브, 1.5 Nm + 243)",
+   "qty": "12",
+   "source": "MISUMI CBE (12.9)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=CBE4-28"
+  },
+  {
+   "code": "CBE5-12",
+   "description": "M5x12 렌치볼트 (스페이서 끝)",
+   "qty": "58",
+   "source": "MISUMI CBE (12.9)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=CBE5-12"
+  },
+  {
+   "code": "CBE5-12",
+   "description": "M5x12 렌치볼트 + M5 대와셔 Ø15 (무릎 핀, 내륜 클램프)",
+   "qty": "4",
+   "source": "MISUMI CBE (12.9)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=CBE5-12"
+  },
+  {
+   "code": "CBE5-16+NUT",
+   "description": "M5x16 + 너트 (손잡이 기둥 → 뚜껑 + 브리지)",
+   "qty": "2",
+   "source": "MISUMI CBE (12.9)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=CBE5-16%2BNUT"
+  },
+  {
+   "code": "CBE5-20",
+   "description": "M5x20 렌치볼트 (스페이서 끝)",
+   "qty": "6",
+   "source": "MISUMI CBE (12.9)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=CBE5-20"
+  },
+  {
+   "code": "CBE5-25",
+   "description": "M5x25 렌치볼트 (발목 판 맞대기 결합)",
+   "qty": "8",
+   "source": "MISUMI CBE (12.9)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=CBE5-25"
+  },
+  {
+   "code": "CBSS3-12",
+   "description": "M3x12 저두 렌치볼트 DIN7984 (구동기 뒷면 → 알루미늄 판 t8, 0.6 Nm + 243)",
+   "qty": "12",
+   "source": "MISUMI 저두 렌치볼트 (DIN7984)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=CBSS3-12"
+  },
+  {
+   "code": "CBSS3-6",
+   "description": "M3x6 저두 렌치볼트 (외장 판금 체결)",
+   "qty": "26",
+   "source": "MISUMI 저두 렌치볼트 (DIN7984)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=CBSS3-6"
+  },
+  {
+   "code": "CBSS4-8",
+   "description": "M4x8 저두 렌치볼트 (외장 측면 → 손잡이 브리지)",
+   "qty": "4",
+   "source": "MISUMI 저두 렌치볼트 (DIN7984)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=CBSS4-8"
+  },
+  {
+   "code": "CLJ-12-18-17",
+   "description": "무릎 핀 칼라 Ø18/Ø12 L17 (허벅지 판 ↔ 외측 6201 내륜)",
+   "qty": "2",
+   "source": "MISUMI 칼라 (CLJ 계열, 길이 지정)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=CLJ-12-18-17"
+  },
+  {
+   "code": "CLJ-12-18-8.5",
+   "description": "무릎 핀 칼라 Ø18/Ø12 L8.5 (판 C ↔ 내측 베어링 내륜)",
+   "qty": "2",
+   "source": "MISUMI 칼라 (CLJ 계열, 길이 지정)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=CLJ-12-18-8.5"
+  },
+  {
+   "code": "CLJ-12-20-11.5",
+   "description": "무릎 핀 칼라 Ø20/Ø12 L11.5 (알루미늄, 내측 베어링 내륜 위치결정)",
+   "qty": "2",
+   "source": "MISUMI 칼라 (CLJ 계열, 길이 지정)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=CLJ-12-20-11.5"
+  },
+  {
+   "code": "CLS-M3",
+   "description": "M3 클린칭 너트 (판두께 1.0~2.0, 판금 업체 압입)",
+   "qty": "20",
+   "source": "PEM CLS 상당 (판금 업체 압입)",
+   "url": null
+  },
+  {
+   "code": "CLS-M4",
+   "description": "M4 클린칭 너트 (손잡이 브리지 다리, 판두께 3)",
+   "qty": "4",
+   "source": "PEM CLS 상당 (판금 업체 압입)",
+   "url": null
+  },
+  {
+   "code": "COLLAR-16-12-2",
+   "description": "칼라 Ø16/Ø12.2 t2 (베어링 내륜 양쪽)",
+   "qty": "20",
+   "source": "MISUMI 칼라",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=COLLAR-16-12-2"
+  },
+  {
+   "code": "CSH3-10",
+   "description": "M3x10 접시머리 렌치볼트 (구동기 뒷면 → 알루미늄 판 t6, 0.6 Nm + 243)",
+   "qty": "12",
+   "source": "MISUMI CSH (접시머리)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=CSH3-10"
+  },
+  {
+   "code": "CSH3-8",
+   "description": "M3x8 접시머리 (트레이 판 아래 → 배터리 크래들 셀프태핑)",
+   "qty": "3",
+   "source": "MISUMI CSH (접시머리)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=CSH3-8"
+  },
+  {
+   "code": "CSH4-10",
+   "description": "M4x10 접시머리 렌치볼트 (크랭크→무릎 출력, 2.5 Nm + 243)",
+   "qty": "12",
+   "source": "MISUMI CSH (접시머리)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=CSH4-10"
+  },
+  {
+   "code": "CSH4-12",
+   "description": "M4x12 접시머리 렌치볼트 (출력 허브 → 알루미늄 판, 2.5 Nm + 243)",
+   "qty": "12",
+   "source": "MISUMI CSH (접시머리)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=CSH4-12"
+  },
+  {
+   "code": "GROMMET-SPLIT",
+   "description": "분할 고무 그로밋 (하네스 슬롯 20x18, 개방형)",
+   "qty": "2",
+   "source": "",
+   "url": null
+  },
+  {
+   "code": "MSTM3-10",
+   "description": "평행핀 Ø3x10 m6 (구동기 뒷면 DP3 + 판 리머 Ø3 H7)",
+   "qty": "6",
+   "source": "MISUMI MSTM (m6)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=MSTM3-10"
+  },
+  {
+   "code": "MSTM3-10",
+   "description": "평행핀 Ø3x10 m6 (하우징 뒷면)",
+   "qty": "24",
+   "source": "MISUMI MSTM (m6)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=MSTM3-10"
+  },
+  {
+   "code": "MSTM3-8",
+   "description": "평행핀 Ø3x8 m6 (구동기 뒷면 DP3 + 판 리머 Ø3 H7)",
+   "qty": "6",
+   "source": "MISUMI MSTM (m6)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=MSTM3-8"
+  },
+  {
+   "code": "MSTM4-10",
+   "description": "평행핀 Ø4x10 m6 (출력 허브 위치결정)",
+   "qty": "24",
+   "source": "MISUMI MSTM (m6)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=MSTM4-10"
+  },
+  {
+   "code": "MSTM4-10",
+   "description": "평행핀 Ø4x10 m6 (크랭크 위치결정, 허브 DP4 + 판 6)",
+   "qty": "6",
+   "source": "MISUMI MSTM (m6)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=MSTM4-10"
+  },
+  {
+   "code": "MSTM4-10",
+   "description": "평행핀 Ø4x10 m6 (허브 DP4 + 판 리머 Ø4 H7)",
+   "qty": "6",
+   "source": "MISUMI MSTM (m6)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=MSTM4-10"
+  },
+  {
+   "code": "NUT-M10-THIN",
+   "description": "M10 얇은 너트 t5 (구동기 쪽 육각 포켓에 매립)",
+   "qty": "8",
+   "source": "MISUMI LBNR",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=NUT-M10-THIN"
+  },
+  {
+   "code": "PHS6",
+   "description": "로드엔드 PHS6 수나사 M6 (커플러 양단)",
+   "qty": "4",
+   "source": "MISUMI PHS6 (우나사)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=PHS6"
+  },
+  {
+   "code": "ROD-A5056-D10",
+   "description": "Ø10 A5056 환봉 L≈140, 양단 M6 탭 깊이 12 + 잼너트 M6",
+   "qty": "2",
+   "source": "미스미 PSFJ10 대체 가능 / 선반 가공",
+   "url": null
+  },
+  {
+   "code": "PSFJ12-67",
+   "description": "무릎 핀 Ø12 g6 L67, 양단 M5 탭",
+   "qty": "2",
+   "source": "MISUMI PSFJ12 양단 M5 탭, 길이 지정",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=PSFJ12-67"
+  },
+  {
+   "code": "RING-SUS-50x28x2",
+   "description": "클램프 링 SUS304 t2 Ø50/Ø28, 6xØ4.5 PCD38 (레이저컷)",
+   "qty": "8",
+   "source": "레이저 외주 SUS304 t2 (v6 DXF 그대로)",
+   "url": null
+  },
+  {
+   "code": "SBH12-12-M10",
+   "description": "숄더볼트 Ø12 L12 M10 나사 16 (아이들러 축)",
+   "qty": "2",
+   "source": "MISUMI SBH (숄더볼트)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=SBH12-12-M10"
+  },
+  {
+   "code": "SBH12-12-M10/T11",
+   "description": "숄더볼트 Ø12 L12 M10, 나사부 11 mm로 단축 (구동기 뒷면 간섭 방지)",
+   "qty": "6",
+   "source": "MISUMI SBH12-12-M10 + 나사부 단축 (추가공 지정 또는 자가 절단)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=SBH12-12-M10/T11"
+  },
+  {
+   "code": "SBH12-12-M10/T5.5",
+   "description": "숄더볼트 Ø12 L12 M10, 나사부 5.5 mm로 단축 (판 t6 M10 탭, 10 Nm + 243)",
+   "qty": "2",
+   "source": "MISUMI SBH12-12-M10 + 나사부 단축 (추가공 지정 또는 자가 절단)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=SBH12-12-M10/T5.5"
+  },
+  {
+   "code": "SBH6-10-M5",
+   "description": "숄더볼트 Ø6 L10 M5 (로드엔드-레버, 판 M5 탭)",
+   "qty": "2",
+   "source": "MISUMI SBH (숄더볼트)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=SBH6-10-M5"
+  },
+  {
+   "code": "SBH6-10-M5",
+   "description": "숄더볼트 Ø6 L10 M5 (로드엔드-크랭크, 판 M5 탭)",
+   "qty": "2",
+   "source": "MISUMI SBH (숄더볼트)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=SBH6-10-M5"
+  },
+  {
+   "code": "SPC-AL12-M5-L12",
+   "description": "알루미늄 원형 스페이서 Ø12 양단 M5 암나사 L12",
+   "qty": "6",
+   "source": "MISUMI 알루미늄 원형 스페이서 (양단 M5 암나사)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=SPC-AL12-M5-L12"
+  },
+  {
+   "code": "SPC-AL12-M5-L36.5",
+   "description": "알루미늄 원형 스페이서 Ø12 양단 M5 암나사 L36.5",
+   "qty": "4",
+   "source": "MISUMI 알루미늄 원형 스페이서 (양단 M5 암나사)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=SPC-AL12-M5-L36.5"
+  },
+  {
+   "code": "SPC-AL12-M5-L48",
+   "description": "알루미늄 원형 스페이서 Ø12 양단 M5 암나사 L48",
+   "qty": "4",
+   "source": "MISUMI 알루미늄 원형 스페이서 (양단 M5 암나사)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=SPC-AL12-M5-L48"
+  },
+  {
+   "code": "SPC-AL12-M5-L54",
+   "description": "알루미늄 원형 스페이서 Ø12 양단 M5 암나사 L54",
+   "qty": "8",
+   "source": "MISUMI 알루미늄 원형 스페이서 (양단 M5 암나사)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=SPC-AL12-M5-L54"
+  },
+  {
+   "code": "SPC-AL12-M5-L62",
+   "description": "알루미늄 원형 스페이서 Ø12 양단 M5 암나사 L62",
+   "qty": "4",
+   "source": "MISUMI 알루미늄 원형 스페이서 (양단 M5 암나사)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=SPC-AL12-M5-L62"
+  },
+  {
+   "code": "SPC-AL16-M5-L28",
+   "description": "알루미늄 원형 스페이서 Ø16 양단 M5 암나사 L28",
+   "qty": "6",
+   "source": "MISUMI 알루미늄 원형 스페이서 (양단 M5 암나사)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=SPC-AL16-M5-L28"
+  },
+  {
+   "code": "WS-M3",
+   "description": "케이블 새들 클램프 (나일론, M3)",
+   "qty": "26",
+   "source": "나일론 케이블 새들",
+   "url": null
+  },
+  {
+   "code": "WSSS3-9",
+   "description": "M3 대와셔 Ø9 (DIN9021)",
+   "qty": "48",
+   "source": "MISUMI WSSS (평와셔 대경)",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=WSSS3-9"
+  },
+  {
+   "code": "phact-401",
+   "description": "Angel Robotics 구동기",
+   "qty": "12",
+   "source": "보유",
+   "url": null
+  },
+  {
+   "code": "phorce-412 PCM",
+   "description": "PCM 보드",
+   "qty": "1",
+   "source": "보유",
+   "url": null
+  },
+  {
+   "code": "ALU-SHEET",
+   "description": "알루미늄 레이저/절곡 부품 일체 (MACHINING.md 표, DXF/STEP: export/laser, export/bend)",
+   "qty": "1",
+   "source": "레이저·판금 외주",
+   "url": null
+  },
+  {
+   "code": "XT60-PANEL",
+   "description": "XT60 패널마운트 암 (메인 전원 / Jetson 전원) + 12 AWG 실리콘 전선",
+   "qty": "2",
+   "source": "AMASS XT60E-F 등",
+   "url": null
+  },
+  {
+   "code": "USBC-PANEL",
+   "description": "USB-C 패널 연장 케이블 (나사 고정형, 30 cm)",
+   "qty": "1",
+   "source": "",
+   "url": null
+  },
+  {
+   "code": "RJ45-PANEL",
+   "description": "RJ45 패널 피드스루 (EtherCAT, Cat6 실드, 30 cm)",
+   "qty": "1",
+   "source": "",
+   "url": null
+  },
+  {
+   "code": "ESTOP-22",
+   "description": "비상정지 버튼 Ø22 (NC)",
+   "qty": "1",
+   "source": "",
+   "url": null
+  },
+  {
+   "code": "LED-STRIP",
+   "description": "LED 바 120 mm",
+   "qty": "1",
+   "source": "",
+   "url": null
+  },
+  {
+   "code": "HANDLE-AL",
+   "description": "알루미늄 손잡이 (상부, 기둥 간격 60, M5)",
+   "qty": "1",
+   "source": "MISUMI AHPA 계열",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=HANDLE-AL"
+  },
+  {
+   "code": "STANDOFF-12",
+   "description": "알루미늄 원형 스탠드오프 Ø12 양단 M4 암나사 L118 (트레이 → 선반)",
+   "qty": "4",
+   "source": "MISUMI",
+   "url": "https://kr.misumi-ec.com/vona2/result/?Keyword=STANDOFF-12"
+  },
+  {
+   "code": "RUBBER-SOLE",
+   "description": "발바닥 5 mm 고무판(NBR/EPDM, 쇼어 A60~70) 재단 + 양면테이프, 볼트 머리 자리 Ø10 구멍",
+   "qty": "2",
+   "source": "",
+   "url": null
+  },
+  {
+   "code": "LOCTITE-243",
+   "description": "나사 고정제 중강도",
+   "qty": "1",
+   "source": "",
+   "url": null
+  },
+  {
+   "code": "LOCTITE-638",
+   "description": "베어링 고정제 (6201·6001 시트 끼워맞춤 보조)",
+   "qty": "1",
+   "source": "",
+   "url": null
+  }
+ ],
+ "links": {
+  "github": "https://github.com/robotic-us/biped",
+  "dataset": null,
+  "video": null
+ }
+}
