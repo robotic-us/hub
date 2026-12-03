@@ -87,6 +87,33 @@ export function stagesHTML(stages) {
     <div><b>${esc(s.name)}</b> <span class="sr">${s.state === 'now' ? '<span class="Label Label--attention">진행 중</span>' : ''}</span><small>${esc(s.note)}</small></div></li>`).join('')}</ol>`;
 }
 
+// 재현 사다리: "다른 팀이 이 로봇을 다시 만들 수 있기까지" 6단. card.json에 근거가 있는 단만 채운다.
+// state: done(근거 있음) · part(일부, 비율 표시) · todo(근거 없음 — 지어내지 않음)
+export function ladder(card) {
+  const st = n => card.stages.find(s => s.name === n) || {};
+  const sourced = card.bom.filter(b => b.source).length, nb = card.bom.length;
+  const design = st('설계'), order = st('부품 발주'), asm = st('조립'), walk = st('보행');
+  return [
+    { name: '설계 확정', state: design.state === 'done' ? 'done' : 'todo',
+      note: design.note || '', sub: `CAD 원본은 보행 검증 후 공개 · 시뮬 모델 ${card.sim_version} 공개` },
+    { name: '부품 발주 가능', state: order.state === 'done' ? 'done' : sourced ? 'part' : 'todo', frac: sourced / nb,
+      note: `${nb}줄 중 ${sourced}줄 구매처 확정`, sub: nb - sourced ? `${nb - sourced}줄 구매처 미정` : '' },
+    { name: '조립 완료', state: asm.state === 'done' ? 'done' : 'todo', note: asm.note ? `${asm.note.replace(/부터$/, '')} 시작 예정` : '', sub: '조립 순서서 미작성' },
+    { name: '시뮬 보행', state: 'todo', note: '기록 없음', sub: '보행 정책 미공개' },
+    { name: '실물 보행', state: walk.state === 'done' ? 'done' : 'todo', note: walk.state === 'done' ? walk.note : '미검증', sub: '' },
+    { name: '타 팀 재현', state: 'todo', note: '아직 없음', sub: '저장소 공개 전' },
+  ];
+}
+export function ladderHTML(card) {
+  const rungs = ladder(card), done = rungs.filter(r => r.state === 'done').length;
+  const lbl = { done: '달성', part: '일부', todo: '미달성' };
+  return `<div class="ld-head"><span class="tb-k">재현 사다리</span><span class="muted">다른 팀이 이 로봇을 다시 만들기까지 · 근거가 있는 단만 채움</span><b class="mono">${done}/${rungs.length}</b></div>
+  <ol class="ld">${rungs.map((r, i) => `<li class="${r.state}">
+    <span class="bar" aria-hidden="true"><i style="width:${r.state === 'done' ? 100 : r.state === 'part' ? Math.round(r.frac * 100) : 0}%"></i></span>
+    <span class="no">${String(i + 1).padStart(2, '0')}</span><b>${esc(r.name)}</b> <span class="sr-only">(${lbl[r.state]})</span>
+    <small>${esc(r.note)}</small>${r.sub ? `<small class="sub">${esc(r.sub)}</small>` : ''}</li>`).join('')}</ol>`;
+}
+
 // card.json 버전 제목 → {title, date}
 export function splitVersion(v) {
   const m = v.title.match(/\((\d{4}-\d{2}-\d{2})\)\s*$/);

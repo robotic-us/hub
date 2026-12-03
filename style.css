@@ -139,6 +139,25 @@ td.nw { white-space: nowrap; }
 .tb-grid dd { margin: 4px 0 0; font: 600 15px/1.3 var(--mono); }
 .tb-grid dd small { display: block; font: 400 12px/1.4 var(--font); color: var(--muted); margin-top: 2px; }
 .tb-grid dd.none { color: var(--muted); font-weight: 400; }
+/* 재현 사다리 (표제란 안, 6단) */
+.tb-ladder { grid-column: 1 / -1; border-top: 1px solid var(--fg); }
+.ld-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; padding: 10px 16px 0; font-size: 12px; }
+.ld-head b { margin-left: auto; font-size: 13px; }
+.ld { list-style: none; margin: 0; padding: 8px 0 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.ld li { padding: 8px 16px 12px; border-left: 1px solid var(--border); min-width: 0; }
+.ld li:first-child { border-left: 0; }
+.ld .bar { display: block; height: 4px; background: var(--neutral); margin-bottom: 8px; }
+.ld .bar i { display: block; height: 100%; }
+.ld .done .bar i { background: var(--success); }
+.ld .part .bar i { background: var(--point); }
+.ld .no { font: 600 11px var(--mono); color: var(--muted); margin-right: 6px; }
+.ld b { font-weight: 600; }
+.ld .todo b { font-weight: 400; color: var(--muted); }
+.ld small { display: block; font-size: 12px; line-height: 1.4; margin-top: 2px; }
+.ld .done small:not(.sub) { color: var(--success); }
+.ld .part small:not(.sub) { color: var(--point); }
+.ld .todo small, .ld small.sub { color: var(--muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .tb-act { grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 10px 16px; border-top: 1px solid var(--fg); }
 .tb-act .right { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
 
@@ -239,7 +258,6 @@ footer.foot a { color: var(--muted); }
 
 @media (max-width: 1011px) {
   .layout { grid-template-columns: minmax(0, 1fr); }
-  .layout > .sidebar { order: -1; }
 }
 @media (max-width: 767px) {
   .container { padding-left: 16px; padding-right: 16px; }
@@ -256,4 +274,8 @@ footer.foot a { color: var(--muted); }
   .tb-grid > div:nth-child(2n+1) { border-left: 0; }
   .tb-grid > div:nth-child(-n+2) { border-top: 0; }
   .tb-act .right { margin-left: 0; }
+  .ld { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ld li:nth-child(n) { border-left: 1px solid var(--border); border-top: 1px solid var(--border-muted); }
+  .ld li:nth-child(2n+1) { border-left: 0; }
+  .ld li:nth-child(-n+2) { border-top: 0; }
 }

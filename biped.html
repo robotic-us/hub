@@ -35,6 +35,7 @@
       <div class="labels"><span class="Label"><i data-ic="lock"></i> 비공개</span><span class="Label Label--attention" id="tbStage"></span></div>
     </div>
     <dl class="tb-grid" id="tbGrid"></dl>
+    <div class="tb-ladder" id="ladder"></div>
     <div class="tb-act">
       <span class="muted" style="font-size:12px">값은 모두 <span class="mono">card.json</span> (robot.yaml·BOM.csv에서 생성)에서 읽습니다.</span>
       <div class="right">
@@ -103,17 +104,11 @@
         </div>
         <ul class="meta-list">
           <li><i data-ic="book"></i> <a href="#overview">README</a></li>
-          <li><i data-ic="scale"></i> MIT 라이선스</li>
-          <li><i data-ic="lock"></i> 보행 검증 후 공개</li>
         </ul>
       </div>
       <div class="sec">
         <h2>Releases <span class="Counter" id="cRel"></span></h2>
         <div id="release"></div>
-      </div>
-      <div class="sec">
-        <h2>진행 상황</h2>
-        <div id="stages"></div>
       </div>
       <div class="sec">
         <h2>공개 예정</h2>
@@ -235,7 +230,7 @@ ds = LeRobotDataset("robotic-us/biped-walk")</pre></div>
 
 <script type="module">
 import { mountViewer } from './viewer.js';
-import { icon, esc, paintIcons, tabs, copyButtons, stagesHTML, splitVersion } from './ui.js';
+import { icon, esc, paintIcons, tabs, copyButtons, ladderHTML, splitVersion } from './ui.js';
 const $ = id => document.getElementById(id);
 const deg = r => Math.round(r * 180 / Math.PI);
 paintIcons();
@@ -286,7 +281,7 @@ $('release').innerHTML = `<div style="display:flex;gap:8px;align-items:flex-star
   <div><a href="#history"><b>${esc(latest.id)}</b></a> <span class="Label Label--success">Latest</span>
   <div class="muted" style="font-size:12px">${esc(latest.title)}${latest.date ? ` · ${esc(latest.date)}` : ''}</div></div></div>
   <a href="#history" style="display:block;margin-top:8px;font-size:12px">+ ${versions.length - 1}개 이전 버전</a>`;
-$('stages').innerHTML = stagesHTML(card.stages);
+$('ladder').innerHTML = ladderHTML(card);
 
 // 부품표: 구매처 필터 + 검색 + CSV
 const groups = ['MISUMI 표준품', '가공 외주', '기타 구매', '구매처 미정'].filter(g => card.bom.some(b => b.group === g));
