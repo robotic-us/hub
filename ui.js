@@ -44,6 +44,11 @@ export function paintIcons(root = document) {
   root.querySelectorAll('i[data-ic]').forEach(i => { i.outerHTML = icon(i.dataset.ic); });
 }
 
+// 표 머리 칸에 scope (스크린리더가 칸마다 머리를 읽게). 여러 열을 묶는 칸은 colgroup.
+export function scopeHeads(root = document) {
+  root.querySelectorAll('thead th:not([scope])').forEach(th => th.setAttribute('scope', th.colSpan > 1 ? 'colgroup' : 'col'));
+}
+
 // 해시로 패널 전환 (#build → data-panel="build")
 export function tabs(def) {
   const panels = [...document.querySelectorAll('[data-panel]')];

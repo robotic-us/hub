@@ -41,16 +41,15 @@
         <h2 id="rc1"><a href="biped.html">biped</a></h2>
         <span class="org">robotic-us · 레퍼런스 이족보행 로봇</span>
         <p>엔젤로보틱스 phact 구동기 12개로 움직이는 다리 전용 이족 로봇. 학습한 보행 정책을 Jetson에서 실행합니다.</p>
-        <div class="labels"><span class="Label">저장소 미공개</span><span class="Label Label--attention" id="rcStage" hidden></span></div>
+        <div class="labels status"><span class="tb-k">상태</span><span class="Label Label--attention" id="rcStage" hidden></span><span class="Label">저장소 미공개</span></div>
       </div>
       <dl class="tb-grid rc-grid" id="rcGrid"></dl>
-      <div class="rc-3d"><div class="viewer square" id="heroViewer" aria-label="biped 시뮬레이션 모델 3D, 드래그해서 돌려 볼 수 있음"><div class="msg">3D 모델 불러오는 중…</div><span class="hint" id="rcSim"></span></div></div>
+      <div class="rc-3d"><div class="viewer square" id="heroViewer" role="img" aria-label="biped 시뮬레이션 모델 v7-B 3D 화면, 천천히 회전. 드래그해서 돌려 볼 수 있음"><div class="msg">3D 모델 불러오는 중…</div><span class="hint" id="rcSim"></span></div></div>
       <div class="rc-ladder" id="rcLadder"></div>
       <div class="rc-act">
         <div class="topics" id="rcChips"></div>
         <div class="right">
-          <a class="btn" href="biped.html#history">리비전 표</a>
-          <a class="btn" href="biped.html#build">부품표</a>
+          <span class="jump"><a href="biped.html#build">부품표</a> · <a href="biped.html#history">리비전 표</a></span>
           <a class="btn btn-primary" href="biped.html">카드 열기</a>
         </div>
       </div>
@@ -142,9 +141,9 @@
 
 <script type="module">
 import { mountViewer } from './viewer.js';
-import { esc, paintIcons, tabs, copyButtons, ladderMiniHTML, splitVersion } from './ui.js';
+import { esc, paintIcons, scopeHeads, tabs, copyButtons, ladderMiniHTML, splitVersion } from './ui.js';
 const $ = id => document.getElementById(id);
-paintIcons();
+paintIcons(); scopeHeads();
 tabs('cards');
 copyButtons();
 const [card, { revisions: revs }] = await Promise.all(['card.json', 'revisions.json'].map(async u => (await fetch(u, { cache: 'no-cache' })).json()));

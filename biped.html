@@ -13,7 +13,7 @@
   <div class="container AppHeader-top">
     <a class="mark" href="./" aria-label="RoboticUs Hub 홈"><i data-ic="robot"></i></a>
     <nav class="crumb" aria-label="위치"><a href="./">카드 목록</a><span class="sep">/</span><strong><a href="biped.html"><span class="mono muted">RU-0001</span> biped</a></strong></nav>
-    <nav class="AppHeader-nav"><a href="./#cards">카드 목록</a><a href="./#hackathon">해커톤</a><a href="./#add">카드 형식</a></nav>
+    <nav class="AppHeader-nav" aria-label="허브"><a href="./#hackathon">해커톤</a><a href="./#add">카드 형식</a></nav>
   </div>
 </header>
 
@@ -36,7 +36,7 @@
       <span class="tb-k">RU-0001 · 제작 이력 카드</span>
       <h1>biped</h1>
       <span class="org">robotic-us · 레퍼런스 이족보행 로봇</span>
-      <div class="labels"><span class="Label">저장소 미공개</span><span class="Label Label--attention" id="tbStage"></span></div>
+      <div class="labels status"><span class="tb-k">상태</span><span class="Label Label--attention" id="tbStage"></span><span class="Label">저장소 미공개</span></div>
     </div>
     <dl class="tb-grid" id="tbGrid"></dl>
     <button class="tb-more" type="button" id="tbMore" aria-expanded="false" aria-controls="tbGrid">사양 8칸 모두 보기</button>
@@ -54,7 +54,7 @@
   <section data-panel="overview" class="ov">
     <div class="ov-main">
       <figure class="fig">
-        <div class="viewer tallfig" id="viewer" aria-label="biped 시뮬레이션 모델 3D"><div class="msg">3D 모델 불러오는 중…</div><span class="hint">드래그 회전 · 스크롤 확대</span></div>
+        <div class="viewer tallfig" id="viewer" role="img" aria-label="biped 시뮬레이션 모델 v7-B 3D 화면: 골반 아래 좌우 다리, 다리마다 엉덩이 3축·무릎·발목 2축. 마우스로 돌려 볼 수 있음"><div class="msg">3D 모델 불러오는 중…</div><span class="hint">드래그 회전 · 스크롤 확대</span></div>
         <div class="sliders" id="sliders" hidden></div>
         <figcaption class="fig-cap">
           <span class="no">도 1</span>
@@ -129,7 +129,7 @@
     </div>
     <aside class="Box bom-3d" aria-label="부위별 3D 보기">
       <div class="Box-header"><h3><span class="no">도 2</span> 부위로 보기</h3></div>
-      <div class="viewer tall" id="bomViewer"><div class="msg">3D 모델 불러오는 중…</div><span class="hint" id="bomHint">부위를 누르면 해당 부품 줄</span></div>
+      <div class="viewer tall" id="bomViewer" role="img" aria-label="부위별 3D: 고른 부위가 주홍으로 강조됨. 같은 내용은 아래 부위 버튼과 부품표로도 고를 수 있음"><div class="msg">3D 모델 불러오는 중…</div><span class="hint" id="bomHint">부위를 누르면 해당 부품 줄</span></div>
       <div class="regions gfilt" id="regions" role="group" aria-label="부위"></div>
       <p class="muted fine" id="regionNote"></p>
     </aside>
@@ -235,10 +235,10 @@ ds = LeRobotDataset("robotic-us/biped-walk")</pre></div>
 
 <script type="module">
 import { mountViewer } from './viewer.js';
-import { icon, esc, paintIcons, tabs, copyButtons, ladder, ladderHTML, splitVersion, REGIONS, bomRegion, linkRegion } from './ui.js';
+import { icon, esc, paintIcons, scopeHeads, tabs, copyButtons, ladder, ladderHTML, splitVersion, REGIONS, bomRegion, linkRegion } from './ui.js';
 const $ = id => document.getElementById(id);
 const deg = r => Math.round(r * 180 / Math.PI);
-paintIcons();
+paintIcons(); scopeHeads();
 tabs('overview');
 const [card, { revisions: revs }] = await Promise.all(['card.json', 'revisions.json'].map(async u => (await fetch(u, { cache: 'no-cache' })).json()));
 const md = d => d ? d.slice(5).replace('-', '/') : '';   // 2026-11-30 → 11/30
