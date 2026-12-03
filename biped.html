@@ -109,7 +109,7 @@
           <button class="btn" type="button" id="bomCsv"><i data-ic="download"></i> CSV</button>
         </div>
       </div>
-      <div class="table-wrap"><table>
+      <div class="table-wrap"><table class="bomtab">
         <thead><tr><th>코드</th><th>부품</th><th>부위</th><th class="n">수량</th><th>구매처</th></tr></thead>
         <tbody id="bomBody"></tbody>
       </table></div>
@@ -294,7 +294,7 @@ $('bomFilter').innerHTML = [['all', '전체', card.bom.length], ...groups.map(g 
 const renderBom = () => {
   const q = $('bomSearch').value.trim().toLowerCase();
   const rows = card.bom.filter(b => (gSel === 'all' || b.group === gSel) && (!q || `${b.code} ${b.description}`.toLowerCase().includes(q)));
-  $('bomBody').innerHTML = rows.map(b => { const r = bomRegion(b.description); return `<tr${r ? ` data-r="${r.id}"` : ''}${r && r.id === pinned ? ' class="hot"' : ''}><td class="cd">${esc(b.code)}</td><td>${esc(b.description)}</td><td class="nw">${r ? `<span class="rg">${esc(r.name)}</span>` : '<span class="muted">—</span>'}</td><td class="n">${esc(b.qty)}</td><td class="src">${
+  $('bomBody').innerHTML = rows.map(b => { const r = bomRegion(b.description); return `<tr${r ? ` data-r="${r.id}"` : ''}${r && r.id === pinned ? ' class="hot"' : ''}><td class="cd">${esc(b.code)}</td><td class="ds">${esc(b.description)}</td><td class="nw">${r ? `<span class="rg">${esc(r.name)}</span>` : '<span class="muted">—</span>'}</td><td class="n"><span class="x" aria-hidden="true">×</span>${esc(b.qty)}</td><td class="src">${
     b.url ? `<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.source)} ${icon('external')}</a>`
           : b.source ? esc(b.source) : '<span class="Label Label--attention">미정</span>'}</td></tr>`; }).join('')
     || `<tr><td colspan="5" class="muted" style="text-align:center;padding:24px">맞는 부품이 없습니다.</td></tr>`;
