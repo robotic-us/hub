@@ -27,6 +27,11 @@
       <a href="#data" data-tab="data"><span class="no">4/5</span><span class="t">데이터</span></a>
       <a href="#history" data-tab="history"><span class="no">5/5</span><span class="t">리비전</span></a>
     </nav>
+    <div class="tb-sum" id="tbSum">
+      <b><span class="mono muted">RU-0001</span> biped</b>
+      <span class="mono" id="tbSumV"></span>
+      <button type="button" id="tbOpen" aria-expanded="false" aria-controls="tbGrid">표제란 펼치기 +</button>
+    </div>
     <div class="tb-name">
       <span class="tb-k">RU-0001 · 제작 이력 카드</span>
       <h1>biped</h1>
@@ -104,7 +109,7 @@
     <div class="bom3d">
     <div class="Box" id="bom">
       <div class="Box-header">
-        <div class="BtnGroup" id="bomFilter" role="group" aria-label="구매처"></div>
+        <div class="gfilt" id="bomFilter" role="group" aria-label="구매처"></div>
         <div class="right">
           <input class="input" id="bomSearch" type="search" placeholder="코드나 부품 이름 찾기" aria-label="부품 찾기" style="width:220px">
           <button class="btn" type="button" id="bomCsv"><i data-ic="download"></i> CSV</button>
@@ -160,18 +165,15 @@
     <div class="Subhead" style="margin-top:32px"><h2>시뮬레이션 돌리기</h2></div>
     <p class="muted">실물 없이 MuJoCo로 바로 띄울 수 있습니다. 관절에 힘을 주지 않은 상태라 서 있다가 주저앉습니다.</p>
     <div class="sim-run">
-      <div>
-        <div class="Box">
-          <div class="Box-header"><h3><i data-ic="file"></i> biped_sim_v7-B.zip</h3><span class="muted">1.7 MB · MJCF · URDF · 메시 13개</span>
-            <div class="right"><a class="btn btn-sm btn-primary" href="biped_sim_v7-B.zip" download><i data-ic="download"></i> 받기</a></div></div>
-          <div class="Box-body">
-            <p style="margin-bottom:8px">압축을 풀고 실행합니다.</p>
-            <div class="code"><pre>pip install mujoco
-python -m mujoco.viewer --mjcf=biped_v7_B.xml</pre></div>
-            <p class="muted" style="margin-top:12px">골반 높이 z = 0.6165 m로 발이 바닥에 닿게 맞춰 두었습니다. 보행 학습 태스크는 실물 조립과 함께 올립니다.</p>
-          </div>
-        </div>
+      <div class="att">
+        <span class="no">첨부 1</span>
+        <span><a class="mono" href="biped_sim_v7-B.zip" download>biped_sim_v7-B.zip</a> <span class="muted">· 1.7 MB · MJCF · URDF · 메시 13개</span></span>
+        <a class="textbtn" href="biped_sim_v7-B.zip" download>받기 ↓</a>
       </div>
+      <p style="margin:12px 0 8px">압축을 풀고 실행합니다.</p>
+      <div class="code"><pre>pip install mujoco
+python -m mujoco.viewer --mjcf=biped_v7_B.xml</pre></div>
+      <p class="muted" style="margin-top:12px">골반 높이 z = 0.6165 m로 발이 바닥에 닿게 맞춰 두었습니다. 보행 학습 태스크는 실물 조립과 함께 올립니다.</p>
     </div>
   </section>
 
@@ -233,7 +235,7 @@ ds = LeRobotDataset("robotic-us/biped-walk")</pre></div>
 
 <script type="module">
 import { mountViewer } from './viewer.js';
-import { icon, esc, paintIcons, tabs, copyButtons, ladderHTML, splitVersion, REGIONS, bomRegion, linkRegion } from './ui.js';
+import { icon, esc, paintIcons, tabs, copyButtons, ladder, ladderHTML, splitVersion, REGIONS, bomRegion, linkRegion } from './ui.js';
 const $ = id => document.getElementById(id);
 const deg = r => Math.round(r * 180 / Math.PI);
 paintIcons();
@@ -279,6 +281,14 @@ $('tbGrid').innerHTML = [
   ['리비전', `${revs.length}판`, `${revs[0].id} → ${revs.at(-1).id} · ${md(revs[0].date)}–${md(revs.at(-1).date)}`],
 ].map(([k, v, s]) => `<div><dt>${esc(k)}</dt><dd${v == null ? ' class="none"' : ''}>${esc(v ?? '미검증')}${s ? `<small>${esc(s)}</small>` : ''}</dd></div>`).join('');
 $('ladder').innerHTML = ladderHTML(card);
+// 개요 외 시트: 표제란을 한 줄 요약으로 접는다(내용이 위에서 시작하게). 펼치기는 시트를 바꾸면 다시 접힘.
+const rungs = ladder(card);
+$('tbSumV').textContent = `${card.latest_build} · ${card.joints.length} DoF · ${card.mass_kg_cad} kg CAD · ${card.actuator.model} × ${card.joints.length} · 부품표 ${card.bom.length}줄 · 재현 사다리 ${rungs.filter(r => r.state === 'done').length}/${rungs.length}`;
+const tb = document.querySelector('.tblock');
+const setOpen = open => { tb.classList.toggle('expanded', open); $('tbOpen').setAttribute('aria-expanded', open); $('tbOpen').textContent = open ? '표제란 접기 −' : '표제란 펼치기 +'; };
+const syncSheet = () => { tb.classList.toggle('compact', document.querySelector('[data-tab][aria-current]')?.dataset.tab !== 'overview'); setOpen(false); };
+$('tbOpen').addEventListener('click', () => setOpen(!tb.classList.contains('expanded')));
+addEventListener('hashchange', syncSheet); syncSheet();
 // 모바일: 표제란은 앞 4칸만 보이고 나머지는 버튼으로 편다(첫 화면에 3D가 보이게)
 $('tbMore').addEventListener('click', () => {
   const open = $('tbGrid').classList.toggle('open');
@@ -289,7 +299,7 @@ $('tbMore').addEventListener('click', () => {
 const groups = ['MISUMI 표준품', '가공 외주', '기타 구매', '구매처 미정'].filter(g => card.bom.some(b => b.group === g));
 let gSel = 'all', pinned = null;
 $('bomFilter').innerHTML = [['all', '전체', card.bom.length], ...groups.map(g => [g, g, card.bom.filter(b => b.group === g).length])]
-  .map(([k, l, n]) => `<button class="btn btn-sm" type="button" data-g="${esc(k)}" aria-pressed="${k === 'all'}">${esc(l)} <span class="Counter">${n}</span></button>`).join('');
+  .map(([k, l, n]) => `<button type="button" data-g="${esc(k)}" aria-pressed="${k === 'all'}"${k === '구매처 미정' ? ' class="warn"' : ''}>${esc(l)} <span class="mono">${n}</span></button>`).join('');
 const renderBom = () => {
   const q = $('bomSearch').value.trim().toLowerCase();
   const rows = card.bom.filter(b => (gSel === 'all' || b.group === gSel) && (!q || `${b.code} ${b.description}`.toLowerCase().includes(q)));

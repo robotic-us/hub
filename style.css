@@ -168,6 +168,15 @@ td.nw { white-space: nowrap; }
 .sheets a[aria-current="page"] .no { color: var(--point); }
 .tb-act { grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 10px 16px; border-top: 1px solid var(--fg); }
 .tb-act .right { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+/* 개요 외 시트: 표제란을 한 줄 요약으로 접음 */
+.tb-sum { display: none; grid-column: 1 / -1; align-items: baseline; gap: 16px; padding: 10px 16px; }
+.tb-sum b { font-size: 15px; white-space: nowrap; }
+.tb-sum .mono { font-size: 13px; color: var(--muted); min-width: 0; }
+.tb-sum button { margin-left: auto; padding: 0; border: 0; background: none; color: var(--accent); font: 13px var(--font); cursor: pointer; white-space: nowrap; }
+.tb-sum button:hover { text-decoration: underline; }
+.tblock.compact .tb-sum { display: flex; }
+.tblock.compact.expanded .tb-sum { border-bottom: 1px solid var(--fg); }
+.tblock.compact:not(.expanded) > :is(.tb-name, .tb-grid, .tb-more, .tb-ladder, .tb-act) { display: none; }
 
 /* 카드 올리기 (index #add) — 한 열, 번호 단계 + 필드 표 */
 .add { max-width: 1040px; }
@@ -314,10 +323,14 @@ tr.hot .rg { color: var(--point); font-weight: 600; }
 
 .input { height: 32px; padding: 0 12px; font: 14px var(--font); color: var(--fg); background: var(--canvas); border: 1px solid var(--border); border-radius: var(--r); min-width: 0; }
 .input:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
-.BtnGroup { display: inline-flex; }
-.BtnGroup .btn { border-radius: 0; margin-left: -1px; }
-.BtnGroup .btn:first-child { border-radius: var(--r) 0 0 var(--r); margin-left: 0; }
-.BtnGroup .btn:last-child { border-radius: 0 var(--r) var(--r) 0; }
+/* 구매처 필터: 알약 버튼 대신 글자 색인 (선택 = 굵게 + 주홍 밑줄, 시트 색인과 같은 어휘) */
+.gfilt { display: flex; flex-wrap: wrap; align-items: baseline; }
+.gfilt button { padding: 4px 12px; border: 0; border-left: 1px solid var(--border); background: none; color: var(--fg); font: 13px var(--font); cursor: pointer; }
+.gfilt button:first-child { border-left: 0; padding-left: 0; }
+.gfilt button .mono { font-size: 12px; color: var(--muted); }
+.gfilt button.warn .mono { color: var(--point); }
+.gfilt button:hover { text-decoration: underline; }
+.gfilt button[aria-pressed="true"] { font-weight: 600; text-decoration: underline 2px var(--point); text-underline-offset: 6px; }
 
 .blankslate { padding: 32px; text-align: center; }
 .blankslate h3 { font-size: 20px; margin: 8px 0 4px; }
@@ -351,6 +364,11 @@ footer.foot a { color: var(--muted); }
 .srtab td.all .um { font-size: 15px; }
 .srtab .fine { padding-top: 12px; border-top: 1px solid var(--border); margin: 0; }
 .sim-run { max-width: 640px; }
+/* 첨부: 파일 헤더 상자 대신 괘선 한 줄 (도면의 '첨부 1') */
+.att { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; padding: 10px 0; border-top: 1px solid var(--fg); border-bottom: 1px solid var(--border); font-size: 13px; }
+.att .no { font: 600 12px var(--mono); color: var(--point); white-space: nowrap; }
+.att > span:nth-child(2) { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
+.att .textbtn { font-size: 13px; }
 
 .revtab { border: 1px solid var(--fg); border-radius: var(--r); }
 .revtab thead th { border-bottom: 1px solid var(--fg); }
@@ -442,6 +460,8 @@ footer.foot a { color: var(--muted); }
   .tb-grid > div:nth-child(2n+1) { border-left: 0; }
   .tb-grid > div:nth-child(-n+2) { border-top: 0; }
   .tb-act .right { margin-left: 0; }
+  .tblock.compact .tb-sum { flex-wrap: wrap; gap: 4px 12px; }
+  .tb-sum .mono { order: 3; flex-basis: 100%; font-size: 12px; }
   .rcard { grid-template-columns: minmax(0, 1fr); }
   .rc-grid, .rc-3d { grid-column: 1; grid-row: auto; }
   .rc-3d { border-left: 0; border-bottom: 1px solid var(--fg); height: 240px; min-height: 0; }
@@ -456,7 +476,8 @@ footer.foot a { color: var(--muted); }
   table.spec.hack td:first-child { display: none; }
   table.spec.hack td:nth-child(3) { color: var(--fg); }
   .ld { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #bomFilter { flex-wrap: wrap; }
+  #bomFilter { gap: 4px 16px; }
+  .gfilt button { border-left: 0; padding: 4px 0; }
   .ld li:nth-child(n) { border-left: 1px solid var(--border); border-top: 1px solid var(--border-muted); }
   .ld li:nth-child(2n+1) { border-left: 0; }
   .ld li:nth-child(-n+2) { border-top: 0; }
